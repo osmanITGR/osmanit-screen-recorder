@@ -1,0 +1,368 @@
+<resources>
+    <string name="app_name">স্ক্রিন রেকর্ডার</string>
+
+    <!-- Navigation -->
+    <string name="nav_record">রেকর্ড</string>
+    <string name="nav_recordings">রেকর্ডিংস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">মাইক ও ফোনের ভেতরের অডিওসহ HD ভিডিও। কোনো ওয়াটারমার্ক নেই, সময়ের সীমা নেই।</string>
+    <string name="home_setup_title">রেকর্ডিং সেটআপ</string>
+    <string name="home_internal_audio_note">কিছু অ্যাপ (যেমন সুরক্ষিত স্ট্রিমিং অ্যাপ) তাদের অডিও রেকর্ড করতে দেয় না।</string>
+    <string name="home_latest_title">সর্বশেষ রেকর্ডিং</string>
+    <string name="home_see_all">সব দেখুন</string>
+    <string name="status_ready">রেকর্ড করতে ট্যাপ করুন</string>
+    <string name="status_countdown">প্রস্তুত হোন…</string>
+    <string name="status_starting">শুরু হচ্ছে…</string>
+    <string name="status_recording">রেকর্ড হচ্ছে</string>
+    <string name="status_paused">বিরতিতে আছে</string>
+    <string name="status_saving">সংরক্ষণ হচ্ছে…</string>
+    <string name="estimate_per_minute">প্রতি মিনিটে প্রায় %1$s MB</string>
+    <string name="tips_title">কাজের টিপস</string>
+    <string name="tip_tile">Quick Settings-এ \"স্ক্রিন রেকর্ড\" টাইল যোগ করুন, যেকোনো জায়গা থেকে এক ট্যাপে রেকর্ডিং শুরু করতে পারবেন।</string>
+    <string name="tip_notification">নোটিফিকেশন থেকেই বিরতি, আবার চালু ও বন্ধ করা যায়।</string>
+    <string name="tip_bubble">ভাসমান বাটনে ট্যাপ করলে বিরতি, বন্ধ, স্ক্রিনশট, স্ক্রিনে আঁকা আর ফেসক্যাম পাবেন।</string>
+    <string name="tip_shake">সেটিংসে \"ঝাঁকিয়ে বন্ধ\" চালু করলে ফোন ঝাঁকালেই রেকর্ডিং বন্ধ হবে।</string>
+
+    <!-- Actions -->
+    <string name="action_start_recording">রেকর্ডিং শুরু করুন</string>
+    <string name="action_pause">বিরতি</string>
+    <string name="action_resume">আবার চালু</string>
+    <string name="action_stop">বন্ধ</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_play">চালান</string>
+    <string name="action_share">শেয়ার</string>
+    <string name="action_rename">নাম বদলান</string>
+    <string name="action_delete">মুছুন</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_more">আরও বিকল্প</string>
+
+    <!-- Recordings -->
+    <plurals name="recordings_summary">
+        <item quantity="one">%1$dটি রেকর্ডিং · মোট %2$s</item>
+        <item quantity="other">%1$dটি রেকর্ডিং · মোট %2$s</item>
+    </plurals>
+    <string name="recordings_empty_title">এখনো কোনো রেকর্ডিং নেই</string>
+    <string name="recordings_empty_text">রেকর্ড ট্যাব থেকে প্রথম রেকর্ডিং শুরু করুন।</string>
+    <string name="delete_title">রেকর্ডিং মুছবেন?</string>
+    <string name="delete_message">\"%1$s\" স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="rename_title">রেকর্ডিংয়ের নাম বদলান</string>
+
+    <!-- Settings -->
+    <string name="settings_apply_next">পরিবর্তনগুলো পরের রেকর্ডিং থেকে কার্যকর হবে।</string>
+    <string name="settings_section_video">ভিডিও</string>
+    <string name="settings_section_audio">অডিও</string>
+    <string name="settings_section_controls">নিয়ন্ত্রণ</string>
+    <string name="settings_section_storage">স্টোরেজ</string>
+    <string name="setting_resolution">রেজোলিউশন</string>
+    <string name="setting_frame_rate">ফ্রেম রেট</string>
+    <string name="setting_frame_rate_hint">ডিভাইস সমর্থন না করলে সর্বোচ্চ সম্ভব মান ব্যবহার হবে</string>
+    <string name="setting_quality">ভিডিও কোয়ালিটি</string>
+    <string name="setting_codec">ভিডিও কোডেক</string>
+    <string name="setting_codec_hint" formatted="false">একই কোয়ালিটিতে H.265 প্রায় ৩৫% ছোট ফাইল বানায়</string>
+    <string name="setting_codec_hevc_unsupported">এই ডিভাইসে H.265 সমর্থিত নয়</string>
+    <string name="setting_estimated_size">আনুমানিক ফাইল সাইজ</string>
+    <string name="setting_audio_source">অডিও উৎস</string>
+    <string name="setting_audio_source_hint">ভেতরের অডিও শুধু সেসব অ্যাপ থেকে রেকর্ড হয় যেগুলো অনুমতি দেয়</string>
+    <string name="setting_mic_volume">মাইকের ভলিউম</string>
+    <string name="setting_internal_volume">ভেতরের অডিওর ভলিউম</string>
+    <string name="setting_noise_suppression">নয়েজ কমানো</string>
+    <string name="setting_noise_suppression_hint">মাইকে আসা পেছনের আওয়াজ কমায়</string>
+    <string name="setting_noise_suppression_unavailable">এই ডিভাইসে পাওয়া যায় না</string>
+    <string name="setting_countdown">কাউন্টডাউন</string>
+    <string name="setting_bubble">ভাসমান নিয়ন্ত্রণ বাটন</string>
+    <string name="setting_bubble_hint">রেকর্ডিংয়ের সময় টাইমার, বিরতি ও বন্ধ বাটন দেখায়</string>
+    <string name="setting_bubble_permission">চালু করতে \"অন্য অ্যাপের ওপরে দেখানো\" অনুমতি দিন</string>
+    <string name="setting_shake">ঝাঁকিয়ে বন্ধ</string>
+    <string name="setting_shake_hint">ফোন জোরে ঝাঁকালে রেকর্ডিং বন্ধ হবে</string>
+    <string name="setting_screen_off">স্ক্রিন বন্ধ হলে রেকর্ডিং বন্ধ</string>
+    <string name="setting_screen_off_hint">ফোন লক করলেই রেকর্ডিং সংরক্ষণ হবে</string>
+    <string name="setting_save_location">সংরক্ষণের জায়গা</string>
+    <string name="setting_free_space">খালি জায়গা: %1$s</string>
+
+    <!-- Option labels -->
+    <string name="resolution_native">স্ক্রিনের আসল মাপ</string>
+    <string name="resolution_value">%1$sp</string>
+    <string name="fps_value">%1$s FPS</string>
+    <string name="quality_low">কম (ছোট ফাইল)</string>
+    <string name="quality_medium">মাঝারি</string>
+    <string name="quality_high">উচ্চ</string>
+    <string name="quality_ultra">সর্বোচ্চ</string>
+    <string name="codec_h264">H.264 (সব জায়গায় চলে)</string>
+    <string name="codec_hevc">H.265 / HEVC (ছোট ফাইল)</string>
+    <string name="audio_none">অডিও নেই</string>
+    <string name="audio_mic">মাইক্রোফোন</string>
+    <string name="audio_internal">ভেতরের অডিও</string>
+    <string name="audio_both">মাইক + ভেতরের অডিও</string>
+    <string name="countdown_off">বন্ধ</string>
+    <plurals name="seconds_value">
+        <item quantity="one">%1$d সেকেন্ড</item>
+        <item quantity="other">%1$d সেকেন্ড</item>
+    </plurals>
+    <string name="percent_value">%1$d%%</string>
+
+    <!-- Recording service -->
+    <string name="channel_recording">রেকর্ডিং চলছে</string>
+    <string name="channel_saved">সংরক্ষিত রেকর্ডিং</string>
+    <string name="notification_preparing">রেকর্ডিংয়ের প্রস্তুতি চলছে…</string>
+    <string name="notification_countdown">%1$d সেকেন্ডে রেকর্ডিং শুরু হবে</string>
+    <string name="notification_recording">স্ক্রিন রেকর্ড হচ্ছে</string>
+    <string name="notification_paused">রেকর্ডিং বিরতিতে আছে</string>
+    <string name="notification_saving">ভিডিও সংরক্ষণ হচ্ছে…</string>
+    <string name="notification_saved">রেকর্ডিং সংরক্ষিত হয়েছে</string>
+    <string name="notification_saved_text">দেখতে ট্যাপ করুন</string>
+    <string name="notification_saved_low_storage">স্টোরেজ প্রায় ভরে গেছে, তাই রেকর্ডিং বন্ধ করে সংরক্ষণ করা হয়েছে</string>
+    <string name="notification_saved_projection_revoked">সিস্টেম স্ক্রিন শেয়ারিং বাতিল করে দেওয়ায় রেকর্ডিং তাড়াতাড়ি বন্ধ হয়ে গেছে। রেকর্ডিং শুরু করার পর কিছুক্ষণ অ্যাপে থাকুন (অথবা ফ্লোটিং কন্ট্রোল ব্যবহার করুন)</string>
+    <string name="notification_failed">রেকর্ডিং হয়নি</string>
+    <string name="snackbar_saved">রেকর্ডিং সংরক্ষিত হয়েছে</string>
+    <string name="bubble_description">রেকর্ডিং নিয়ন্ত্রণ</string>
+    <string name="error_start_failed">রেকর্ডিং শুরু করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="error_nothing_recorded">কিছুই রেকর্ড হয়নি, তাই কোনো ফাইল রাখা হয়নি।</string>
+    <string name="error_no_app">এটি খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="toast_audio_limited">কিছু অডিও রেকর্ড করা যাচ্ছে না; ভিডিও রেকর্ডিং চলছে</string>
+    <string name="toast_no_audio_permission">মাইক্রোফোনের অনুমতি নেই, তাই অডিও ছাড়া রেকর্ড হবে</string>
+    <string name="toast_capture_cancelled">স্ক্রিন রেকর্ডিং বাতিল করা হয়েছে</string>
+
+    <!-- Quick Settings tile and launcher shortcut -->
+    <string name="tile_label">স্ক্রিন রেকর্ড</string>
+    <string name="tile_record">স্ক্রিন রেকর্ড</string>
+    <string name="tile_stop">রেকর্ডিং বন্ধ</string>
+    <string name="shortcut_record_short">রেকর্ড</string>
+    <string name="shortcut_record_long">স্ক্রিন রেকর্ডিং শুরু করুন</string>
+
+    <!-- Screenshots, drawing and facecam -->
+    <string name="action_screenshot">স্ক্রিনশট</string>
+    <string name="action_draw">স্ক্রিনে আঁকুন</string>
+    <string name="action_facecam">ফেসক্যাম</string>
+    <string name="action_pen">কলম চালু/বন্ধ</string>
+    <string name="action_undo">আগের অবস্থায় ফিরুন</string>
+    <string name="action_clear">আঁকা মুছুন</string>
+    <string name="action_view">দেখুন</string>
+    <string name="action_edit">এডিট</string>
+    <string name="action_ok">ঠিক আছে</string>
+    <string name="action_back">ফিরে যান</string>
+    <string name="pen_color">কলমের রং</string>
+    <string name="facecam_description">ফেসক্যাম। ট্যাপ করলে ছোট-বড় হয়, লম্বা চাপ দিলে ক্যামেরা বদলায়।</string>
+    <string name="notification_screenshot_saved">স্ক্রিনশট সংরক্ষিত হয়েছে</string>
+    <string name="error_screenshot_failed">স্ক্রিনশট নেওয়া যায়নি</string>
+    <string name="toast_overlay_needed">এটি ব্যবহার করতে সেটিংসে \"অন্য অ্যাপের ওপরে দেখানো\" অনুমতি দিন</string>
+    <string name="toast_camera_permission">ক্যামেরার অনুমতি দিতে আগে সেটিংসে ফেসক্যাম চালু করুন</string>
+    <string name="toast_camera_denied">ফেসক্যামের জন্য ক্যামেরার অনুমতি লাগবে</string>
+    <string name="toast_storage_permission">রেকর্ডিং সংরক্ষণ করতে স্টোরেজের অনুমতি লাগবে</string>
+    <string name="tile_screenshot">স্ক্রিনশট</string>
+    <string name="shortcut_screenshot_short">স্ক্রিনশট</string>
+    <string name="shortcut_screenshot_long">স্ক্রিনশট নিন</string>
+    <string name="tip_edit">রেকর্ডিংস ট্যাবে এডিট দিয়ে ভিডিও কাটা, ছোট করা বা শব্দ বাদ দেওয়া যায়।</string>
+
+    <!-- Recordings tabs -->
+    <string name="tab_videos">ভিডিও</string>
+    <string name="tab_screenshots">স্ক্রিনশট</string>
+    <plurals name="screenshots_summary">
+        <item quantity="one">%1$dটি স্ক্রিনশট · মোট %2$s</item>
+        <item quantity="other">%1$dটি স্ক্রিনশট · মোট %2$s</item>
+    </plurals>
+    <string name="screenshots_empty_title">এখনো কোনো স্ক্রিনশট নেই</string>
+    <string name="screenshots_empty_text">রেকর্ড ট্যাব, ভাসমান বাটন বা Quick Settings টাইল থেকে স্ক্রিনশট নিন।</string>
+    <string name="delete_screenshot_title">স্ক্রিনশট মুছবেন?</string>
+
+    <!-- Settings: facecam and reliability -->
+    <string name="settings_section_facecam">ফেসক্যাম</string>
+    <string name="setting_facecam_start">রেকর্ডিং শুরু হলে ফেসক্যাম দেখান</string>
+    <string name="setting_facecam_hint">ভাসমান বাটন থেকে যেকোনো সময় চালু-বন্ধ করা যায়। ট্যাপ করলে ছোট-বড় হয়, লম্বা চাপ দিলে ক্যামেরা বদলায়।</string>
+    <string name="setting_facecam_no_camera">এই ডিভাইসে ক্যামেরা নেই</string>
+    <string name="setting_facecam_camera">ক্যামেরা</string>
+    <string name="camera_front">সামনের</string>
+    <string name="camera_back">পেছনের</string>
+    <string name="audio_needs_android10">ভেতরের অডিওর জন্য Android 10 বা নতুন সংস্করণ লাগে; এই ফোনে শুধু মাইক রেকর্ড হবে</string>
+    <string name="settings_section_reliability">নির্ভরযোগ্যতা</string>
+    <string name="setting_battery">ব্যাটারি অপটিমাইজেশন</string>
+    <string name="setting_battery_ok">অনিয়ন্ত্রিত, তাই লম্বা রেকর্ডিং মাঝপথে বন্ধ হবে না</string>
+    <string name="setting_battery_on">চালু আছে। কিছু ফোন ব্যাকগ্রাউন্ডে লম্বা রেকর্ডিং বন্ধ করে দেয়; ট্যাপ করে \"অপটিমাইজ করবেন না\" বা \"Unrestricted\" বেছে নিন।</string>
+    <string name="setting_notifications_off">নোটিফিকেশন বন্ধ আছে</string>
+    <string name="setting_notifications_off_hint">রেকর্ডিংয়ের সময় টাইমার আর বিরতি/বন্ধ বাটন দেখতে নোটিফিকেশন চালু করুন</string>
+    <string name="setting_xiaomi">Xiaomi / Redmi / POCO অনুমতি</string>
+    <string name="setting_xiaomi_hint">ভাসমান বাটন ও ফেসক্যাম অন্য অ্যাপের ওপর দেখাতে \"Display pop-up windows while running in background\" ও Autostart চালু করুন</string>
+    <string name="setting_background">ব্যাকগ্রাউন্ডে চালু রাখা</string>
+    <string name="setting_background_hint">%1$s ফোনে App info → Battery-তে ব্যাকগ্রাউন্ড অ্যাক্টিভিটি (আর থাকলে Autostart) চালু করুন, যাতে রেকর্ডিং বন্ধ না হয়</string>
+
+    <!-- Video editor -->
+    <string name="editor_title">ভিডিও এডিট</string>
+    <string name="editor_trim">কাটুন (ট্রিম)</string>
+    <string name="editor_length">দৈর্ঘ্য %1$s</string>
+    <string name="editor_original">আসল</string>
+    <string name="editor_remove_audio">শব্দ বাদ দিন</string>
+    <string name="editor_estimate">আনুমানিক সাইজ: %1$s</string>
+    <string name="editor_save">নতুন ভিডিও হিসেবে সংরক্ষণ</string>
+    <string name="editor_no_changes">নতুন কপি সংরক্ষণ করতে ভিডিও কাটুন বা কোনো সেটিং বদলান। আসল ভিডিও অপরিবর্তিত থাকবে।</string>
+    <string name="editor_saved">নতুন ভিডিও হিসেবে সংরক্ষিত হয়েছে</string>
+    <string name="editor_failed">এডিট করা ভিডিও সংরক্ষণ করা যায়নি</string>
+    <string name="editor_load_failed">ভিডিওটি খোলা যায়নি</string>
+    <string name="editor_speed">প্লেব্যাক স্পিড</string>
+    <string name="speed_05x">০.৫x</string>
+    <string name="speed_1x">১.০x</string>
+    <string name="speed_15x">১.৫x</string>
+    <string name="speed_2x">২.০x</string>
+    <string name="editor_crop">ভিডিও ক্রপ (অনুপাত)</string>
+    <string name="crop_original">আসল</string>
+    <string name="crop_16_9">১৬:৯ ল্যান্ডস্কেপ</string>
+    <string name="crop_9_16">৯:১৬ পোর্ট্রেট</string>
+    <string name="crop_1_1">১:১ চারকোনা</string>
+    <string name="editor_export_gif">অ্যানিমেটেড GIF হিসেবে এক্সপোর্ট</string>
+    <string name="editor_bgm_title">ব্যাকগ্রাউন্ড মিউজিক</string>
+    <string name="editor_add_bgm">ব্যাকগ্রাউন্ড মিউজিক (BGM) যোগ করুন</string>
+    <string name="editor_bgm_track">মিউজিক ট্র্যাক</string>
+
+    <!-- Secure (recording-blocked) apps -->
+    <string name="toast_stream_reconnecting">লাইভ স্ট্রিম বিঘ্নিত হয়েছে, আবার সংযোগ করা হচ্ছে…</string>
+    <string name="toast_stream_stopped">লাইভ স্ট্রিম বন্ধ হয়ে গেছে। রেকর্ডিং চলছে</string>
+    <string name="toast_secure_content">এই অ্যাপ স্ক্রিন রেকর্ডিং আটকায়, তাই কালো রেকর্ড হচ্ছে</string>
+    <string name="secure_content_message">এই অ্যাপ স্ক্রিন রেকর্ডিং আটকায় (ব্যাংক ও ভিডিও অ্যাপ নিরাপত্তার জন্য এটা করে), তাই ওই অংশ কালো রেকর্ড হয়। Android কোনো অ্যাপকেই এটা রেকর্ড করতে দেয় না।</string>
+    <string name="tip_secure">ব্যাংক ও ভিডিও অ্যাপ রেকর্ডিং আটকাতে পারে — ওই অংশ কালো আসে। এটা Android-এর নিরাপত্তা নিয়ম, কোনো অ্যাপ বন্ধ করতে পারে না।</string>
+    <string name="tip_calls">WhatsApp, Messenger বা imo কল রেকর্ড করছেন? ভিডিও ঠিকমতো রেকর্ড হয়। অপর প্রান্তের কণ্ঠও পেতে কলটা স্পিকারে দিন — Android সরাসরি তাদের কণ্ঠ রেকর্ড করতে দেয় না, তবে স্পিকার থেকে মাইক সেটা ধরে ফেলে।</string>
+
+    <!-- Phase 1, 2, 3: Orientation, Watermark, Touches, Facecam, Audio & Editing -->
+    <string name="setting_orientation">স্ক্রিন অরিয়েন্টেশন</string>
+    <string name="orientation_auto">স্বয়ংক্রিয় (স্ক্রিন অনুযায়ী)</string>
+    <string name="orientation_portrait">পোর্ট্রেট (উল্লম্ব)</string>
+    <string name="orientation_landscape">ল্যান্ডস্কেপ (আনুভূমিক)</string>
+
+    <string name="setting_max_duration">অটো-স্টপ টাইমার</string>
+    <string name="max_duration_off">বন্ধ (কোনো সীমা নেই)</string>
+    <string name="max_duration_15m">১৫ মিনিট</string>
+    <string name="max_duration_30m">৩০ মিনিট</string>
+    <string name="max_duration_1h">১ ঘণ্টা</string>
+    <string name="max_duration_2h">২ ঘণ্টা</string>
+
+    <string name="setting_single_app">নির্দিষ্ট অ্যাপ রেকর্ড</string>
+    <string name="setting_single_app_hint">পুরো স্ক্রিনের বদলে নির্দিষ্ট একটি অ্যাপ রেকর্ড করার অপশন (Android 14+)</string>
+
+    <string name="setting_show_touches">টাচ পয়েন্ট দেখান</string>
+    <string name="setting_show_touches_hint">স্ক্রিনে যেখানে ট্যাপ করবেন সেখানে ছোট বৃত্ত দেখাবে</string>
+    <string name="setting_show_touches_dev_summary">Developer Options থেকে \"Show taps\" চালু করতে ট্যাপ করুন</string>
+
+    <string name="setting_watermark">কাস্টম ওয়াটারমার্ক</string>
+    <string name="setting_watermark_hint">রেকর্ডিংয়ের ওপর নিজের নাম বা চ্যানেল ব্র্যান্ডিং বসান</string>
+    <string name="watermark_text_label">ওয়াটারমার্ক টেক্সট</string>
+    <string name="watermark_position_label">অবস্থান</string>
+    <string name="pos_top_left">উপরে-বামে</string>
+    <string name="pos_top_right">উপরে-ডানে</string>
+    <string name="pos_bottom_left">নিচে-বামে</string>
+    <string name="pos_bottom_right">নিচে-ডানে</string>
+
+    <string name="setting_facecam_shape">ফেসক্যামের আকার</string>
+    <string name="shape_circle">বৃত্তাকার (Circle)</string>
+    <string name="shape_rounded_rect">রাউন্ডেড কর্নার</string>
+    <string name="shape_square">বর্গাকার (Square)</string>
+
+    <string name="setting_mic_boost">মাইক্রোফোন বুস্ট</string>
+    <string name="setting_mic_boost_hint">কম সাউন্ডের মাইক্রোফোনের আওয়াজ বৃদ্ধি করুন</string>
+    <string name="boost_none">স্বাভাবিক (0 dB)</string>
+    <string name="boost_3db">+৩ dB (১.৪ গুণ)</string>
+    <string name="boost_6db">+৬ dB (২.০ গুণ)</string>
+    <string name="boost_12db">+১২ dB (৪.০ গুণ)</string>
+
+    <string name="setting_bluetooth_mic">ব্লুটুথ হেডসেট মাইক</string>
+    <string name="setting_bluetooth_mic_hint">কানেক্টেড ওয়্যারলেস ইয়ারবাড বা ব্লুটুথ মাইক থেকে রেকর্ড</string>
+
+    <string name="draw_tool_pen">কলম</string>
+    <string name="draw_tool_arrow">তীরচিহ্ন</string>
+    <string name="draw_tool_rect">চতুর্ভুজ</string>
+    <string name="draw_tool_circle">বৃত্ত</string>
+    <string name="draw_tool_highlighter">হাইলাইটার</string>
+
+    <!-- Call Recording Rules & Search -->
+    <string name="setting_call_rules">স্বয়ংক্রিয় কল রেকর্ড</string>
+    <string name="call_rule_all">সকল কল</string>
+    <string name="call_rule_unknown">শুধু অপরিচিত নম্বর</string>
+    <string name="call_rule_manual">ম্যানুয়াল (বন্ধ)</string>
+    <string name="search_recordings_hint">রেকর্ডিং খুঁজুন…</string>
+
+    <!-- Cloud Backup -->
+    <string name="action_cloud_backup">ক্লাউড ব্যাকআপ (ড্রাইভ / টেলিগ্রাম)</string>
+    <string name="action_cloud_backup_chooser">রেকর্ডিং ব্যাকআপ করুন…</string>
+    <string name="setting_cloud_backup">ক্লাউড ব্যাকআপ (Google Drive / Telegram)</string>
+    <string name="setting_cloud_backup_hint">যেকোনো রেকর্ডিং মেনু থেকে \"ক্লাউড ব্যাকআপ\" ট্যাপ করে সরাসরি Google Drive বা Telegram-এ সংরক্ষণ করুন।</string>
+
+    <!-- RTMP Live Streaming -->
+    <string name="settings_section_live_streaming">লাইভ স্ট্রিমিং (RTMP)</string>
+    <string name="settings_section_about">সম্পর্কে ও সহায়তা</string>
+    <string name="about_email">ইমেইলে সহায়তা</string>
+    <string name="about_whatsapp">WhatsApp-এ সহায়তা</string>
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_developer">তৈরি করেছে OsmanIT</string>
+    <string name="setting_rtmp_title">RTMP লাইভ স্ট্রিমিং</string>
+    <string name="setting_rtmp_hint">সরাসরি YouTube, Facebook Live বা Twitch-এ স্ক্রিন ও অডিও লাইভ স্ট্রিম করুন</string>
+    <string name="action_live_stream">গো লাইভ (RTMP)</string>
+    <string name="live_streaming_on">লাইভ মোড চালু</string>
+    <string name="rtmp_dialog_title">RTMP লাইভ স্ট্রিম সেটআপ</string>
+    <string name="rtmp_enable_label">লাইভ স্ট্রিমিং চালু করুন</string>
+    <string name="rtmp_url_label">RTMP সার্ভার URL</string>
+    <string name="rtmp_key_label">স্ট্রিম কি (Stream Key)</string>
+    <string name="preset_youtube">YouTube Live</string>
+    <string name="preset_facebook">Facebook Live</string>
+    <string name="preset_twitch">Twitch</string>
+    <string name="preset_custom">কাস্টম</string>
+    <string name="rtmp_hint_text">চালু থাকলে স্ক্রিন রেকর্ডিং শুরু করলেই স্ক্রিন ও অডিও সরাসরি কাঙ্ক্ষিত প্ল্যাটফর্মে লাইভ হবে এবং একই সাথে ফোনেও সেভ হবে।</string>
+    <string name="nav_calls">কল</string>
+    <string name="calls_channel_recording">কল রেকর্ডিং</string>
+    <string name="calls_notification_watching">কলের অপেক্ষায়</string>
+    <string name="calls_notification_recording">কল রেকর্ড হচ্ছে…</string>
+    <string name="calls_notification_saved">কল রেকর্ডিং সেভ হয়েছে</string>
+    <string name="calls_notification_saved_one_sided">এই ডিভাইসে কলের শুধু একপক্ষের কথা রেকর্ড করা গেছে</string>
+    <string name="calls_permission_title">অনুমতি প্রয়োজন</string>
+    <string name="calls_permission_body">কল শনাক্ত ও রেকর্ড করতে মাইক্রোফোন ও ফোনের অবস্থার (phone state) অ্যাক্সেস লাগবে।</string>
+    <string name="calls_privileged_access_title">বিশেষ অ্যাক্সেস প্রয়োজন</string>
+    <string name="calls_privileged_access_body">কলের অডিও রেকর্ড করতে হলে হয় Magisk মডিউল ফ্ল্যাশ করতে হবে (README দেখুন, এরপর সবকিছু স্বয়ংক্রিয়), অথবা এই অ্যাপকে অ্যাক্সেস দিয়ে Shizuku চালু রাখতে হবে (রুট লাগে না, তবে প্রতিবার রিবুটের পর আবার চালু করতে হবে)। যেকোনো একটি সেটআপ করে এই স্ক্রিন আবার খুলুন।</string>
+    <string name="calls_shizuku_permission_title">Shizuku চালু আছে</string>
+    <string name="calls_shizuku_permission_body">Shizuku-র মাধ্যমে কল রেকর্ড করতে অ্যাপটিকে অ্যাক্সেস দিন।</string>
+    <string name="calls_action_grant">অনুমতি দিন</string>
+    <string name="calls_delete_title">রেকর্ডিং মুছবেন?</string>
+    <string name="calls_delete_message">\"%1$s\" স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="calls_recordings_empty_title">এখনো কোনো কল রেকর্ডিং নেই</string>
+    <string name="calls_recordings_empty_text">প্রতিটি কলের পর রেকর্ডিং এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।</string>
+    <string name="rtmp_presets_label">প্রিসেট</string>
+    <string name="live_status_streaming">লাইভ চলছে → %1$s (ফোনেও সেভ হচ্ছে)</string>
+    <string name="live_status_off">এই রেকর্ডিংয়ে লাইভ স্ট্রিমিং বন্ধ। \"গো লাইভ (RTMP)\" থেকে চালু করলে পরের রেকর্ডিং থেকে লাইভ শুরু হবে।</string>
+    <string name="rtmp_key_where_title">স্ট্রিম কি (Stream Key) কোথায় পাব?</string>
+    <string name="rtmp_key_open_page">%1$s-এর কি পেজ খুলুন</string>
+    <string name="rtmp_key_steps_youtube">১. YouTube Studio খুলুন (আপনার চ্যানেলে লগইন করা অবস্থায়) → Create → Go live → Stream।\n২. প্রথমবার: ফোন নম্বর দিয়ে চ্যানেল ভেরিফাই করুন; লাইভ চালু হতে ২৪ ঘণ্টা পর্যন্ত লাগতে পারে।\n৩. \"Stream key\" কপি করে নিচে পেস্ট করুন। কি-টা গোপন রাখুন — এটা যার কাছে থাকবে সে আপনার চ্যানেলে লাইভ করতে পারবে।</string>
+    <string name="rtmp_key_steps_facebook">১. Facebook Live Producer খুলুন (facebook.com/live/producer) → Create live video।\n২. ভিডিও সোর্স হিসেবে \"Streaming software\" বেছে নিন।\n৩. \"Stream key\" কপি করে নিচে পেস্ট করুন (সার্ভার URL এখানে আগেই বসানো আছে)।</string>
+    <string name="rtmp_key_steps_twitch">১. Twitch Creator Dashboard খুলুন → Settings → Stream।\n২. \"Primary Stream key\"-এর পাশে Copy চাপুন।\n৩. নিচে পেস্ট করুন। কি-টা গোপন রাখুন।</string>
+    <string name="rtmp_key_steps_custom">ধাপে ধাপে সাহায্যের জন্য উপরে YouTube, Facebook বা Twitch বেছে নিন, অথবা আপনার প্ল্যাটফর্ম \"streaming software\" / \"encoder\"-এর জন্য যে RTMP সার্ভার URL ও স্ট্রিম কি দেয় তা লিখুন।</string>
+    <string name="rtmp_next_recording_notice">এখন রেকর্ডিং চলছে, তাই এই মুহূর্তে লাইভ শুরু হবে না। এখানে সেভ করা পরিবর্তন পরের রেকর্ডিং থেকে কাজ করবে।</string>
+    <string name="rtmp_key_show">স্ট্রিম কি দেখান</string>
+    <string name="rtmp_key_hide">স্ট্রিম কি লুকান</string>
+    <string name="live_default_title">এখন লাইভে</string>
+    <string name="live_event_title_label">লাইভের শিরোনাম</string>
+    <string name="live_privacy_public">সবার জন্য</string>
+    <string name="live_privacy_unlisted">আনলিস্টেড</string>
+    <string name="live_privacy_private">প্রাইভেট</string>
+    <string name="live_privacy_friends">বন্ধুরা</string>
+    <string name="live_privacy_only_me">শুধু আমি</string>
+    <string name="live_connect_youtube_title">YouTube থেকে স্বয়ংক্রিয়ভাবে কি আনুন</string>
+    <string name="live_connect_youtube_note">একবার Google দিয়ে সাইন ইন করুন। অ্যাপ আপনার চ্যানেলে একটা লাইভ ইভেন্ট তৈরি করে সার্ভার ও কি বসিয়ে দেবে; রেকর্ডিং শুরু করলেই লাইভ নিজে থেকে চালু হবে।</string>
+    <string name="live_connect_youtube">YouTube সংযুক্ত করে লাইভ তৈরি করুন</string>
+    <string name="live_connect_facebook_title">Facebook থেকে স্বয়ংক্রিয়ভাবে কি আনুন</string>
+    <string name="live_connect_facebook_note">একবার Facebook দিয়ে সাইন ইন করুন, আপনার প্রোফাইল বা পেজ বেছে নিন, অ্যাপ নিজেই সার্ভার ও কি বসিয়ে দেবে।</string>
+    <string name="live_connect_facebook">Facebook দিয়ে সাইন ইন করুন</string>
+    <string name="live_create_facebook">লাইভ তৈরি করে কি আনুন</string>
+    <string name="live_create_again">আরেকটা নতুন লাইভ তৈরি করুন</string>
+    <string name="live_facebook_signed_in">Facebook সংযুক্ত আছে</string>
+    <string name="live_facebook_sign_out">সংযোগ বিচ্ছিন্ন করুন</string>
+    <string name="live_target_label">কোথায় লাইভ হবে</string>
+    <string name="live_target_profile">আমার প্রোফাইল</string>
+    <string name="live_connecting">সংযোগ হচ্ছে…</string>
+    <string name="live_key_ready">প্রস্তুত! \"%1$s\" তৈরি হয়েছে আর নিচে কি বসানো হয়েছে। Save চাপুন, তারপর রেকর্ডিং শুরু করলেই লাইভ হবে।</string>
+    <string name="live_error_cancelled">সাইন ইন বাতিল করা হয়েছে।</string>
+    <string name="live_error_youtube_not_enabled">এই YouTube চ্যানেলে এখনো লাইভ স্ট্রিমিং চালু নেই। YouTube Studio থেকে চালু করুন (প্রথমবার ২৪ ঘণ্টা পর্যন্ত লাগতে পারে), তারপর আবার চেষ্টা করুন।</string>
+    <string name="live_error_facebook_permission">Facebook লাইভ করার অনুমতি দেয়নি। আবার সাইন ইন করে অনুমতি দিন।</string>
+    <string name="live_error_generic">লাইভ তৈরি করা যায়নি: %1$s</string>
+    <string name="rtmp_orientation_label">লাইভ ভিডিওর দিক</string>
+    <string name="rtmp_orientation_hint">আড়াআড়ি (Landscape) দিলে YouTube ও Facebook প্লেয়ার পুরোটা ভরে দেখায়। লাইভ শুরুর আগেই বাছুন: লাইভ চলার মাঝে ফ্রেমের আকার বদলানো যায় না।</string>
+    <string name="setting_bubble_shrink">বাবল ছোট বিন্দু হয়ে থাকবে</string>
+    <string name="setting_bubble_shrink_hint">ব্যবহারের ৩ সেকেন্ড পর বাবলটা স্ক্রীনের কিনারায় ছোট একটা বিন্দু হয়ে যায়, তাই ভিডিওতে প্রায় চোখে পড়ে না। বিন্দুতে চাপলে নিয়ন্ত্রণ খুলবে।</string>
+    <string name="setting_game_mode">গেম মোড</string>
+    <string name="setting_game_mode_hint">রেকর্ড বা লাইভের সময় গেম মসৃণ রাখে: ফোন যতটুকু সহজে পারে সেই মাপে ভিডিও তৈরি করে, সর্বোচ্চ চাপ দিয়ে নয়, আর ফেসক্যাম হালকাভাবে চালায়।</string>
+</resources>

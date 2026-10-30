@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_record"
+        android:shortcutId="record"
+        android:shortcutLongLabel="@string/shortcut_record_long"
+        android:shortcutShortLabel="@string/shortcut_record_short">
+        <intent
+            android:action="com.osmanit.screenrecorder.action.RECORD"
+            android:targetClass="com.osmanit.screenrecorder.MainActivity"
+            android:targetPackage="com.osmanit.screenrecorder" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_screenshot"
+        android:shortcutId="screenshot"
+        android:shortcutLongLabel="@string/shortcut_screenshot_long"
+        android:shortcutShortLabel="@string/shortcut_screenshot_short">
+        <intent
+            android:action="com.osmanit.screenrecorder.action.SCREENSHOT_SHORTCUT"
+            android:targetClass="com.osmanit.screenrecorder.MainActivity"
+            android:targetPackage="com.osmanit.screenrecorder" />
+    </shortcut>
+</shortcuts>

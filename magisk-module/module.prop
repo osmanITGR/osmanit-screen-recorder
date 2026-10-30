@@ -1,0 +1,6 @@
+id=osmanit_screenrecorder
+name=Osmanit Screen Recorder (privileged)
+version=v4.1.0
+versionCode=6
+author=Osmanit
+description=Mounts com.osmanit.screenrecorder.premium (the whole Premium app - screen recording plus its Calls tab) as a priv-app and whitelists CAPTURE_AUDIO_OUTPUT so the Calls tab can record both sides of a phone call. Requires Magisk. See README.md before flashing.

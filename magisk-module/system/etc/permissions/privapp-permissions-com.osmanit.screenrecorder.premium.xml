@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares which signature|privileged permissions com.osmanit.screenrecorder.premium is allowed to hold once mounted
+     under /system/priv-app. Without this whitelist entry, Android silently drops the permission from the
+     app even though it is a priv-app and the manifest requests it - CAPTURE_AUDIO_OUTPUT is not granted by
+     priv-app status alone. This mounts the WHOLE Screen Recorder Premium app (screen recording + the Calls tab),
+     not a separate small app, since call recording was merged into the main app. -->
+<permissions>
+    <privapp-permissions package="com.osmanit.screenrecorder.premium">
+        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    </privapp-permissions>
+</permissions>

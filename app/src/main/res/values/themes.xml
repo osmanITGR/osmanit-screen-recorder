@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Always the dark premium look; the window colour matches it so there is no white flash at launch -->
+    <style name="Theme.ScreenRecorder" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorBackground">@color/window_background</item>
+    </style>
+
+    <!-- CaptureActivity only hosts system permission and consent dialogs -->
+    <style name="Theme.ScreenRecorder.Transparent" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

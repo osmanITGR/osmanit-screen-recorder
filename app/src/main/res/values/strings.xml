@@ -1,0 +1,370 @@
+<resources>
+    <string name="app_name">Screen Recorder</string>
+
+    <!-- Navigation -->
+    <string name="nav_record">Record</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">HD video with mic and internal audio. No watermark, no time limit.</string>
+    <string name="home_setup_title">Recording setup</string>
+    <string name="home_internal_audio_note">Some apps, such as protected streaming apps, don\'t allow their audio to be recorded.</string>
+    <string name="home_latest_title">Latest recording</string>
+    <string name="home_see_all">See all</string>
+    <string name="status_ready">Tap to record</string>
+    <string name="status_countdown">Get ready…</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_recording">Recording</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_saving">Saving…</string>
+    <string name="estimate_per_minute">About %1$s MB per minute</string>
+    <string name="tips_title">Tips</string>
+    <string name="tip_tile">Add the \"Screen record\" tile to Quick Settings to start from anywhere with one tap.</string>
+    <string name="tip_notification">Pause, resume and stop right from the notification.</string>
+    <string name="tip_bubble">Tap the floating bubble for pause, stop, screenshot, drawing on screen and facecam.</string>
+    <string name="tip_shake">Turn on \"Shake to stop\" in Settings to end a recording by shaking your phone.</string>
+
+    <!-- Actions -->
+    <string name="action_start_recording">Start recording</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_play">Play</string>
+    <string name="action_share">Share</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_more">More options</string>
+
+    <!-- Recordings -->
+    <plurals name="recordings_summary">
+        <item quantity="one">%1$d recording · %2$s total</item>
+        <item quantity="other">%1$d recordings · %2$s total</item>
+    </plurals>
+    <string name="recordings_empty_title">No recordings yet</string>
+    <string name="recordings_empty_text">Start your first recording from the Record tab.</string>
+    <string name="delete_title">Delete recording?</string>
+    <string name="delete_message">\"%1$s\" will be permanently deleted.</string>
+    <string name="rename_title">Rename recording</string>
+
+    <!-- Settings -->
+    <string name="settings_apply_next">Changes apply from the next recording.</string>
+    <string name="settings_section_video">Video</string>
+    <string name="settings_section_audio">Audio</string>
+    <string name="settings_section_controls">Controls</string>
+    <string name="settings_section_storage">Storage</string>
+    <string name="setting_resolution">Resolution</string>
+    <string name="setting_frame_rate">Frame rate</string>
+    <string name="setting_frame_rate_hint">Falls back to the highest rate your device supports</string>
+    <string name="setting_quality">Video quality</string>
+    <string name="setting_codec">Video codec</string>
+    <string name="setting_codec_hint" formatted="false">H.265 makes files about 35% smaller at the same quality</string>
+    <string name="setting_codec_hevc_unsupported">H.265 isn\'t supported on this device</string>
+    <string name="setting_estimated_size">Estimated file size</string>
+    <string name="setting_audio_source">Audio source</string>
+    <string name="setting_audio_source_hint">Internal audio is captured only from apps that allow it</string>
+    <string name="setting_mic_volume">Microphone volume</string>
+    <string name="setting_internal_volume">Internal audio volume</string>
+    <string name="setting_noise_suppression">Noise suppression</string>
+    <string name="setting_noise_suppression_hint">Reduces background noise on the microphone</string>
+    <string name="setting_noise_suppression_unavailable">Not available on this device</string>
+    <string name="setting_countdown">Countdown</string>
+    <string name="setting_bubble">Floating control bubble</string>
+    <string name="setting_bubble_hint">Shows a timer with pause and stop while recording</string>
+    <string name="setting_bubble_permission">Allow \"Display over other apps\" to turn this on</string>
+    <string name="setting_shake">Shake to stop</string>
+    <string name="setting_shake_hint">Shake your phone firmly to stop recording</string>
+    <string name="setting_screen_off">Stop when screen turns off</string>
+    <string name="setting_screen_off_hint">Locking your phone saves the recording</string>
+    <string name="setting_save_location">Save location</string>
+    <string name="setting_free_space">Free space: %1$s</string>
+
+    <!-- Option labels -->
+    <string name="resolution_native">Native (screen size)</string>
+    <string name="resolution_value">%1$sp</string>
+    <string name="fps_value">%1$s FPS</string>
+    <string name="quality_low">Low (small files)</string>
+    <string name="quality_medium">Medium</string>
+    <string name="quality_high">High</string>
+    <string name="quality_ultra">Ultra</string>
+    <string name="codec_h264">H.264 (plays everywhere)</string>
+    <string name="codec_hevc">H.265 / HEVC (smaller files)</string>
+    <string name="audio_none">No audio</string>
+    <string name="audio_mic">Microphone</string>
+    <string name="audio_internal">Internal audio</string>
+    <string name="audio_both">Mic + internal audio</string>
+    <string name="countdown_off">Off</string>
+    <plurals name="seconds_value">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <string name="percent_value">%1$d%%</string>
+
+    <!-- Recording service -->
+    <string name="channel_recording">Recording in progress</string>
+    <string name="channel_saved">Saved recordings</string>
+    <string name="notification_preparing">Preparing to record…</string>
+    <string name="notification_countdown">Recording starts in %1$d</string>
+    <string name="notification_recording">Recording screen</string>
+    <string name="notification_paused">Recording paused</string>
+    <string name="notification_saving">Saving video…</string>
+    <string name="notification_saved">Recording saved</string>
+    <string name="notification_saved_text">Tap to watch</string>
+    <string name="notification_saved_low_storage">Storage was almost full, so the recording was stopped and saved</string>
+    <string name="notification_saved_projection_revoked">Screen sharing was cancelled by the system, so the recording was stopped early. Stay in the app (or use the floating controls) for a moment after starting</string>
+    <string name="notification_failed">Recording failed</string>
+    <string name="snackbar_saved">Recording saved</string>
+    <string name="bubble_description">Recording controls</string>
+    <string name="error_start_failed">Couldn\'t start recording. Please try again.</string>
+    <string name="error_nothing_recorded">Nothing was recorded, so no file was kept.</string>
+    <string name="error_no_app">No app found to open this</string>
+    <string name="toast_audio_limited">Some audio can\'t be recorded; video is still recording</string>
+    <string name="toast_no_audio_permission">No microphone permission, recording without audio</string>
+    <string name="toast_capture_cancelled">Screen recording cancelled</string>
+
+    <!-- Quick Settings tile and launcher shortcut -->
+    <string name="tile_label">Screen record</string>
+    <string name="tile_record">Screen record</string>
+    <string name="tile_stop">Stop recording</string>
+    <string name="shortcut_record_short">Record</string>
+    <string name="shortcut_record_long">Start screen recording</string>
+
+    <!-- Screenshots, drawing and facecam -->
+    <string name="action_screenshot">Screenshot</string>
+    <string name="action_draw">Draw on screen</string>
+    <string name="action_facecam">Facecam</string>
+    <string name="action_pen">Pen on/off</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_clear">Clear drawing</string>
+    <string name="action_view">View</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_ok">OK</string>
+    <string name="action_back">Back</string>
+    <string name="pen_color">Pen color</string>
+    <string name="facecam_description">Facecam. Tap to resize, long-press to switch camera.</string>
+    <string name="notification_screenshot_saved">Screenshot saved</string>
+    <string name="error_screenshot_failed">Couldn\'t take a screenshot</string>
+    <string name="toast_overlay_needed">Allow \"Display over other apps\" in Settings to use this</string>
+    <string name="toast_camera_permission">Turn on Facecam in Settings first to allow the camera</string>
+    <string name="toast_camera_denied">Camera permission is needed for the facecam</string>
+    <string name="toast_storage_permission">Storage permission is needed to save recordings</string>
+    <string name="tile_screenshot">Screenshot</string>
+    <string name="shortcut_screenshot_short">Screenshot</string>
+    <string name="shortcut_screenshot_long">Take a screenshot</string>
+    <string name="tip_edit">Trim, shrink or mute a recording with Edit in the Recordings tab.</string>
+
+    <!-- Recordings tabs -->
+    <string name="tab_videos">Videos</string>
+    <string name="tab_screenshots">Screenshots</string>
+    <plurals name="screenshots_summary">
+        <item quantity="one">%1$d screenshot · %2$s total</item>
+        <item quantity="other">%1$d screenshots · %2$s total</item>
+    </plurals>
+    <string name="screenshots_empty_title">No screenshots yet</string>
+    <string name="screenshots_empty_text">Take one from the Record tab, the floating bubble or the Quick Settings tile.</string>
+    <string name="delete_screenshot_title">Delete screenshot?</string>
+
+    <!-- Settings: facecam and reliability -->
+    <string name="settings_section_facecam">Facecam</string>
+    <string name="setting_facecam_start">Show facecam when recording starts</string>
+    <string name="setting_facecam_hint">Switch it on or off anytime from the bubble. Tap it to resize, long-press to switch camera.</string>
+    <string name="setting_facecam_no_camera">This device has no camera</string>
+    <string name="setting_facecam_camera">Camera</string>
+    <string name="camera_front">Front</string>
+    <string name="camera_back">Back</string>
+    <string name="audio_needs_android10">Internal audio needs Android 10 or newer; this phone records the microphone only</string>
+    <string name="settings_section_reliability">Reliability</string>
+    <string name="setting_battery">Battery optimization</string>
+    <string name="setting_battery_ok">Unrestricted, so long recordings won\'t be cut off</string>
+    <string name="setting_battery_on">On. Some phones stop long recordings in the background; tap and choose \"Don\'t optimize\" or \"Unrestricted\".</string>
+    <string name="setting_notifications_off">Notifications are off</string>
+    <string name="setting_notifications_off_hint">Turn them on to see the timer and pause/stop controls while recording</string>
+    <string name="setting_xiaomi">Xiaomi / Redmi / POCO permissions</string>
+    <string name="setting_xiaomi_hint">Allow \"Display pop-up windows while running in background\" and Autostart so the bubble and facecam appear over other apps</string>
+    <string name="setting_background">Background activity</string>
+    <string name="setting_background_hint">On %1$s phones, allow background activity (and Autostart if offered) in App info → Battery so recording isn\'t stopped</string>
+
+    <!-- Video editor -->
+    <string name="editor_title">Edit video</string>
+    <string name="editor_trim">Trim</string>
+    <string name="editor_length">Length %1$s</string>
+    <string name="editor_original">Original</string>
+    <string name="editor_remove_audio">Remove audio</string>
+    <string name="editor_estimate">Estimated size: %1$s</string>
+    <string name="editor_save">Save as new video</string>
+    <string name="editor_no_changes">Trim or change a setting to save a new copy. The original stays untouched.</string>
+    <string name="editor_saved">Saved as a new video</string>
+    <string name="editor_failed">Couldn\'t save the edited video</string>
+    <string name="editor_load_failed">Couldn\'t open this video</string>
+    <string name="editor_speed">Playback speed</string>
+    <string name="speed_05x">0.5x</string>
+    <string name="speed_1x">1.0x</string>
+    <string name="speed_15x">1.5x</string>
+    <string name="speed_2x">2.0x</string>
+    <string name="editor_crop">Crop aspect ratio</string>
+    <string name="crop_original">Original</string>
+    <string name="crop_16_9">16:9 Landscape</string>
+    <string name="crop_9_16">9:16 Portrait</string>
+    <string name="crop_1_1">1:1 Square</string>
+    <string name="editor_export_gif">Export as animated GIF</string>
+    <string name="editor_bgm_title">Background music</string>
+    <string name="editor_add_bgm">Add background music (BGM)</string>
+    <string name="editor_bgm_track">Music track</string>
+
+    <!-- Secure (recording-blocked) apps -->
+    <string name="toast_stream_reconnecting">Live stream interrupted, reconnecting…</string>
+    <string name="toast_stream_stopped">Live stream stopped. The recording is still running</string>
+    <string name="toast_secure_content">This app blocks screen recording, so it records black</string>
+    <string name="secure_content_message">This app blocks screen recording (a security feature used by banking and video apps), so that part records black. Android doesn\'t let any app capture it.</string>
+    <string name="tip_secure">Banking and video apps can block recording — those parts come out black. That\'s an Android security rule no app can turn off.</string>
+    <string name="tip_calls">Recording a WhatsApp, Messenger or imo call? The video records fine. To capture the other person too, put the call on speaker — Android blocks recording their voice directly, but the mic catches it from the speaker.</string>
+
+    <!-- Calls tab: phone-call recording via a Magisk priv-app mount or Shizuku (see magisk-module/README.md) -->
+    <string name="nav_calls">Calls</string>
+    <string name="calls_channel_recording">Call recording</string>
+    <string name="calls_notification_watching">Watching for calls</string>
+    <string name="calls_notification_recording">Recording call…</string>
+    <string name="calls_notification_saved">Call recording saved</string>
+    <string name="calls_notification_saved_one_sided">Only one side of the call could be captured on this device</string>
+    <string name="calls_permission_title">Permissions needed</string>
+    <string name="calls_permission_body">Call recording needs microphone and phone-state access to detect and record calls.</string>
+    <string name="calls_privileged_access_title">Privileged access needed</string>
+    <string name="calls_privileged_access_body">Recording call audio needs either the Magisk module flashed (see its README — fully automatic after that) or Shizuku running with this app granted access (no root, but must be started again after every reboot). Set up one of the two, then reopen this screen.</string>
+    <string name="calls_shizuku_permission_title">Shizuku is running</string>
+    <string name="calls_shizuku_permission_body">Grant this app access so it can record calls through Shizuku.</string>
+    <string name="calls_action_grant">Grant</string>
+    <string name="calls_delete_title">Delete recording?</string>
+    <string name="calls_delete_message">\"%1$s\" will be permanently deleted.</string>
+    <string name="calls_recordings_empty_title">No call recordings yet</string>
+    <string name="calls_recordings_empty_text">Recordings appear here automatically after each call.</string>
+
+    <!-- Phase 1, 2, 3: Orientation, Watermark, Touches, Facecam, Audio & Editing -->
+    <string name="setting_orientation">Orientation</string>
+    <string name="orientation_auto">Auto (follows screen)</string>
+    <string name="orientation_portrait">Portrait (vertical)</string>
+    <string name="orientation_landscape">Landscape (horizontal)</string>
+
+    <string name="setting_max_duration">Auto-stop timer</string>
+    <string name="max_duration_off">Off (no limit)</string>
+    <string name="max_duration_15m">15 minutes</string>
+    <string name="max_duration_30m">30 minutes</string>
+    <string name="max_duration_1h">1 hour</string>
+    <string name="max_duration_2h">2 hours</string>
+
+    <string name="setting_single_app">Capture single app</string>
+    <string name="setting_single_app_hint">Ask to record one specific app instead of the entire screen (Android 14+)</string>
+
+    <string name="setting_show_touches">Show touches</string>
+    <string name="setting_show_touches_hint">Shows a circle on screen wherever you tap</string>
+    <string name="setting_show_touches_dev_summary">Tap to open Developer Options to turn on \"Show taps\"</string>
+
+    <string name="setting_watermark">Custom watermark</string>
+    <string name="setting_watermark_hint">Overlay your name or brand on recordings</string>
+    <string name="watermark_text_label">Watermark text</string>
+    <string name="watermark_position_label">Position</string>
+    <string name="pos_top_left">Top-Left</string>
+    <string name="pos_top_right">Top-Right</string>
+    <string name="pos_bottom_left">Bottom-Left</string>
+    <string name="pos_bottom_right">Bottom-Right</string>
+
+    <string name="setting_facecam_shape">Facecam shape</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_rounded_rect">Rounded rectangle</string>
+    <string name="shape_square">Square</string>
+
+    <string name="setting_mic_boost">Microphone boost</string>
+    <string name="setting_mic_boost_hint">Amplify quiet microphone volume</string>
+    <string name="boost_none">Normal (0 dB)</string>
+    <string name="boost_3db">+3 dB (1.4x)</string>
+    <string name="boost_6db">+6 dB (2.0x)</string>
+    <string name="boost_12db">+12 dB (4.0x)</string>
+
+    <string name="setting_bluetooth_mic">Bluetooth headset mic</string>
+    <string name="setting_bluetooth_mic_hint">Use connected wireless earbuds or Bluetooth mic</string>
+
+    <string name="draw_tool_pen">Pen</string>
+    <string name="draw_tool_arrow">Arrow</string>
+    <string name="draw_tool_rect">Rectangle</string>
+    <string name="draw_tool_circle">Circle</string>
+    <string name="draw_tool_highlighter">Highlighter</string>
+
+    <!-- Call Recording Rules & Search -->
+    <string name="setting_call_rules">Auto-record calls</string>
+    <string name="call_rule_all">All calls</string>
+    <string name="call_rule_unknown">Unknown numbers only</string>
+    <string name="call_rule_manual">Manual only (off)</string>
+    <string name="search_recordings_hint">Search recordings…</string>
+
+    <!-- Cloud Backup -->
+    <string name="action_cloud_backup">Upload to Cloud (Drive / Telegram)</string>
+    <string name="action_cloud_backup_chooser">Backup recording to…</string>
+    <string name="setting_cloud_backup">Cloud Backup (Google Drive / Telegram)</string>
+    <string name="setting_cloud_backup_hint">Tap \"Upload to Cloud\" from any recording\'s menu to sync directly to Google Drive or Telegram.</string>
+
+    <!-- RTMP Live Streaming -->
+    <string name="settings_section_live_streaming">Live Streaming (RTMP)</string>
+    <string name="settings_section_about">About &amp; support</string>
+    <string name="about_email">Email support</string>
+    <string name="about_whatsapp">WhatsApp support</string>
+    <string name="about_version">%1$s %2$s</string>
+    <string name="about_developer">Developed by OsmanIT</string>
+    <string name="setting_rtmp_title">RTMP Live Streaming</string>
+    <string name="setting_rtmp_hint">Stream screen &amp; audio directly to YouTube, Facebook Live, or Twitch</string>
+    <string name="action_live_stream">Go Live (RTMP)</string>
+    <string name="live_streaming_on">LIVE Mode ON</string>
+    <string name="rtmp_dialog_title">RTMP Live Streaming Setup</string>
+    <string name="rtmp_enable_label">Enable Live Streaming</string>
+    <string name="rtmp_url_label">RTMP Server URL</string>
+    <string name="rtmp_key_label">Stream Key</string>
+    <string name="preset_youtube">YouTube Live</string>
+    <string name="preset_facebook">Facebook Live</string>
+    <string name="preset_twitch">Twitch</string>
+    <string name="preset_custom">Custom</string>
+    <string name="rtmp_hint_text">When enabled, starting screen recording will stream your screen and audio directly live to your chosen platform, as well as save the local recording.</string>
+    <string name="rtmp_presets_label">Presets</string>
+    <string name="live_status_streaming">LIVE now → %1$s (saving locally too)</string>
+    <string name="live_status_off">Live streaming is off for this recording. Turn it on with \"Go Live (RTMP)\" and it starts with your next recording.</string>
+    <string name="rtmp_key_where_title">Where do I get the Stream Key?</string>
+    <string name="rtmp_key_open_page">Open %1$s key page</string>
+    <string name="rtmp_key_steps_youtube">1. Open YouTube Studio (signed in to your channel) → Create → Go live → Stream.\n2. First time only: verify your channel with a phone number; live access can take up to 24 hours to activate.\n3. Copy \"Stream key\" and paste it below. Keep it secret - anyone with it can stream to your channel.</string>
+    <string name="rtmp_key_steps_facebook">1. Open Facebook Live Producer (facebook.com/live/producer) → Create live video.\n2. Choose \"Streaming software\" as the video source.\n3. Copy the \"Stream key\" (the server URL is already filled in here) and paste it below.</string>
+    <string name="rtmp_key_steps_twitch">1. Open Twitch Creator Dashboard → Settings → Stream.\n2. Under \"Primary Stream key\" tap Copy.\n3. Paste it below. Keep it secret.</string>
+    <string name="rtmp_key_steps_custom">Pick YouTube, Facebook or Twitch above for step-by-step help, or enter the RTMP server URL and stream key your platform gives you for \"streaming software\" / \"encoder\".</string>
+    <string name="rtmp_next_recording_notice">A recording is running, so live streaming can\'t start now. Changes you save here apply from your next recording.</string>
+    <string name="rtmp_key_show">Show stream key</string>
+    <string name="rtmp_key_hide">Hide stream key</string>
+    <string name="live_default_title">Live now</string>
+    <string name="live_event_title_label">Live title</string>
+    <string name="live_privacy_public">Public</string>
+    <string name="live_privacy_unlisted">Unlisted</string>
+    <string name="live_privacy_private">Private</string>
+    <string name="live_privacy_friends">Friends</string>
+    <string name="live_privacy_only_me">Only me</string>
+    <string name="live_connect_youtube_title">Get the key automatically from YouTube</string>
+    <string name="live_connect_youtube_note">Sign in with Google once. The app creates a live event on your channel and fills in the server and key; the live starts by itself when you start recording.</string>
+    <string name="live_connect_youtube">Connect YouTube &amp; create live</string>
+    <string name="live_connect_facebook_title">Get the key automatically from Facebook</string>
+    <string name="live_connect_facebook_note">Sign in with Facebook once, choose your profile or a Page, and the app fills in the server and key for you.</string>
+    <string name="live_connect_facebook">Sign in with Facebook</string>
+    <string name="live_create_facebook">Create live &amp; get key</string>
+    <string name="live_create_again">Create another live event</string>
+    <string name="live_facebook_signed_in">Facebook connected</string>
+    <string name="live_facebook_sign_out">Disconnect</string>
+    <string name="live_target_label">Go live on</string>
+    <string name="live_target_profile">My profile</string>
+    <string name="live_connecting">Connecting…</string>
+    <string name="live_key_ready">Ready! \"%1$s\" was created and its key filled in below. Tap Save, then start recording to go live.</string>
+    <string name="live_error_cancelled">Sign-in was cancelled.</string>
+    <string name="live_error_youtube_not_enabled">Live streaming is not enabled on this YouTube channel yet. Turn it on in YouTube Studio (the first time can take up to 24 hours), then try again.</string>
+    <string name="live_error_facebook_permission">Facebook did not grant permission to go live. Sign in again and allow it.</string>
+    <string name="live_error_generic">Could not create the live: %1$s</string>
+    <string name="rtmp_orientation_label">Live video direction</string>
+    <string name="rtmp_orientation_hint">Landscape fills the YouTube and Facebook player. Pick it before you start: the frame shape cannot change during a live.</string>
+    <string name="setting_bubble_shrink">Shrink the bubble to a dot</string>
+    <string name="setting_bubble_shrink_hint">3 seconds after you use it, the bubble shrinks to a tiny dot at the screen edge, so it barely shows in the video. Tap the dot to open the controls.</string>
+    <string name="setting_game_mode">Game mode</string>
+    <string name="setting_game_mode_hint">Keeps your game smooth while you record or stream: picks the video size your phone handles comfortably instead of the most it can do, and runs the facecam lighter.</string>
+</resources>

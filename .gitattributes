@@ -1,0 +1,5 @@
+# Shell scripts run on Linux and Android, so they keep LF line endings even when checked out on Windows
+gradlew text eol=lf
+*.sh text eol=lf
+magisk-module/META-INF/com/google/android/update-binary text eol=lf
+magisk-module/META-INF/com/google/android/updater-script text eol=lf

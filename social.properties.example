@@ -1,0 +1,15 @@
+# Copy to social.properties (never commit it) to turn on "Connect YouTube / Facebook" in the live-stream dialog.
+# Leave a line empty, or skip the file, to hide that platform's button; pasting a stream key keeps working either way.
+
+# Facebook: developers.facebook.com -> My Apps -> Create app (type "Business" or "Other")
+#   App settings -> Basic: App ID; App settings -> Advanced -> Security: Client token
+#   Add the "Facebook Login" product, add an Android platform with both package names
+#   (com.osmanit.screenrecorder and com.osmanit.screenrecorder.premium) and the key hash of every signing key.
+facebook.appId=
+facebook.clientToken=
+
+# YouTube: console.cloud.google.com -> new project -> enable "YouTube Data API v3"
+#   OAuth consent screen (External) with the scope .../auth/youtube, then Credentials -> OAuth client ID -> Android,
+#   once per package name and signing key SHA-1 (upload key, and the Play App Signing key from Play Console).
+#   No ID goes here: Google matches the app by package name and signature. Set to true once that is done.
+youtube.enabled=false

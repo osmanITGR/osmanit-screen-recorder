@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium edition only: the Calls tab. Merged on top of src/main/AndroidManifest.xml. Kept out of the Play edition,
+     because Google Play doesn't allow these permissions or this kind of call recording. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Calls tab: phone-call recording, only functional via the Magisk priv-app mount or Shizuku -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only takes effect when this APK is mounted as a priv-app and whitelisted for it; see magisk-module/ -->
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+
+    <application>
+        <service
+            android:name=".calls.CallRecorderService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <receiver
+            android:name=".calls.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- No-root fallback for the Calls tab: lets this app talk to the Shizuku daemon when
+             CAPTURE_AUDIO_OUTPUT isn't already granted via the Magisk priv-app path. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>

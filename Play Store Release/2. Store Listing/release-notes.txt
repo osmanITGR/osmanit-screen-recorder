@@ -1,0 +1,16 @@
+<en-US>
+• Game mode: records at a size your phone handles easily, so games stay smooth
+• Live streams adapt to your network and phone temperature instead of lagging
+• Get your Facebook stream key automatically with Facebook sign-in
+• Live streams in landscape and fill the viewer's player
+• Floating bubble shrinks to a tiny dot; smaller facecam
+• Stream key hidden on screen; screenshot and live controls stay visible while recording
+</en-US>
+<bn-BD>
+• গেম মোড: ফোন যতটুকু সহজে পারে সেই মাপে রেকর্ড করে, তাই গেম মসৃণ চলে
+• লাইভ নেট আর ফোনের তাপমাত্রা অনুযায়ী নিজে মানিয়ে নেয়, আটকায় না
+• Facebook সাইন-ইন দিয়ে Stream Key স্বয়ংক্রিয়ভাবে আনুন
+• লাইভ আড়াআড়ি যায়, দর্শকের প্লেয়ার পুরোটা ভরে দেখায়
+• ভাসমান বাটন ছোট বিন্দু হয়ে থাকে; ফেসক্যাম ছোট
+• স্ক্রীনে Stream Key লুকানো; রেকর্ডিংয়ের সময়ও স্ক্রিনশট ও লাইভ বাটন দেখা যায়
+</bn-BD>
