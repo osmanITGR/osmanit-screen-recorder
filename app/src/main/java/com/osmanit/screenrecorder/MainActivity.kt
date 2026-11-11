@@ -8,6 +8,7 @@ import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import com.osmanit.screenrecorder.ads.Ads
+import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
 import com.osmanit.screenrecorder.ui.MainAppNavigation
 
@@ -25,6 +26,8 @@ class MainActivity : ComponentActivity() {
         // Play edition only: asks for consent where it is required, then starts the ads SDK. The premium
         // edition has no SDK to start, so this does nothing there.
         Ads.start(this)
+        // Play edition only: offers a new version from inside the app instead of leaving it to arrive silently
+        StoreUpdates.attach(this)
         if (savedInstanceState == null) handleShortcut(intent)
     }
 

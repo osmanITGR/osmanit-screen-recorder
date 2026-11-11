@@ -56,7 +56,13 @@ internal fun overlayParams(width: Int, height: Int, extraFlags: Int = 0) = Windo
         extraFlags,
     PixelFormat.TRANSLUCENT,
 ).apply {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+    // ALWAYS replaces SHORT_EDGES from Android 11 (and is what Android 15 does anyway for apps targeting it);
+    // Play flags SHORT_EDGES as deprecated. Android 9 and 10 have only SHORT_EDGES, so they keep it.
+    // The field itself only exists from Android 9; touching it on 7 or 8 would crash.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        @Suppress("DEPRECATION")
         layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
     }
 }

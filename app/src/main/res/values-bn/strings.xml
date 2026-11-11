@@ -306,6 +306,8 @@
     <string name="about_email">ইমেইলে সহায়তা</string>
     <string name="about_whatsapp">WhatsApp-এ সহায়তা</string>
     <string name="about_website">আমাদের ওয়েবসাইট</string>
+    <string name="store_update_ready">নতুন সংস্করণ ইনস্টলের জন্য তৈরি</string>
+    <string name="store_update_restart">রিস্টার্ট</string>
     <string name="about_version">%1$s %2$s</string>
     <string name="about_developer">তৈরি করেছে OsmanIT</string>
     <string name="setting_rtmp_title">RTMP লাইভ স্ট্রিমিং</string>

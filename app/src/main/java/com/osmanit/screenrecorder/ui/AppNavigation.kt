@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -42,6 +43,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.osmanit.screenrecorder.R
 import com.osmanit.screenrecorder.recording.CaptureAssist
+import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.recording.RecorderEvent
 import com.osmanit.screenrecorder.recording.RecorderStateHolder
@@ -65,6 +67,19 @@ fun MainAppNavigation() {
     val currentRoute = backStackEntry?.destination?.route
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
+
+    // Play edition only: a new version has been downloaded by Play and only needs a restart. It stays on
+    // screen until answered, since dismissing it by accident would mean waiting for the next run.
+    val updateReady by StoreUpdates.readyToInstall.collectAsStateWithLifecycle()
+    LaunchedEffect(updateReady) {
+        if (!updateReady) return@LaunchedEffect
+        val result = snackbarHostState.showSnackbar(
+            message = context.getString(R.string.store_update_ready),
+            actionLabel = context.getString(R.string.store_update_restart),
+            duration = SnackbarDuration.Indefinite,
+        )
+        if (result == SnackbarResult.ActionPerformed) StoreUpdates.install()
+    }
 
     LaunchedEffect(Unit) {
         RecorderStateHolder.events.collect { event ->

@@ -15,6 +15,7 @@ playServicesAuth = "22.0.0"
 facebookSdk = "18.3.0"
 playServicesAds = "23.6.0"
 userMessagingPlatform = "3.1.0"
+playAppUpdate = "2.1.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
@@ -46,6 +47,7 @@ play-services-auth = { module = "com.google.android.gms:play-services-auth", ver
 facebook-login = { module = "com.facebook.android:facebook-login", version.ref = "facebookSdk" }
 play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
 user-messaging-platform = { module = "com.google.android.ump:user-messaging-platform", version.ref = "userMessagingPlatform" }
+play-app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "playAppUpdate" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

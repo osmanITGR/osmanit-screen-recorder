@@ -326,6 +326,9 @@
     <string name="about_email">Email support</string>
     <string name="about_whatsapp">WhatsApp support</string>
     <string name="about_website">Our website</string>
+    <!-- Google Play's own update flow (Play edition): the new version is downloaded and waits for a restart -->
+    <string name="store_update_ready">A new version is ready to install</string>
+    <string name="store_update_restart">Restart</string>
     <string name="about_version">%1$s %2$s</string>
     <string name="about_developer">Developed by OsmanIT</string>
     <string name="setting_rtmp_title">RTMP Live Streaming</string>
