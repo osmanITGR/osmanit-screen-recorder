@@ -1,16 +1,14 @@
 <en-US>
-• Game mode: records at a size your phone handles easily, so games stay smooth
-• Live streams adapt to your network and phone temperature instead of lagging
-• Get your Facebook stream key automatically with Facebook sign-in
-• Live streams in landscape and fill the viewer's player
-• Floating bubble shrinks to a tiny dot; smaller facecam
-• Stream key hidden on screen; screenshot and live controls stay visible while recording
+• Recordings made during a call used to come out silent with no explanation. Android mutes the microphone for every other app while a call is running, and the app now spots that and tells you
+• The home screen says so before you record, not after
+• New "In-call audio" entry under Settings › Audio explains what Android allows during a call, and why speakerphone doesn't help
+• Settings › About now links to our website
+• Smaller fixes to how the microphone is set up and released
 </en-US>
 <bn-BD>
-• গেম মোড: ফোন যতটুকু সহজে পারে সেই মাপে রেকর্ড করে, তাই গেম মসৃণ চলে
-• লাইভ নেট আর ফোনের তাপমাত্রা অনুযায়ী নিজে মানিয়ে নেয়, আটকায় না
-• Facebook সাইন-ইন দিয়ে Stream Key স্বয়ংক্রিয়ভাবে আনুন
-• লাইভ আড়াআড়ি যায়, দর্শকের প্লেয়ার পুরোটা ভরে দেখায়
-• ভাসমান বাটন ছোট বিন্দু হয়ে থাকে; ফেসক্যাম ছোট
-• স্ক্রীনে Stream Key লুকানো; রেকর্ডিংয়ের সময়ও স্ক্রিনশট ও লাইভ বাটন দেখা যায়
+• কলের সময় করা রেকর্ডিং আগে বিনা কারণে নিঃশব্দ আসত। কল চলাকালীন Android অন্য সব অ্যাপের মাইক্রোফোন বন্ধ রাখে — অ্যাপ এখন সেটা ধরে ফেলে ও জানিয়ে দেয়
+• রেকর্ডিং শুরুর আগেই হোম স্ক্রিনে কথাটা লেখা থাকে, পরে নয়
+• সেটিংস › অডিও-তে নতুন "কলের অডিও" — কল চলাকালীন Android কী করতে দেয়, আর স্পিকারে দিলেও কেন কাজ হয় না, তা স্পষ্ট করে বলা
+• সেটিংস › সম্পর্কে এখন আমাদের ওয়েবসাইটের লিংক আছে
+• মাইক্রোফোন চালু ও বন্ধ করার কিছু ছোট ত্রুটি সংশোধন
 </bn-BD>

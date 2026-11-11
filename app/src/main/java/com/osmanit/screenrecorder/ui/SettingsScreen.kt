@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.HourglassTop
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Mic
@@ -48,6 +49,7 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.NoiseAware
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.ScreenLockPortrait
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Speed
@@ -91,6 +93,8 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.recording.CaptureAssist
+import com.osmanit.screenrecorder.recording.InCallAudio
 import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.recording.OutputFile
 import com.osmanit.screenrecorder.recording.RecorderState
@@ -132,9 +136,11 @@ fun SettingsScreen() {
     var batteryUnrestricted by remember { mutableStateOf(DeviceCompat.isIgnoringBatteryOptimizations(context)) }
     var notificationsEnabled by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
     var hasCameraPermission by remember { mutableStateOf(isGranted(context, Manifest.permission.CAMERA)) }
+    var inCallAudioOn by remember { mutableStateOf(InCallAudio.assistEnabled(context)) }
     // Which toggle to switch on once the user returns from the overlay permission screen
     var pendingOverlayToggle by rememberSaveable { mutableStateOf<String?>(null) }
     var watermarkDialogOpen by rememberSaveable { mutableStateOf(false) }
+    var inCallAudioDialogOpen by rememberSaveable { mutableStateOf(false) }
     var liveStreamDialogOpen by rememberSaveable { mutableStateOf(false) }
 
     LifecycleResumeEffect(Unit) {
@@ -142,6 +148,7 @@ fun SettingsScreen() {
         batteryUnrestricted = DeviceCompat.isIgnoringBatteryOptimizations(context)
         notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
         hasCameraPermission = isGranted(context, Manifest.permission.CAMERA)
+        inCallAudioOn = InCallAudio.assistEnabled(context)
         if (canDrawOverlays) {
             when (pendingOverlayToggle) {
                 TOGGLE_BUBBLE -> update { it.copy(floatingBubble = true) }
@@ -272,6 +279,30 @@ fun SettingsScreen() {
             ),
             onSelect = { value -> update { it.copy(audioSource = value) } },
         )
+        if (CaptureAssist.explainsInCallLimit) {
+            // This edition can't record during a call. Say so where the user looks for it, rather than leaving
+            // them to discover a silent recording, and explain what does have it.
+            ActionSetting(
+                icon = Icons.Rounded.PhoneInTalk,
+                title = stringResource(R.string.setting_in_call_audio),
+                description = stringResource(R.string.setting_in_call_audio_unavailable),
+                onClick = { inCallAudioDialogOpen = true },
+            )
+        }
+        if (CaptureAssist.serviceClass != null) {
+            // Not a stored setting: the switch lives in the system accessibility list and only the user can flip it,
+            // so this row reflects the live state (re-read on resume) and sends them there.
+            SwitchSetting(
+                icon = Icons.Rounded.PhoneInTalk,
+                title = stringResource(R.string.setting_in_call_audio),
+                description = stringResource(
+                    if (inCallAudioOn) R.string.setting_in_call_audio_on else R.string.setting_in_call_audio_hint
+                ),
+                checked = inCallAudioOn,
+                enabled = settings.audioSource.usesMic,
+                onCheckedChange = { openAccessibilitySettings(context) },
+            )
+        }
         VolumeSetting(
             icon = Icons.Rounded.Mic,
             title = stringResource(R.string.setting_mic_volume),
@@ -534,6 +565,10 @@ fun SettingsScreen() {
         )
 
         SectionTitle(R.string.settings_section_about)
+        // Premium only: that edition is distributed outside any store, so it checks for its own updates
+        // Premium only: unlocking call audio, and the edition's own update check
+        Edition.licenceSection?.invoke()
+        Edition.updateSection?.invoke()
         ActionSetting(
             icon = Icons.Rounded.Email,
             title = stringResource(R.string.about_email),
@@ -546,12 +581,22 @@ fun SettingsScreen() {
             description = OsmanIT.WHATSAPP_NUMBER,
             onClick = { OsmanIT.whatsAppSupport(context) },
         )
+        ActionSetting(
+            icon = Icons.Rounded.Language,
+            title = stringResource(R.string.about_website),
+            description = OsmanIT.WEBSITE_LABEL,
+            onClick = { OsmanIT.openWebsite(context) },
+        )
         ListItem(
             colors = clearListItemColors(),
             headlineContent = { Text(stringResource(R.string.about_version, stringResource(R.string.app_name), OsmanIT.appVersion(context))) },
             supportingContent = { Text(stringResource(R.string.about_developer)) },
             leadingContent = { Icon(Icons.Rounded.Info, contentDescription = null) },
         )
+    }
+
+    if (inCallAudioDialogOpen) {
+        InCallAudioEditionDialog(onDismiss = { inCallAudioDialogOpen = false })
     }
 
     if (watermarkDialogOpen) {
@@ -579,6 +624,24 @@ fun SettingsScreen() {
             }
         )
     }
+}
+
+/**
+ * Explains why recordings go silent during a call, for the editions that cannot lift the restriction. It is an
+ * explanation and nothing else: no upsell, no other edition named and no link out. The Play edition is the one
+ * that shows it, and a Play app may neither point people at an APK of itself nor steer them to a purchase made
+ * outside Play - so the dialog sells nothing and simply tells the user what Android is doing.
+ */
+@Composable
+private fun InCallAudioEditionDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.in_call_audio_edition_title)) },
+        text = { Text(stringResource(R.string.in_call_audio_edition_body)) },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+        },
+    )
 }
 
 @Composable

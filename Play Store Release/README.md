@@ -1,4 +1,4 @@
-# Play Store-এ প্রকাশের গাইড — Osmanit Screen Recorder 1.1.0
+# Play Store-এ প্রকাশের গাইড — Osmanit Screen Recorder 1.2.0
 
 Google Play-তে অ্যাপটা প্রকাশ করতে যা যা লাগে, সব এই ফোল্ডারে আছে, স্ক্রিনশটসহ। আপনার হাতে বাকি শুধু **প্রাইভেসি পলিসি অনলাইনে প্রকাশ করে লিংক নেওয়া** আর **foreground service-এর ডেমো ভিডিও** আপলোড করা।
 
@@ -6,14 +6,14 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 
 | ফোল্ডার | ভেতরে কী আছে |
 |---|---|
-| `1. Upload/` | `ScreenRecorder-1.1.0-play.aab`: Play-তে আপলোড করার ফাইল (আপলোড কী দিয়ে সাইন করা)। `mapping-1.1.0.txt`: এই বিল্ডের ক্র্যাশ রিপোর্ট পড়ার ফাইল। এটা AAB-এর ভেতরেও আছে, আলাদা আপলোড লাগবে না, শুধু ব্যাকআপ হিসেবে রাখুন। আগের 1.0.0-এর ফাইলগুলোও রাখা আছে। |
+| `1. Upload/` | `ScreenRecorder-1.2.0-play.aab`: Play-তে আপলোড করার ফাইল (আপলোড কী দিয়ে সাইন করা)। `mapping-1.2.0.txt`: এই বিল্ডের ক্র্যাশ রিপোর্ট পড়ার ফাইল। এটা AAB-এর ভেতরেও আছে, আলাদা আপলোড লাগবে না, শুধু ব্যাকআপ হিসেবে রাখুন। আগের 1.0.0 ও 1.1.0-এর ফাইলগুলোও রাখা আছে। |
 | `2. Store Listing/` | অ্যাপের নাম, সংক্ষিপ্ত ও পূর্ণ বিবরণ (ইংরেজি ও বাংলা), রিলিজ নোট |
 | `3. Graphics/` | ৫১২×৫১২ আইকন, ১০২৪×৫০০ feature graphic, আর ৮টা ফোন স্ক্রিনশট (ক্যাপশনসহ, এবং `raw/`-এ ক্যাপশন ছাড়া) |
 | `4. Policy/` | প্রাইভেসি পলিসি (HTML), Data safety-র উত্তর, Foreground service declaration, App content-এর বাকি উত্তর |
 
 ## এই বিল্ডটা কী
 - **প্যাকেজের নাম:** `com.osmanit.screenrecorder`। Play-তে একবার প্রকাশ করলে এটা আর কখনো বদলানো যায় না।
-- **Version:** 1.1.0 (versionCode 7)। পরের আপডেটে versionCode অবশ্যই বাড়াতে হবে (`app/build.gradle.kts`)।
+- **Version:** 1.2.0 (versionCode 8)। পরের আপডেটে versionCode অবশ্যই বাড়াতে হবে (`app/build.gradle.kts`)।
 - **Play edition:** স্ক্রিন রেকর্ডিং, স্ক্রিনশট, ফেসক্যাম, আঁকা, ওয়াটারমার্ক, এডিটর, GIF আর লাইভ স্ট্রিমিং সবই আছে। **কল রেকর্ডিং (Calls ট্যাব) নেই**, কারণ Google Play সেটা অনুমোদন করে না। সব ফিচারসহ সংস্করণটা আছে পাশের `Premium Release` ফোল্ডারে।
 - যাচাই করা হয়েছে:
   - কোনো কল-সংক্রান্ত permission বা Shizuku কোড নেই
@@ -28,7 +28,7 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 2. **Create app** চাপুন। Default language বাছুন, অ্যাপের নাম দিন, **App**, **Free**, তারপর ঘোষণাগুলোতে টিক দিন।
 
 **২. App content** (`4. Policy/` ফোল্ডারের ফাইলগুলো দেখে পূরণ করুন)
-1. Privacy policy: `privacy-policy.html` অনলাইনে প্রকাশ করে URL দিন (`app-content-answers.md`-এ পদ্ধতি লেখা আছে)।
+1. Privacy policy: `privacy-policy.html` অনলাইনে প্রকাশ করে URL দিন (`app-content-answers.md`-এ পদ্ধতি লেখা আছে)। প্রকাশিত ঠিকানা: `https://www.osmanit.online/apps-policy/screen-recorder-privacy.html` (ToS: `.../screen-recorder-terms.html`)। **সাবধান:** একই ফোল্ডারের `privacy-policy.html` অন্য অ্যাপের (Army Age Calculator), তাই `/apps-policy/` বা ওই ফাইলের লিংক এখানে দেবেন না।
 2. বাকি অংশ: Ads, App access, Content rating, Target audience, Data safety, Foreground service permissions।
 3. Foreground service ঘোষণার জন্য একটা ছোট ডেমো ভিডিও YouTube-এ **Unlisted** করে আপলোড করতে হবে।
 
@@ -41,12 +41,12 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 1. **২০২৩ সালের নভেম্বরের পরে খোলা ব্যক্তিগত (personal) অ্যাকাউন্ট হলে:** Production-এ যাওয়ার আগে **Closed testing**-এ অন্তত **১২ জন টেস্টারকে টানা ১৪ দিন** অ্যাপ ইনস্টল রাখতে হয়। তার পরেই "Apply for production" করা যায়। প্রতিষ্ঠানের (organization) অ্যাকাউন্টে এই শর্ত নেই।
 2. Testing → Closed testing (বা সরাসরি Production) → **Create new release** করুন।
 3. **Play App Signing** চালু রাখুন (ডিফল্ট)।
-4. `1. Upload/ScreenRecorder-1.1.0-play.aab` আপলোড করুন।
+4. `1. Upload/ScreenRecorder-1.2.0-play.aab` আপলোড করুন।
 5. `release-notes.txt` থেকে রিলিজ নোট পেস্ট করে **Review release → Start rollout** চাপুন।
 6. রিভিউ সাধারণত কয়েক ঘণ্টা থেকে কয়েক দিন লাগে।
 
 ## Facebook সাইন-ইন (1.1.0 থেকে) — আপলোডের পর দুটো কাজ
-1. **Play-এর সাইনিং কী Meta-তে যোগ করা:** Play App Signing চালু থাকলে Google অ্যাপটা নিজের কী দিয়ে আবার সাইন করে। তখন Facebook সাইন-ইন সেই কী চিনবে না, যতক্ষণ না এর key hash Meta-তে যোগ হয়। Play Console → Test and release → **App integrity** → App signing key certificate থেকে **SHA-1** কপি করুন। তারপর সেটা base64 key hash-এ বদলে developers.facebook.com → আপনার App → App settings → Basic → Android → **Key hashes**-এ যোগ করুন। আপলোড কী-এর hash `OUGMl4tgWFwIe+y5ZTZ1/V7vgnQ=` আগেই যোগ করা আছে।
+1. **Play-এর সাইনিং কী Meta-তে যোগ করা:** Play App Signing চালু থাকলে Google অ্যাপটা নিজের কী দিয়ে আবার সাইন করে। তখন Facebook সাইন-ইন সেই কী চিনবে না, যতক্ষণ না এর key hash Meta-তে যোগ হয়। Play Console → Test and release → **App integrity** → App signing key certificate থেকে **SHA-1** কপি করুন। তারপর সেটা base64 key hash-এ বদলে developers.facebook.com → আপনার App → App settings → Basic → Android → **Key hashes**-এ যোগ করুন। আপলোড কী-এর hash `OUGMl4tgWFwIe+y5ZTZ1/V7vgnQ=` আগেই যোগ করা আছে। Play App Signing কী (SHA-1 `3E:B2:80:1E:97:F9:B7:C3:68:2D:DF:FF:59:8C:73:17:6E:88:9E:30`)-এর hash: `PrKAHpf5t8NoLd//WYxzF26InjA=`।
 2. **সবার জন্য চালু করা:** Facebook App এখন Development mode-এ, তাই শুধু App Roles-এ যুক্ত মানুষ সাইন-ইন করতে পারেন। অন্যরা "App not active" দেখবেন। হাতে Stream Key বসানো সবার জন্য চলবে। সবার জন্য চালু করতে Meta-তে `publish_video` আর পেজের অনুমতিগুলোর জন্য **App Review** জমা দিন (সাধারণত Business verification লাগে), তারপর App Mode **Live** করুন।
 3. `4. Policy/`-এর প্রাইভেসি পলিসি আর Data safety-র উত্তর Facebook সাইন-ইন অনুযায়ী হালনাগাদ করা হয়েছে। প্রাইভেসি পলিসির অনলাইন কপিও নতুনটা দিয়ে বদলে দিন, আর Play Console-এ Data safety ফর্মে **User IDs** যোগ করুন।
 

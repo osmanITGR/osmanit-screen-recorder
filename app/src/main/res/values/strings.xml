@@ -122,6 +122,22 @@
     <string name="error_nothing_recorded">Nothing was recorded, so no file was kept.</string>
     <string name="error_no_app">No app found to open this</string>
     <string name="toast_audio_limited">Some audio can\'t be recorded; video is still recording</string>
+    <string name="toast_mic_silenced_by_call">Android blocks audio recording during a call, so this recording is silent</string>
+    <string name="mic_silenced_by_call_message">Android mutes the microphone for every other app while a call is running, so screen recordings made during a call have no sound. The video is still being recorded.</string>
+    <string name="toast_enable_in_call_audio">Turn on in-call audio in Settings to record sound during calls</string>
+    <string name="in_call_audio_offer_message">This recording is silent because Android mutes the microphone during a call. Turning on in-call audio lets Screen Recorder keep the sound.</string>
+    <string name="action_enable">Turn on</string>
+    <string name="setting_in_call_audio">In-call audio</string>
+    <string name="setting_in_call_audio_hint">Off. Screen recordings made during a call have no sound until you turn this on</string>
+    <string name="setting_in_call_audio_on">On. Put the call on speakerphone so the other person is recorded too</string>
+    <!-- Shown by editions that can't lift the call restriction: the explanation, with no way around it offered -->
+    <string name="setting_in_call_audio_unavailable">Android blocks it while a call is running. Tap to find out why</string>
+    <string name="home_in_call_audio_note">During a call Android mutes the microphone for every other app, so a recording made then has no sound.</string>
+    <string name="action_learn_more">Learn more</string>
+    <string name="in_call_audio_edition_title">Recording sound during a call</string>
+    <string name="in_call_audio_edition_body">While a call is running, Android mutes the microphone for every app except the one handling the call. That is why a screen recording made during a video call has picture but no sound. The video itself records normally.\n\nThis is a rule of the Android system, not a limit of this app. Speakerphone does not change it either: the restriction is on the app, not on the microphone.\n\nEverything outside a call records with sound as usual.</string>
+
+
     <string name="toast_no_audio_permission">No microphone permission, recording without audio</string>
     <string name="toast_capture_cancelled">Screen recording cancelled</string>
 
@@ -309,6 +325,7 @@
     <string name="settings_section_about">About &amp; support</string>
     <string name="about_email">Email support</string>
     <string name="about_whatsapp">WhatsApp support</string>
+    <string name="about_website">Our website</string>
     <string name="about_version">%1$s %2$s</string>
     <string name="about_developer">Developed by OsmanIT</string>
     <string name="setting_rtmp_title">RTMP Live Streaming</string>

@@ -56,6 +56,14 @@ fun sendRecorderAction(context: Context, intent: Intent) {
     runCatching { context.startService(intent) }
 }
 
+/**
+ * Sends the user to the system accessibility list, the only place the in-call audio service can be switched on.
+ * No app can enable it on the user's behalf, which is the point of the permission.
+ */
+fun openAccessibilitySettings(context: Context) {
+    launchOrToast(context, Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+}
+
 fun openMedia(context: Context, uri: Uri, kind: MediaKind) {
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, kind.mimeType)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deliberately minimal: no event types, no window-content retrieval, no touch exploration. The service only
+     needs to be enabled, so that this app's uid counts as an accessibility uid in the audio policy and keeps
+     receiving microphone audio from VOICE_RECOGNITION during a call. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes=""
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/capture_assist_description"
+    android:notificationTimeout="0"
+    android:summary="@string/capture_assist_summary" />

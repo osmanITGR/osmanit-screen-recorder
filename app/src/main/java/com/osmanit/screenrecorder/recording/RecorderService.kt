@@ -63,6 +63,7 @@ class RecorderService : LifecycleService() {
     private var stoppedByProjectionRevoked = false
     private var capturingScreenshot = false
     private var secureContentWarned = false
+    private var micSilenceWarned = false
     private var thermalListener: Any? = null
     private var thermalStatus = 0
 
@@ -305,7 +306,11 @@ class RecorderService : LifecycleService() {
         publish(recording)
         notifications.update(notifications.recording(recording))
 
-        if (newEngine.audioLimited) {
+        // A call that was already under way silences the mic before the engine is published, so the specific
+        // warning has to be re-checked here; it replaces the generic one, which says much less about the cause.
+        if (newEngine.micSilenced) {
+            onMicSilencedByCall(newEngine.assistAvailable)
+        } else if (newEngine.audioLimited) {
             RecorderStateHolder.emit(RecorderEvent.AudioLimited)
             toast(R.string.toast_audio_limited)
         }
@@ -348,11 +353,35 @@ class RecorderService : LifecycleService() {
         override fun onStreamTrouble(gaveUp: Boolean) {
             mainHandler.post { if (engine != null) toast(if (gaveUp) R.string.toast_stream_stopped else R.string.toast_stream_reconnecting) }
         }
+
+        override fun onMicSilenced(assistAvailable: Boolean) {
+            mainHandler.post { onMicSilencedByCall(assistAvailable) }
+        }
+
+        override fun onCallAudioTrialEnded() {
+            mainHandler.post {
+                if (engine == null) return@post
+                // Only the edition that has a trial carries the wording for it
+                val message = CallAudioTrial.endedMessage(this@RecorderService) ?: return@post
+                Toast.makeText(this@RecorderService, message, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun onEngineError(error: Throwable) {
         Log.e(TAG, "Engine error, saving what was recorded", error)
         if (engine != null) stopRecording()
+    }
+
+    /**
+     * Warn once per session that the platform is silencing our microphone - during a call it always does - so a
+     * silent recording isn't blamed on the app. Nothing can lift it from here; call audio needs the Calls feature.
+     */
+    private fun onMicSilencedByCall(assistAvailable: Boolean) {
+        if (micSilenceWarned || engine == null) return
+        micSilenceWarned = true
+        RecorderStateHolder.emit(RecorderEvent.MicSilencedByCall(assistAvailable))
+        toast(if (assistAvailable) R.string.toast_enable_in_call_audio else R.string.toast_mic_silenced_by_call)
     }
 
     /** Warn once per session that the current app blocks recording, so the black stretch isn't a mystery. */
@@ -573,6 +602,7 @@ class RecorderService : LifecycleService() {
         stoppedForLowStorage = false
         stoppedByProjectionRevoked = false
         secureContentWarned = false
+        micSilenceWarned = false
         publish(RecorderState.Idle)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()

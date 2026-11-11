@@ -41,6 +41,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.recording.CaptureAssist
 import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.recording.RecorderEvent
 import com.osmanit.screenrecorder.recording.RecorderStateHolder
@@ -84,6 +85,31 @@ fun MainAppNavigation() {
                 }
                 is RecorderEvent.Failed -> snackbarHostState.showSnackbar(context.getString(RecordingNotifications.failureText(event.reason)))
                 RecorderEvent.AudioLimited -> snackbarHostState.showSnackbar(context.getString(R.string.toast_audio_limited))
+                is RecorderEvent.MicSilencedByCall -> {
+                    // Either the fix is one tap away, or this edition can only explain what Android is doing
+                    val explainOnly = !event.assistAvailable && CaptureAssist.explainsInCallLimit
+                    val result = snackbarHostState.showSnackbar(
+                        message = context.getString(
+                            if (event.assistAvailable) R.string.in_call_audio_offer_message
+                            else R.string.mic_silenced_by_call_message
+                        ),
+                        actionLabel = when {
+                            event.assistAvailable -> context.getString(R.string.action_enable)
+                            explainOnly -> context.getString(R.string.action_learn_more)
+                            else -> null
+                        },
+                        withDismissAction = true,
+                        duration = SnackbarDuration.Long,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        if (event.assistAvailable) {
+                            openAccessibilitySettings(context)
+                        } else {
+                            // Settings › Audio holds the full explanation
+                            navController.navigateTo(Destination.SETTINGS.route)
+                        }
+                    }
+                }
                 RecorderEvent.SecureContentDetected -> snackbarHostState.showSnackbar(
                     message = context.getString(R.string.secure_content_message),
                     duration = SnackbarDuration.Long,

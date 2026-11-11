@@ -12,7 +12,9 @@ object OsmanIT {
     const val BRAND_NAME = "OsmanIT"
     const val SUPPORT_EMAIL = "osmanitgr@gmail.com"
     const val WHATSAPP_NUMBER = "+8801625251930"
+    const val WEBSITE_LABEL = "www.osmanit.online"
     private const val WHATSAPP_LINK = "https://wa.me/8801625251930"
+    private const val WEBSITE = "https://www.osmanit.online"
 
     /** Opens the mail app addressed to support, with the app and version in the subject so requests can be triaged. */
     fun emailSupport(context: Context) {
@@ -25,6 +27,9 @@ object OsmanIT {
 
     /** Opens a WhatsApp chat with support (the wa.me link also works in a browser when WhatsApp isn't installed). */
     fun whatsAppSupport(context: Context) = launch(context, Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_LINK)))
+
+    /** Opens the developer's home page. The ordinary "our website" link an app's About section carries. */
+    fun openWebsite(context: Context) = launch(context, Intent(Intent.ACTION_VIEW, Uri.parse(WEBSITE)))
 
     fun appVersion(context: Context): String =
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()

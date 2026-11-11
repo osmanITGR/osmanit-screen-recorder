@@ -13,3 +13,22 @@ facebook.clientToken=
 #   once per package name and signing key SHA-1 (upload key, and the Play App Signing key from Play Console).
 #   No ID goes here: Google matches the app by package name and signature. Set to true once that is done.
 youtube.enabled=false
+
+# Premium edition only: where it looks for its own updates (the Play edition never gets this).
+# Point it at a JSON file on your own HTTPS site, shaped like:
+#   {
+#     "versionCode": 8,
+#     "versionName": "1.2.0",
+#     "apkUrl": "https://your-site/downloads/screenrecorder-premium-1.2.0.apk",
+#     "sha256": "<64 hex characters: sha256sum of that APK>",
+#     "notes": "What changed in this version."
+#   }
+# The APK must be signed with the same key as the installed copy, or Android will refuse the update.
+# Leave this out and the "Check for updates" row stays hidden.
+premium.updateUrl=
+
+# Premium licence secret: any long random string, kept private. It must match the one in the code generator
+# (tools/licence/). Generate one with:
+#   powershell -c "$b=New-Object byte[] 32;[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b);-join($b|%{$_.ToString('x2')})"
+# Leave it empty and the premium build has no trial limit and no unlock screen.
+premium.licenceSecret=

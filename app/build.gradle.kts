@@ -21,6 +21,12 @@ val socialProperties = Properties().apply {
 val facebookAppId = socialProperties.getProperty("facebook.appId").orEmpty().trim()
 val facebookClientToken = socialProperties.getProperty("facebook.clientToken").orEmpty().trim()
 val youtubeConnect = socialProperties.getProperty("youtube.enabled").orEmpty().trim().toBoolean()
+// Where the premium edition looks for its own updates. Premium only, and only if set: a Play app may not update
+// itself (Play's Device and Network Abuse policy), so this URL never reaches that APK.
+val premiumUpdateUrl = socialProperties.getProperty("premium.updateUrl").orEmpty().trim()
+// Turns a phone's device ID into its unlock code. Premium only, and never in the Play APK: that edition is
+// free and unlimited, so it has no trial to lift and nothing to unlock.
+val premiumLicenceSecret = socialProperties.getProperty("premium.licenceSecret").orEmpty().trim()
 
 android {
     namespace = "com.osmanit.screenrecorder"
@@ -34,8 +40,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.1.0"
+        versionCode = 8
+        versionName = "1.2.0"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -57,6 +63,10 @@ android {
             dimension = "edition"
             applicationIdSuffix = ".premium"
             versionNameSuffix = "-premium"
+            // Empty when social.properties has no premium.updateUrl; the updater then hides itself
+            resValue("string", "premium_update_url", premiumUpdateUrl)
+            // Empty when no secret is configured, which leaves the edition unlimited and hides the unlock screen
+            resValue("string", "premium_licence_secret", premiumLicenceSecret)
         }
     }
 

@@ -1,0 +1,14 @@
+# The password on this folder is what really protects it: set it in cPanel -> Directory Privacy.
+# These rules only close the obvious side doors.
+
+# The customer list, its backup and the secret are never served, whatever the server is configured to do
+# with them. Removing a record rewrites the list and leaves customers.csv.bak behind, so that is covered too.
+<FilesMatch "(\.csv|\.bak|secret\.php)$">
+    Require all denied
+</FilesMatch>
+
+# No directory listing, and keep this page out of search engines.
+Options -Indexes
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

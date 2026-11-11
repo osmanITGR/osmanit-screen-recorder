@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Recorder – Terms of Service</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="favicon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:       #0d1b3e;
+      --navy-mid:   #132252;
+      --gold:       #d4a017;
+      --gold-light: #f0c040;
+      --bg:         #f5f7fc;
+      --surface:    #ffffff;
+      --text:       #1a2340;
+      --muted:      #5a6482;
+      --border:     #dde3f0;
+      --accent:     #1a3a7a;
+      --font-display: 'Sora', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg:       #0b1020;
+        --surface:  #111827;
+        --text:     #e8edf8;
+        --muted:    #8a94b0;
+        --border:   #1e2a44;
+        --accent:   #4a7adc;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg:       #0b1020;
+      --surface:  #111827;
+      --text:     #e8edf8;
+      --muted:    #8a94b0;
+      --border:   #1e2a44;
+      --accent:   #4a7adc;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 60px;
+    }
+    .header-logo {
+      height: 32px;
+      width: auto;
+    }
+    .header-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: .02em;
+    }
+    .header-title span {
+      color: var(--gold-light);
+    }
+
+    /* ── Hero strip ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a3a7a 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-wrap: balance;
+      line-height: 1.25;
+    }
+    .hero h1 .gold { color: var(--gold-light); }
+    .hero .updated {
+      margin-top: 10px;
+      font-size: .85rem;
+      color: #a8b8d8;
+    }
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 20px auto 0;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* ── Section card ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 700;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+    .section p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 10px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .section ul li { margin-bottom: 6px; }
+    .section ul li:last-child { margin-bottom: 0; }
+    .section a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .section a:hover { text-decoration: underline; }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: linear-gradient(135deg, #0d1b3e08, #d4a01712);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: .9rem;
+      color: var(--text);
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    .contact-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .contact-item {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .contact-item .label {
+      font-size: .75rem;
+      color: #a8b8d8;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+    .contact-item .value {
+      font-size: .9rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .contact-item a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: .82rem;
+      color: #7a8fb0;
+    }
+    footer a { color: var(--gold-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 540px) {
+      .section { padding: 22px 18px; }
+      .hero { padding: 36px 16px 32px; }
+      main { padding: 24px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <img src="logo-mark.webp" alt="OsmanIT logo" class="header-logo">
+      <div class="header-title">OsmanIT <span>Screen Recorder</span></div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Terms of <span class="gold">Service</span></h1>
+    <p class="updated">Effective date: November 4, 2026 &nbsp;·&nbsp; Last updated: November 10, 2026</p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <main>
+
+    <div class="section">
+      <h2><span class="section-num">1</span>Acceptance of Terms</h2>
+      <p>By downloading, installing, or using <strong>OsmanIT Screen Recorder</strong> (the "App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, do not use the App.</p>
+      <p>These Terms apply to both editions of the App:</p>
+      <ul>
+        <li>the <strong>Play edition</strong> (<code>com.osmanit.screenrecorder</code>), published on Google Play; and</li>
+        <li>the <strong>Premium edition</strong> (<code>com.osmanit.screenrecorder.premium</code>), which is not on Google Play and is obtained directly from the developer.</li>
+      </ul>
+      <p>They are separate applications and can be installed side by side. Where a clause below applies to only one of them, it says so.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">2</span>Description of the App</h2>
+      <p>OsmanIT Screen Recorder is a mobile application that lets you record your device screen, record the microphone and the sound of apps that permit it, add a facecam and a watermark, draw on the screen, edit recordings, export GIFs, and live-stream via RTMP — designed for mobile gamers and content creators.</p>
+      <p>While a phone or video call is running, Android silences the microphone for every app other than the one handling the call. Recordings made at that time therefore have no sound. The Play edition does not change this. The Premium edition can record sound during a call only after you yourself switch on an additional permission, as described in section 5.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">3</span>Permitted Use</h2>
+      <p>You may use the App only for lawful purposes. You agree not to:</p>
+      <ul>
+        <li>Record content you do not have the right to capture (e.g., copyrighted material without permission).</li>
+        <li>Record private conversations or individuals without their knowledge or consent where required by law.</li>
+        <li>Use the App to infringe any third-party intellectual property rights.</li>
+        <li>Reverse-engineer, decompile, or modify the App.</li>
+        <li>Distribute or resell the App or its premium features without written authorisation.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">4</span>Permissions &amp; Privacy</h2>
+      <p>The App requests only the permissions necessary to provide its features:</p>
+      <ul>
+        <li><strong>Screen capture</strong> – to record your display.</li>
+        <li><strong>Microphone</strong> – to capture your voice or game audio.</li>
+        <li><strong>Camera</strong> – for the facecam, only when you turn it on.</li>
+        <li><strong>Storage</strong> – to save recordings to your device.</li>
+        <li><strong>Internet</strong> – to support RTMP live streaming and the optional Facebook sign-in that creates a live video for you.</li>
+        <li><strong>Phone / call state (Premium edition only)</strong> – for the optional Calls feature, where it is legally permitted.</li>
+        <li><strong>Accessibility service (Premium edition only, off by default)</strong> – you may switch it on so that recordings keep their sound during a call. It reads nothing on your screen and performs no actions for you; see the Privacy Policy.</li>
+      </ul>
+      <p>All recordings are stored locally on your device. We do not collect, transmit, or store any of your recordings on our servers. See our <a href="https://www.osmanit.online/apps-policy/screen-recorder-privacy.html">Privacy Policy</a> for full details.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">5</span>The Premium Edition</h2>
+      <p>The Premium edition is not distributed through Google Play and is not sold through Google Play's billing. It is obtained directly from the developer, who can be reached at the addresses below, and it checks the developer's own site for its updates, which you choose to install.</p>
+      <p>Because it is installed outside a store, Android will ask you to permit installation from this source. You can remove the edition at any time by uninstalling it.</p>
+      <div class="highlight-box">
+        The Premium edition adds recording sound during a call (after you switch on the accessibility permission yourself, and with the call on speakerphone), and a Calls feature for devices set up with Shizuku or the Magisk module.
+      </div>
+      <p>Recording a conversation may require the consent of everyone taking part, and in some countries it is unlawful without it. You are responsible for knowing and following the law where you are; see section 3.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">6</span>Intellectual Property</h2>
+      <p>All rights, title, and interest in the App — including its code, design, trademarks, and content — are owned by <strong>OsmanIT</strong>. Nothing in these Terms grants you any ownership of the App or its underlying technology.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">7</span>Disclaimer of Warranties</h2>
+      <p>The App is provided "as is" and "as available" without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement.</p>
+      <p>We do not warrant that the App will be uninterrupted, error-free, or compatible with every device or Android version.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">8</span>Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, OsmanIT shall not be liable for any indirect, incidental, special, or consequential damages arising out of your use of or inability to use the App, including loss of data or recordings.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">9</span>Governing Law</h2>
+      <p>These Terms are governed by the laws of Bangladesh. Any disputes shall be subject to the exclusive jurisdiction of the courts of Bangladesh.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="section-num">10</span>Changes to These Terms</h2>
+      <p>We may update these Terms from time to time. The updated version will be published at <a href="https://www.osmanit.online/apps-policy/screen-recorder-terms.html">https://www.osmanit.online/apps-policy/screen-recorder-terms.html</a> with a revised effective date. Continued use of the App after changes constitutes your acceptance of the new Terms.</p>
+    </div>
+
+    <div class="contact-card">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contact Us
+      </h2>
+      <p style="color:#a8b8d8;font-size:.9rem;margin-bottom:16px;">If you have any questions about these Terms, please reach out.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="label">Developer</div>
+          <div class="value">OsmanIT</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:osmanitgr@gmail.com">osmanitgr@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="label">WhatsApp</div>
+          <div class="value"><a href="https://wa.me/8801625251930">+880 1625-251930</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Website</div>
+          <div class="value"><a href="https://www.osmanit.online" target="_blank" rel="noopener">osmanit.online</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Facebook</div>
+          <div class="value"><a href="https://www.facebook.com/share/1G6gHqNCzg/" target="_blank" rel="noopener">OsmanIT Page</a></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 OsmanIT. All rights reserved. &nbsp;·&nbsp;
+    <a href="https://www.osmanit.online/apps-policy/screen-recorder-privacy.html">Privacy Policy</a>
+  </footer>
+
+</body>
+</html>

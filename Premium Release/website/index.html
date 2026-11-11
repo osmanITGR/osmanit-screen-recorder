@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্ক্রিন রেকর্ডার প্রিমিয়াম — OsmanIT</title>
+<meta name="description" content="কল চলাকালীন অডিওসহ স্ক্রিন রেকর্ডিং। ওয়াটারমার্ক নেই, সময়সীমা নেই। সরাসরি ডাউনলোড।">
+<meta name="theme-color" content="#0a0604">
+
+<!-- সাইটের নিজস্ব আইকন সেট, /assets/ থেকেই — আলাদা কিছু আপলোড করতে হয় না -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="স্ক্রিন রেকর্ডার প্রিমিয়াম — OsmanIT">
+<meta property="og:description" content="কল চলাকালীন অডিওসহ স্ক্রিন রেকর্ডিং। সরাসরি ডাউনলোড।">
+<meta property="og:url" content="https://www.osmanit.online/screenrecorder/">
+<meta property="og:image" content="https://www.osmanit.online/assets/og-image.jpg">
+<link rel="canonical" href="https://www.osmanit.online/screenrecorder/">
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/kalpurush.woff2">
+<style>
+@font-face{font-family:"Kalpurush";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/kalpurush.woff2) format("woff2")}
+
+:root{
+  --ink:#0a0604; --ink2:#100a07; --text:#f5eee7; --dim:#85766a;
+  --panel:#150e0a; --panel2:#1c1410;
+  --line:rgba(255,184,120,.14); --line2:rgba(255,184,120,.28);
+  --ember:#ff6a13; --amber:#ffb52e; --shadow:rgba(0,0,0,.9);
+  --font:"Kalpurush","Noto Sans Bengali","Nirmala UI",Vrinda,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --ink:#faf6f1; --ink2:#f3ece4; --text:#21150d; --dim:#80736a;
+    --panel:#fff; --panel2:#f6efe8;
+    --line:rgba(110,60,10,.14); --line2:rgba(110,60,10,.28);
+    --ember:#e5560a; --amber:#b86500; --shadow:rgba(60,30,0,.28);
+  }
+}
+
+*{box-sizing:border-box}
+/* The base goes on html, not body: every rem below is measured from here. Bengali sits optically smaller
+   than Latin at the same size, so the scale starts a step up from the usual 16px and the lines sit looser. */
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:0 16px 64px; font:1rem/1.75 var(--font);
+  color:var(--text); background:var(--ink); min-height:100vh;
+  background-image:
+    radial-gradient(60% 40% at 50% -5%, rgba(255,106,19,.20), transparent 70%),
+    radial-gradient(45% 30% at 100% 0%, rgba(255,181,46,.12), transparent 70%);
+  background-repeat:no-repeat;
+}
+main{max-width:660px;margin:0 auto}
+
+/* ---- header ---------------------------------------------------------- */
+.top{display:flex;align-items:center;gap:10px;padding:18px 2px 8px}
+.top img{width:32px;height:32px;border-radius:9px}
+.top b{font-size:1rem;letter-spacing:.02em}
+.top a{margin-inline-start:auto;color:var(--dim);text-decoration:none;font-size:.95rem}
+.top a:hover{color:var(--amber)}
+
+/* ---- hero ------------------------------------------------------------ */
+.hero{text-align:center;padding:26px 0 6px}
+.mark{
+  width:104px;height:104px;border-radius:24px;display:block;margin:0 auto 18px;
+  box-shadow:0 14px 44px rgba(255,106,19,.26), 0 0 0 1px var(--line2);
+}
+.pill{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--amber);border:1px solid var(--line2);border-radius:999px;
+  padding:6px 14px;margin-bottom:12px;
+}
+h1{font-size:1.8rem;line-height:1.4;margin:0 0 10px;letter-spacing:-.01em}
+.lede{color:var(--dim);margin:0;font-size:1.05rem}
+
+/* ---- cards ----------------------------------------------------------- */
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:22px;margin:18px 0;box-shadow:0 10px 30px -22px var(--shadow);
+}
+.card h2{
+  font-size:.88rem;font-weight:700;letter-spacing:.11em;color:var(--amber);
+  margin:0 0 15px;text-transform:uppercase;
+}
+.card.download{text-align:center;border-color:var(--line2)}
+
+/* ---- download -------------------------------------------------------- */
+.btn{
+  display:block;text-decoration:none;text-align:center;
+  background:linear-gradient(135deg,var(--ember),var(--amber));
+  color:#2a1300;font-weight:700;font-size:1.1rem;
+  padding:18px 20px;border-radius:14px;
+  box-shadow:0 10px 26px -10px rgba(255,106,19,.7);
+}
+.btn:active{transform:translateY(1px)}
+.meta{color:var(--dim);font-size:.95rem;margin:13px 0 0}
+details{margin-top:12px;text-align:start}
+summary{
+  color:var(--dim);font-size:.92rem;cursor:pointer;list-style:none;
+  text-align:center;padding:6px;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--amber)}
+.hash{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.8rem;line-height:1.65;word-break:break-all;color:var(--dim);
+  background:var(--ink2);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin:8px 0 0;
+}
+
+/* ---- features -------------------------------------------------------- */
+.feat{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+/* At the larger type two columns turn cramped before the phone runs out of width, so they stack sooner */
+@media (max-width:480px){.feat{grid-template-columns:1fr}}
+.feat div{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:16px}
+.feat svg{width:23px;height:23px;stroke:var(--amber);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-size:1.03rem;margin:8px 0 4px}
+.feat span{color:var(--dim);font-size:.93rem;line-height:1.6}
+
+/* ---- lists ----------------------------------------------------------- */
+ol,ul{margin:0;padding-inline-start:1.35em}
+li{margin-bottom:12px}
+li:last-child{margin-bottom:0}
+.note{color:var(--dim);font-size:1rem;margin:0}
+b.hl{color:var(--text)}
+
+/* ---- contact --------------------------------------------------------- */
+.ways{display:flex;gap:12px;flex-wrap:wrap}
+.way{
+  flex:1 1 150px;text-align:center;text-decoration:none;color:var(--text);
+  background:var(--panel2);border:1px solid var(--line2);border-radius:13px;
+  padding:15px 10px;font-size:1.02rem;
+}
+.way:hover{border-color:var(--amber)}
+.way small{display:block;color:var(--dim);font-size:.88rem;margin-top:3px}
+
+footer{color:var(--dim);font-size:.9rem;text-align:center;margin-top:30px}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="top">
+    <img src="/assets/apple-touch-icon.png" alt="" width="30" height="30">
+    <b>OsmanIT</b>
+    <a href="/">মূল সাইট →</a>
+  </div>
+
+  <div class="hero">
+    <img class="mark" src="app-icon.jpg" alt="স্ক্রিন রেকর্ডার" width="104" height="104">
+    <p class="pill">প্রিমিয়াম সংস্করণ</p>
+    <h1>স্ক্রিন রেকর্ডার প্রিমিয়াম</h1>
+    <p class="lede">কল চলাকালীন অডিওসহ রেকর্ডিং — যা প্লে স্টোর সংস্করণে সম্ভব নয়।</p>
+  </div>
+
+  <div class="card download">
+    <!-- এই তিনটি লাইন make-release.ps1 নিজেই বদলে দেয় -->
+    <a class="btn" href="ScreenRecorder-Premium-1.2.0.apk">APK ডাউনলোড করুন</a>
+    <p class="meta">সংস্করণ 1.2.0 · 4.4 MB · Android 7.0 বা নতুন</p>
+    <details>
+      <summary>ফাইলটি আসল কিনা মিলিয়ে দেখুন</summary>
+      <p class="hash">SHA-256: 07049cff2dfa56a38946a759ce5bf49c6703d809e052efc04ef00549c60b22f8</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>যা আছে</h2>
+    <div class="feat">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+        <b>কলের অডিও</b>
+        <span>ভিডিও কলের সময়েও শব্দসহ রেকর্ডিং</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v12H3z"/><path d="M8 21h8M12 17v4"/></svg>
+        <b>ওয়াটারমার্ক নেই</b>
+        <span>সময়সীমা নেই, বিজ্ঞাপন নেই</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+        <b>ফেসক্যাম</b>
+        <span>স্ক্রিনের সাথে নিজের ভিডিও</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 7h11v10H4z"/><path d="m15 11 5-3v8l-5-3z"/></svg>
+        <b>লাইভ স্ট্রিম</b>
+        <span>YouTube ও Facebook-এ সরাসরি</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ইনস্টল করার নিয়ম</h2>
+    <ol>
+      <li>উপরের বাটন থেকে APK ডাউনলোড করুন।</li>
+      <li>ডাউনলোড করা ফাইলে চাপ দিন। <b class="hl">“অজানা সোর্স”</b> অনুমতি চাইলে দিয়ে দিন — প্লে স্টোরের বাইরের অ্যাপ ইনস্টল করতে Android এটি একবারই চায়।</li>
+      <li>অ্যাপ খুলে <b class="hl">সেটিংস → অডিও → কলের অডিও</b> চালু করুন।</li>
+      <li>কল রেকর্ড করার সময় কলটি <b class="hl">স্পিকারে</b> দিন — নইলে শুধু আপনার নিজের কথা রেকর্ড হবে।</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>আপডেট</h2>
+    <p class="note">
+      একবার ইনস্টল করার পর নতুন সংস্করণ এলে অ্যাপই জানিয়ে দেবে —
+      <b class="hl">সেটিংস → আপডেট দেখুন</b> থেকে সরাসরি আপডেট করতে পারবেন। আর এই পেজে আসতে হবে না।
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>জেনে রাখুন</h2>
+    <ul>
+      <li>কলের অডিও মাইক্রোফোন দিয়ে রেকর্ড হয়, তাই স্পিকারে না দিলে অন্য পক্ষের কথা আসবে না।</li>
+      <li>অনেক দেশে অন্য পক্ষের সম্মতি ছাড়া কল রেকর্ড করা আইনত নিষিদ্ধ। রেকর্ড করার আগে জানিয়ে নেওয়াই উচিত।</li>
+      <li>প্লে স্টোরের নীতিতে এই সুবিধা দেওয়ার অনুমতি নেই, তাই এই সংস্করণটি সেখানে পাওয়া যাবে না।</li>
+      <li>প্রিমিয়াম ও প্লে সংস্করণ আলাদা অ্যাপ — দুটো একসাথে ফোনে রাখা যায়।</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>সমস্যা হলে</h2>
+    <div class="ways">
+      <a class="way" href="https://wa.me/8801625251930">WhatsApp<small>+880 1625-251930</small></a>
+      <a class="way" href="mailto:osmanitgr@gmail.com">ইমেইল<small>osmanitgr@gmail.com</small></a>
+    </div>
+  </div>
+
+  <footer>© OsmanIT · <a href="/">www.osmanit.online</a></footer>
+
+</main>
+</body>
+</html>

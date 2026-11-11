@@ -12,13 +12,15 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
+import android.media.AudioRecordingConfiguration
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
-import android.media.MediaRecorder
 import android.media.audiofx.NoiseSuppressor
 import android.media.projection.MediaProjection
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Display
@@ -54,11 +56,30 @@ class RecordingEngine(
 
         /** The live stream dropped and is reconnecting, or ([gaveUp]) has stopped for good. The recording carries on. */
         fun onStreamTrouble(gaveUp: Boolean) = Unit
+
+        /** The trial minutes of call audio are spent; the recording carries on without the microphone. */
+        fun onCallAudioTrialEnded() = Unit
+
+        /**
+         * The audio framework is feeding our microphone capture silence instead of sound, which is what happens
+         * for the whole length of a voice/video call: the calling app captures with a privacy-sensitive source,
+         * and the platform then zero-fills every other app's capture. The recording carries on, silent.
+         *
+         * [assistAvailable] is true when this edition ships the accessibility service that would lift the
+         * silencing but the user hasn't switched it on, so the message can point them at the fix.
+         */
+        fun onMicSilenced(assistAvailable: Boolean) = Unit
     }
 
     /** True when audio was requested but some or all of it couldn't be captured. */
     var audioLimited = false
         private set
+
+    /** True once the platform has been caught silencing our mic capture, which a call in progress always does. */
+    val micSilenced: Boolean get() = micSilenceReported.get()
+
+    /** True when in-call audio could be unlocked here, but the user hasn't switched the service on yet. */
+    val assistAvailable: Boolean get() = CaptureAssist.serviceClass != null && !InCallAudio.assistEnabled(context)
 
     private val streamingEnabled = settings.rtmpEnabled && settings.rtmpUrl.isNotBlank()
 
@@ -89,6 +110,13 @@ class RecordingEngine(
     private var micReader: AudioSourceReader? = null
     private var internalReader: AudioSourceReader? = null
     private var noiseSuppressor: NoiseSuppressor? = null
+    private var silenceWatcher: AudioManager.AudioRecordingCallback? = null
+    private val silenceHandler = Handler(Looper.getMainLooper())
+    private val micSilenceReported = AtomicBoolean(false)
+    private val assistSwapTried = AtomicBoolean(false)
+    @Volatile private var micSource = InCallAudio.MIC_SOURCE
+    private var callAudioTrialArmed = false
+    @Volatile private var callAudioExpired = false
     private var audioTrack = -1
     private var sampleRate = 0
     private var audioChannels = 1
@@ -126,6 +154,7 @@ class RecordingEngine(
             muxer = MuxerWrapper(output.newMuxer(), expectedTracks = if (audioCodec != null) 2 else 1)
             micReader?.start()
             internalReader?.start()
+            watchMicSilencing()
             videoThread = Thread({ guarded(::videoLoop) }, "video-encoder").apply { start() }
             if (audioCodec != null) {
                 audioThread = Thread({ guarded(::audioLoop) }, "audio-encoder").apply { start() }
@@ -508,15 +537,127 @@ class RecordingEngine(
         }
     }
 
+    /**
+     * Android silences, rather than fails, a microphone capture during a call: the recording keeps a
+     * full-length but perfectly silent audio track. Playback capture is no help either, because
+     * USAGE_VOICE_COMMUNICATION is not among the capturable usages. Watch for the silencing, and - when the
+     * user has switched on the accessibility service that exempts this app's uid - move the capture onto
+     * [InCallAudio.ASSISTED_SOURCE], which the audio policy lets such a uid keep. Only if that isn't
+     * available, or doesn't help, tell the user the recording will be silent.
+     */
+    private fun watchMicSilencing() {
+        if (micReader == null) return
+        val am = context.getSystemService(AudioManager::class.java) ?: return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            // isClientSilenced() arrived in Android 10; below it, the audio mode is the only hint available
+            if (InCallAudio.inCall(context)) onMicSilenceDetected()
+            return
+        }
+        val watcher = object : AudioManager.AudioRecordingCallback() {
+            override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
+                checkSilenced(configs)
+            }
+        }
+        runCatching {
+            am.registerAudioRecordingCallback(watcher, null)
+            silenceWatcher = watcher
+            // Our own capture may have appeared in the configuration before the callback was registered, and the
+            // silenced flag can land a moment after it, so poll the current state a few times as well as listening.
+            pollSilenced()
+            for (delayMs in longArrayOf(1_000, 4_000)) silenceHandler.postDelayed(::pollSilenced, delayMs)
+        }.onFailure { Log.w(TAG, "Could not watch for silenced capture", it) }
+    }
+
+    private fun pollSilenced() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val am = context.getSystemService(AudioManager::class.java) ?: return
+        runCatching { checkSilenced(am.activeRecordingConfigurations) }
+    }
+
+    /** Session id is read fresh every time, because swapping the source gives the reader a new one. */
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun checkSilenced(configs: List<AudioRecordingConfiguration>) {
+        val session = micReader?.audioSessionId ?: return
+        if (configs.any { it.clientAudioSessionId == session && it.isClientSilenced }) onMicSilenceDetected()
+    }
+
+    /** Try the exempt source first; warn only when there is nothing left to try. */
+    private fun onMicSilenceDetected() {
+        if (stopRequested.get()) return
+        if (swapToAssistedSource()) {
+            // Confirm it actually un-silenced us; if it didn't, this comes straight back and we warn then
+            silenceHandler.postDelayed(::pollSilenced, ASSIST_VERIFY_DELAY_MS)
+            return
+        }
+        reportMicSilenced()
+    }
+
+    /**
+     * Rebuilds the microphone capture on [InCallAudio.ASSISTED_SOURCE] in place, keeping the mixer's ring
+     * buffer and timeline untouched. Returns true when a swap was handed over, i.e. there is a reason to wait
+     * before warning the user. Only ever tried once per recording.
+     */
+    private fun swapToAssistedSource(): Boolean {
+        val mic = micReader ?: return false
+        if (micSource == InCallAudio.ASSISTED_SOURCE || !assistSwapTried.compareAndSet(false, true)) return false
+        if (!InCallAudio.assistEnabled(context)) return false
+        val replacement = buildMicRecord(sampleRate, InCallAudio.ASSISTED_SOURCE) ?: return false
+        if (!mic.swapTo(replacement)) {
+            replacement.release()
+            return false
+        }
+        micSource = InCallAudio.ASSISTED_SOURCE
+        Log.i(TAG, "Mic was silenced; swapped onto the accessibility-exempt source")
+        startCallAudioTrial()
+        return true
+    }
+
+    /**
+     * A locked copy records [CallAudioTrial.TRIAL_MINUTES] of call audio and then goes quiet, so the user hears
+     * what the edition does before paying for it. The video is never interrupted - only the microphone's share
+     * of the mix is dropped - and ordinary recording outside a call is never touched by any of this.
+     */
+    private fun startCallAudioTrial() {
+        if (!CallAudioTrial.applies || callAudioTrialArmed) return
+        if (!CallAudioTrial.limitReached(context)) return
+        callAudioTrialArmed = true
+        silenceHandler.postDelayed({
+            if (stopRequested.get()) return@postDelayed
+            callAudioExpired = true
+            Log.i(TAG, "Call-audio trial spent; muting the microphone for the rest of this recording")
+            listener.onCallAudioTrialEnded()
+        }, CallAudioTrial.TRIAL_MINUTES * 60_000L)
+    }
+
+    /** Once per recording: the platform is zero-filling our mic capture, so the user gets a silent track. */
+    private fun reportMicSilenced() {
+        if (!micSilenceReported.compareAndSet(false, true)) return
+        Log.w(TAG, "Mic capture silenced by the platform; a call is most likely in progress")
+        audioLimited = true
+        listener.onMicSilenced(assistAvailable = CaptureAssist.serviceClass != null && !InCallAudio.assistEnabled(context))
+    }
+
     @SuppressLint("MissingPermission") // checked in setupAudio
     private fun createMicReader(rate: Int): AudioSourceReader? {
-        // AudioSource.MIC on purpose, not VOICE_COMMUNICATION: during a WhatsApp/Messenger/imo call on speakerphone,
-        // the remote party's voice can only be captured acoustically through the speaker. VOICE_COMMUNICATION would
-        // apply echo cancellation and strip exactly that, leaving only the near end. (Android never lets a normal app
-        // capture the call's audio stream directly.) MIC keeps both sides when the call is on speaker.
-        val record = buildRecord(rate, AudioFormat.CHANNEL_IN_MONO) { setAudioSource(MediaRecorder.AudioSource.MIC) } ?: return null
+        // Outside a call MIC is the better tuned source, and the exemption buys nothing; during one it is always
+        // silenced, so start on the exempt source instead when this edition and this user make that possible.
+        // (VOICE_COMMUNICATION is no use either way: it would apply echo cancellation and strip exactly the far
+        // end heard through the speaker, and being privacy-sensitive it loses to the calling app's own capture.)
+        val source = if (InCallAudio.assistEnabled(context) && InCallAudio.inCall(context)) {
+            InCallAudio.ASSISTED_SOURCE
+        } else {
+            InCallAudio.MIC_SOURCE
+        }
+        val record = buildMicRecord(rate, source) ?: return null
+        micSource = source
+        // Recording started while the call was already under way: the trial clock starts with it
+        if (source == InCallAudio.ASSISTED_SOURCE) startCallAudioTrial()
         return AudioSourceReader(record, channels = 1, sampleRate = rate, name = "mic-reader")
     }
+
+    @SuppressLint("MissingPermission") // checked in setupAudio
+    private fun buildMicRecord(rate: Int, source: Int): AudioRecord? =
+        buildRecord(rate, AudioFormat.CHANNEL_IN_MONO) { setAudioSource(source) }
 
     @RequiresApi(Build.VERSION_CODES.Q)
     @SuppressLint("MissingPermission") // checked in setupAudio
@@ -617,7 +758,9 @@ class RecordingEngine(
             if (outPts == RecordingTimeline.DROPPED) continue
 
             if (master === micReader) {
-                AudioMath.mix(masterSamples, frames, micGain, if (secondary != null) secondarySamples else null, secondaryFrames, internalGain, mixed, frames, audioChannels)
+                // Dropping the gain, rather than stopping the reader, keeps the timeline and the mix untouched
+                val gain = if (callAudioExpired) 0f else micGain
+                AudioMath.mix(masterSamples, frames, gain, if (secondary != null) secondarySamples else null, secondaryFrames, internalGain, mixed, frames, audioChannels)
             } else {
                 AudioMath.mix(null, 0, micGain, masterSamples, frames, internalGain, mixed, frames, audioChannels)
             }
@@ -730,6 +873,9 @@ class RecordingEngine(
                 am.isBluetoothScoOn = false
             }
         }
+        silenceHandler.removeCallbacksAndMessages(null)
+        silenceWatcher?.let { watcher -> runCatching { am?.unregisterAudioRecordingCallback(watcher) } }
+        silenceWatcher = null
         micReader?.release()
         micReader = null
         internalReader?.release()
@@ -763,6 +909,8 @@ class RecordingEngine(
         private const val JOIN_TIMEOUT_MS = 4_000L
         private const val EOS_TIMEOUT_NS = 2_500_000_000L
         private const val SILENCE_FILL_NS = 200_000_000L
+        // Long enough for the swapped-in source to appear in the recording configuration before we judge it
+        private const val ASSIST_VERIFY_DELAY_MS = 1_500L
         private const val SYNC_REQUEST_INTERVAL_NS = 500_000_000L
         // Within what YouTube and Facebook recommend for 1080p, and what a good mobile uplink sustains
         private const val STREAM_MAX_BITRATE = 8_000_000

@@ -97,6 +97,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.recording.CaptureAssist
 import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.recording.RecorderService
 import com.osmanit.screenrecorder.recording.RecorderState
@@ -437,6 +438,14 @@ private fun SetupCard(settings: RecordingSettings, onOpenSettings: () -> Unit) {
             if (settings.audioSource.usesInternal) {
                 Text(
                     text = stringResource(R.string.home_internal_audio_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            // Said before the recording, not only after a silent one comes out: this edition can't record calls
+            if (CaptureAssist.explainsInCallLimit && settings.audioSource.usesMic) {
+                Text(
+                    text = stringResource(R.string.home_in_call_audio_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

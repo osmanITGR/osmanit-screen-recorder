@@ -1,0 +1,30 @@
+# Goes in public_html/screenrecorder/ on the cPanel host, next to the APK and update.json.
+# Everything here is a convenience, not a requirement: the in-app updater reads raw bytes and does not
+# care about Content-Type. What it does care about is that update.json is never served from a stale cache.
+
+# Apache's default mime.types has no entry for .apk, so a browser download can end up unnamed or opened
+# as text. This gives it the right type.
+AddType application/vnd.android.package-archive .apk
+
+# No directory listing: visitors see index.html, not a file index.
+Options -Indexes
+
+<IfModule mod_headers.c>
+    # The manifest decides whether an update exists, so a cached copy means users keep being told the old
+    # version is the latest. Never cache it.
+    <FilesMatch "update\.json$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+
+    # The APK filename carries the version, so each release is a new URL and can be cached hard.
+    <FilesMatch "\.apk$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
+
+# An APK is already a compressed archive; compressing it again gains nothing and only risks a server
+# sending a Content-Length that doesn't match the bytes the client ends up with.
+<IfModule mod_deflate.c>
+    SetEnvIfNoCase Request_URI \.apk$ no-gzip dont-vary
+</IfModule>

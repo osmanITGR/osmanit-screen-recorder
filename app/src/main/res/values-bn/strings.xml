@@ -122,6 +122,21 @@
     <string name="error_nothing_recorded">কিছুই রেকর্ড হয়নি, তাই কোনো ফাইল রাখা হয়নি।</string>
     <string name="error_no_app">এটি খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
     <string name="toast_audio_limited">কিছু অডিও রেকর্ড করা যাচ্ছে না; ভিডিও রেকর্ডিং চলছে</string>
+    <string name="toast_mic_silenced_by_call">কল চলাকালীন Android অডিও রেকর্ড করতে দেয় না, তাই এই রেকর্ডিং নিঃশব্দ</string>
+    <string name="mic_silenced_by_call_message">কল চলাকালীন Android অন্য সব অ্যাপের জন্য মাইক্রোফোন বন্ধ রাখে, তাই কলের সময় করা স্ক্রিন রেকর্ডিংয়ে কোনো শব্দ থাকে না। ভিডিও ঠিকঠাক রেকর্ড হচ্ছে।</string>
+    <string name="toast_enable_in_call_audio">কলের সময় শব্দ রেকর্ড করতে সেটিংস থেকে কলের অডিও চালু করুন</string>
+    <string name="in_call_audio_offer_message">কল চলাকালীন Android মাইক্রোফোন বন্ধ রাখে, তাই এই রেকর্ডিং নিঃশব্দ। কলের অডিও চালু করলে স্ক্রিন রেকর্ডার শব্দসহ রেকর্ড করতে পারবে।</string>
+    <string name="action_enable">চালু করুন</string>
+    <string name="setting_in_call_audio">কলের অডিও</string>
+    <string name="setting_in_call_audio_hint">বন্ধ। এটি চালু না করা পর্যন্ত কলের সময় করা স্ক্রিন রেকর্ডিংয়ে শব্দ থাকবে না</string>
+    <string name="setting_in_call_audio_on">চালু। অন্য পক্ষের কথাও রেকর্ড করতে কলটি স্পিকারে দিন</string>
+    <string name="setting_in_call_audio_unavailable">কল চলাকালীন Android এটি আটকে রাখে। কারণ জানতে চাপ দিন</string>
+    <string name="home_in_call_audio_note">কল চলাকালীন Android অন্য সব অ্যাপের মাইক্রোফোন বন্ধ রাখে, তাই তখনকার রেকর্ডিংয়ে শব্দ থাকে না।</string>
+    <string name="action_learn_more">বিস্তারিত</string>
+    <string name="in_call_audio_edition_title">কলের সময় শব্দ রেকর্ডিং</string>
+    <string name="in_call_audio_edition_body">কল চলাকালীন Android কল পরিচালনা করা অ্যাপ ছাড়া বাকি সব অ্যাপের জন্য মাইক্রোফোন বন্ধ রাখে। এ কারণেই ভিডিও কলের সময় করা স্ক্রিন রেকর্ডিংয়ে ছবি থাকে, শব্দ থাকে না। ভিডিও ঠিকঠাকই রেকর্ড হয়।\n\nএটি Android সিস্টেমের নিয়ম, এই অ্যাপের সীমাবদ্ধতা নয়। কলটি স্পিকারে দিলেও বদলাবে না — বাধাটা অ্যাপের উপর, মাইক্রোফোনের উপর নয়।\n\nকল ছাড়া বাকি সব রেকর্ডিং আগের মতোই শব্দসহ হয়।</string>
+
+
     <string name="toast_no_audio_permission">মাইক্রোফোনের অনুমতি নেই, তাই অডিও ছাড়া রেকর্ড হবে</string>
     <string name="toast_capture_cancelled">স্ক্রিন রেকর্ডিং বাতিল করা হয়েছে</string>
 
@@ -290,6 +305,7 @@
     <string name="settings_section_about">সম্পর্কে ও সহায়তা</string>
     <string name="about_email">ইমেইলে সহায়তা</string>
     <string name="about_whatsapp">WhatsApp-এ সহায়তা</string>
+    <string name="about_website">আমাদের ওয়েবসাইট</string>
     <string name="about_version">%1$s %2$s</string>
     <string name="about_developer">তৈরি করেছে OsmanIT</string>
     <string name="setting_rtmp_title">RTMP লাইভ স্ট্রিমিং</string>

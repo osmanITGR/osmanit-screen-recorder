@@ -1,0 +1,4 @@
+# Build outputs: make-release.ps1 puts these here, and they are 4.5 MB each.
+# The page, update.json and .htaccess are the sources; the APK is not.
+*.apk
+customers.csv

@@ -1,4 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">স্ক্রিন রেকর্ডার প্রিমিয়াম</string>
+
+    <string name="capture_assist_label">স্ক্রিন রেকর্ডার: কলের অডিও</string>
+    <string name="capture_assist_summary">কল চলাকালীন স্ক্রিন রেকর্ডিংয়ে শব্দ রাখতে দেয়</string>
+    <string name="capture_assist_description">কল চলাকালীন Android অন্য সব অ্যাপের জন্য মাইক্রোফোন বন্ধ রাখে, তাই ভিডিও কলের সময় করা স্ক্রিন রেকর্ডিংয়ে কোনো শব্দ থাকে না। এটি চালু করলে স্ক্রিন রেকর্ডার কল চলাকালীনও অডিও রেকর্ড করতে পারবে। এটি আপনার স্ক্রিন, উইন্ডো বা টাইপ করা কিছুই পড়ে না, এবং আপনার হয়ে কোনো কাজ করে না। যখন খুশি বন্ধ করতে পারেন; কল ছাড়া রেকর্ডিং এটি ছাড়াই চলে।</string>
+    <string name="toast_call_audio_trial_ended">ট্রায়াল: কলের অডিও %1$d মিনিট রেকর্ড হয়েছে। ভিডিও চলতে থাকবে।</string>
+    <string name="licence_locked_title">কলের অডিও আনলক করুন</string>
+    <string name="licence_locked_hint">ট্রায়ালে প্রতি রেকর্ডিংয়ে কলের অডিও %1$d মিনিট। আনলক করতে চাপ দিন</string>
+    <string name="licence_unlocked_title">কলের অডিও আনলক করা</string>
+    <string name="licence_unlocked_hint">ধন্যবাদ। এই ফোনে কল রেকর্ডিংয়ে কোনো সীমা নেই</string>
+    <string name="licence_dialog_title">কলের অডিও আনলক</string>
+    <string name="licence_dialog_body">আনলক না করা পর্যন্ত এই ফোনে প্রতি রেকর্ডিংয়ে কলের অডিও %1$d মিনিট রেকর্ড হবে। বাকি সবকিছু — স্ক্রিন, শব্দ, দৈর্ঘ্য — দুই অবস্থাতেই সীমাহীন।\n\nনিচের আইডিটি ডেভেলপারকে পাঠান। ফিরতি কোডটি শুধু এই ফোনেই কাজ করবে।</string>
+    <string name="licence_device_id_hint">আপনার ডিভাইস আইডি — কপি করতে চাপ দিন</string>
+    <string name="licence_device_id_copied">ডিভাইস আইডি কপি হয়েছে</string>
+    <string name="licence_code_label">আনলক কোড</string>
+    <string name="licence_code_wrong">এই কোডটি এই ফোনের নয়। মিলিয়ে দেখুন, বা নতুন কোড চেয়ে নিন।</string>
+    <string name="licence_unlock_action">আনলক</string>
+    <string name="licence_ask_action">কোড চান</string>
+    <string name="licence_unlocked_toast">আনলক হয়েছে। এখন কলের অডিও পুরোটাই রেকর্ড হবে।</string>
+    <string name="update_check_title">আপডেট দেখুন</string>
+    <string name="update_check_hint">এই সংস্করণ ডেভেলপারের সাইট থেকে নিজেই আপডেট হয়</string>
+    <string name="update_checking">দেখা হচ্ছে…</string>
+    <string name="update_up_to_date">আপনার কাছে সর্বশেষ সংস্করণই আছে</string>
+    <string name="update_available_title">%1$s সংস্করণ এসেছে</string>
+    <string name="update_no_notes">নতুন একটি সংস্করণ এসেছে।</string>
+    <string name="update_downloading">ডাউনলোড হচ্ছে। এই স্ক্রিনটি খোলা রাখুন।</string>
+    <string name="update_install">আপডেট করুন</string>
+    <string name="update_allow">ইনস্টলের অনুমতি দিন</string>
+    <string name="update_error_not_configured">এই বিল্ডে আপডেট ব্যবস্থা সেট করা নেই</string>
+    <string name="update_error_network">আপডেট সার্ভারে পৌঁছানো যায়নি</string>
+    <string name="update_error_manifest">আপডেটের তথ্য পড়া যায়নি</string>
+    <string name="update_error_corrupt">ডাউনলোডের চেকসাম মেলেনি, তাই ফাইলটি বাতিল করা হয়েছে</string>
+    <string name="update_error_signature">ফাইলটি এই অ্যাপের আসল আপডেট নয়, তাই বাতিল করা হয়েছে</string>
+    <string name="update_error_install">আপডেট ইনস্টল করা যায়নি</string>
 </resources>

@@ -39,6 +39,7 @@ sealed interface RecorderEvent {
     data class Failed(val reason: FailureReason) : RecorderEvent
     data object AudioLimited : RecorderEvent
     data object SecureContentDetected : RecorderEvent
+    data class MicSilencedByCall(val assistAvailable: Boolean) : RecorderEvent
     data class ScreenshotSaved(val uri: Uri) : RecorderEvent
 }
 

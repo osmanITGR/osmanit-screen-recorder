@@ -8,12 +8,37 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Only takes effect when this APK is mounted as a priv-app and whitelisted for it; see magisk-module/ -->
     <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    <!-- In-app updates from the developer's own site. Deliberately premium-only: Play's Device and Network Abuse
+         policy forbids a Play app from updating itself, and REQUEST_INSTALL_PACKAGES may not be used for it. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application>
         <service
             android:name=".calls.CallRecorderService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
+
+        <!-- Unlocks in-call audio for screen recording without root: the audio policy exempts the uid of an
+             enabled accessibility service from call silencing when it captures from VOICE_RECOGNITION. The
+             service itself does nothing - see CaptureAssistService. The user switches it on in Settings. -->
+        <service
+            android:name=".recording.CaptureAssistService"
+            android:exported="false"
+            android:label="@string/capture_assist_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/capture_assist_service" />
+        </service>
+
+        <!-- Receives the install session's status; its one real job is to launch the confirmation screen -->
+        <receiver
+            android:name=".update.InstallResultReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".calls.BootReceiver"
