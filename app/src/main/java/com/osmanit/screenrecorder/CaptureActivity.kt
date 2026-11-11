@@ -1,14 +1,17 @@
 package com.osmanit.screenrecorder
 
 import android.Manifest
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,6 +34,7 @@ class CaptureActivity : ComponentActivity() {
 
     private var settings: RecordingSettings? = null
     private var flowLaunched = false
+    private var overlayDialog: AlertDialog? = null
     private val isScreenshot: Boolean get() = intent.getStringExtra(EXTRA_MODE) == MODE_SCREENSHOT
 
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
@@ -46,6 +50,10 @@ class CaptureActivity : ComponentActivity() {
         }
         if (results[Manifest.permission.CAMERA] == false) current = current.copy(facecamOnStart = false)
         settings = current
+        checkOverlayPermission()
+    }
+
+    private val overlayLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         requestCapture()
     }
 
@@ -69,6 +77,10 @@ class CaptureActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         settings = savedInstanceState?.getBundle(KEY_SETTINGS)?.let(RecordingSettings::fromBundle)
         flowLaunched = savedInstanceState?.getBoolean(KEY_FLOW_LAUNCHED) ?: false
+        if (savedInstanceState?.getBoolean(KEY_OVERLAY_DIALOG) == true) {
+            showOverlayExplanation()
+            return
+        }
         if (flowLaunched) return // recreated while a system dialog is open; its result is still delivered
 
         val state = RecorderStateHolder.state.value
@@ -93,6 +105,7 @@ class CaptureActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
         settings?.let { outState.putBundle(KEY_SETTINGS, it.toBundle()) }
         outState.putBoolean(KEY_FLOW_LAUNCHED, flowLaunched)
+        outState.putBoolean(KEY_OVERLAY_DIALOG, overlayDialog != null)
     }
 
     private fun requestPermissions(current: RecordingSettings) {
@@ -112,7 +125,49 @@ class CaptureActivity : ComponentActivity() {
             }
         }
         flowLaunched = true
-        if (needed.isEmpty()) requestCapture() else permissionLauncher.launch(needed.toTypedArray())
+        if (needed.isEmpty()) checkOverlayPermission() else permissionLauncher.launch(needed.toTypedArray())
+    }
+
+    /** The bubble, facecam and watermark draw over other apps; ask only when one of them is switched on. */
+    private fun checkOverlayPermission() {
+        val current = settings
+        val wantsOverlay = current != null && (current.floatingBubble || current.facecamOnStart || current.watermarkEnabled)
+        if (isScreenshot || !wantsOverlay || Settings.canDrawOverlays(this)) {
+            requestCapture()
+            return
+        }
+        showOverlayExplanation()
+    }
+
+    // Explain first: dropping the user into a system screen with no reason given is what makes people deny it
+    private fun showOverlayExplanation() {
+        overlayDialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.overlay_prompt_title)
+            .setMessage(R.string.overlay_prompt_message)
+            .setPositiveButton(R.string.setup_open_settings) { _, _ ->
+                overlayDialog = null
+                try {
+                    overlayLauncher.launch(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                } catch (e: ActivityNotFoundException) {
+                    requestCapture()
+                }
+            }
+            .setNegativeButton(R.string.overlay_prompt_skip) { _, _ ->
+                overlayDialog = null
+                requestCapture()
+            }
+            .setOnCancelListener {
+                overlayDialog = null
+                requestCapture()
+            }
+            .show()
+    }
+
+    override fun onDestroy() {
+        // Recreated (e.g. rotated) while asking: drop this copy quietly, the new activity shows it again
+        overlayDialog?.setOnCancelListener(null)
+        overlayDialog?.dismiss()
+        super.onDestroy()
     }
 
     private fun requestCapture() {
@@ -144,6 +199,7 @@ class CaptureActivity : ComponentActivity() {
     companion object {
         private const val KEY_SETTINGS = "settings"
         private const val KEY_FLOW_LAUNCHED = "flow_launched"
+        private const val KEY_OVERLAY_DIALOG = "overlay_dialog"
         private const val EXTRA_MODE = "mode"
         private const val MODE_SCREENSHOT = "screenshot"
         private const val PANEL_CLOSE_DELAY_MS = 600L

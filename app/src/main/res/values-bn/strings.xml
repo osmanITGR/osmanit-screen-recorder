@@ -383,4 +383,40 @@
     <string name="setting_bubble_shrink_hint">ব্যবহারের ৩ সেকেন্ড পর বাবলটা স্ক্রীনের কিনারায় ছোট একটা বিন্দু হয়ে যায়, তাই ভিডিওতে প্রায় চোখে পড়ে না। বিন্দুতে চাপলে নিয়ন্ত্রণ খুলবে।</string>
     <string name="setting_game_mode">গেম মোড</string>
     <string name="setting_game_mode_hint">রেকর্ড বা লাইভের সময় গেম মসৃণ রাখে: ফোন যতটুকু সহজে পারে সেই মাপে ভিডিও তৈরি করে, সর্বোচ্চ চাপ দিয়ে নয়, আর ফেসক্যাম হালকাভাবে চালায়।</string>
+
+    <!-- প্রথমবার চালু হওয়ার সেটআপ স্ক্রীন -->
+    <string name="setup_title">অনুমতি সেটআপ</string>
+    <string name="setup_subtitle">প্রতিটি অনুমতি কী কাজে লাগে তা নিচে লেখা আছে। বাটনে চাপ দিন, অনুমতি দিন, তারপর এখানে ফিরে আসুন। সবুজ টিক মানে কাজ হয়ে গেছে।</string>
+    <string name="setup_grant">অনুমতি দিন</string>
+    <string name="setup_open_settings">সেটিংস খুলুন</string>
+    <string name="setup_done">অ্যাপ ব্যবহার শুরু করুন</string>
+    <string name="setup_skip">এখন বাদ দিন</string>
+    <string name="setup_later_note">এগুলো পরে অ্যাপের সেটিংস ট্যাব থেকেও বদলাতে পারবেন।</string>
+    <string name="setup_blocked_hint">দুবার \"অনুমতি দেবেন না\" চাপলে Android আর জিজ্ঞেস করে না। সেটিংসে গিয়ে Permissions (অনুমতি) খুলে সেখান থেকে চালু করুন।</string>
+    <string name="setup_mic_title">মাইক্রোফোন</string>
+    <string name="setup_mic_desc">রেকর্ডিংয়ে যেকোনো শব্দের জন্য এটি লাগবে: আপনার কণ্ঠ এবং ফোনের নিজের শব্দ (গেম, ভিডিও)। এটি ছাড়া রেকর্ডিং নিঃশব্দ হবে।</string>
+    <string name="setup_overlay_title">অন্য অ্যাপের উপরে দেখানো</string>
+    <string name="setup_overlay_desc">রেকর্ডিং চলার সময় ভাসমান বাবল এবং কাউন্টডাউন টাইমার অন্য অ্যাপের উপরে দেখাতে এটি আবশ্যক।</string>
+    <string name="setup_notif_title">নোটিফিকেশন</string>
+    <string name="setup_notif_desc">Android 13 ও তার উপরে নোটিফিকেশন বারে রেকর্ডিং নিয়ন্ত্রণ ও অবস্থা দেখাতে এবং যেকোনো জায়গা থেকে পজ বা বন্ধ করতে এটি আবশ্যক।</string>
+    <string name="setup_battery_title">ব্যাটারি অপটিমাইজেশন</string>
+    <string name="setup_battery_desc">প্রস্তাবিত। এই অ্যাপকে ব্যাটারি অপটিমাইজেশন থেকে বাদ দিলে Android দীর্ঘ রেকর্ডিং পটভূমিতে বন্ধ করবে না।</string>
+    <string name="setup_incall_title">কল অডিও (অ্যাক্সেসিবিলিটি)</string>
+    <string name="setup_incall_desc">WhatsApp, Messenger, IMO বা ফোন কল শব্দসহ রেকর্ড করার জন্য। কল চলাকালীন Android অন্য সব অ্যাপের মাইক বন্ধ রাখে; এটি চালু করলে স্ক্রীন রেকর্ডার শব্দ রেকর্ড করতে পারবে। এটি আপনার স্ক্রীন বা টাইপ করা কিছুই পড়ে না।</string>
+    <string name="setup_incall_action">কীভাবে চালু করব</string>
+    <string name="setup_screen_off_note">রেকর্ডিং চলার সময় স্ক্রীন নিজে থেকেই চালু থাকবে। পাওয়ার বাটন চেপে স্ক্রীন বন্ধ করলে Android ছবি পাঠানো বন্ধ করে দেয়: তখন ভিডিও কালো হয়ে যায়, যদিও শব্দ রেকর্ড হতে থাকে।</string>
+
+    <!-- রেকর্ডিং শুরুর আগে, শুধু বাবল, ফেসক্যাম বা ওয়াটারমার্ক চালু থাকলে -->
+    <string name="overlay_prompt_title">ভাসমান নিয়ন্ত্রণের অনুমতি দেবেন?</string>
+    <string name="overlay_prompt_message">রেকর্ডিংয়ের সময় অন্য অ্যাপের উপরে ভাসমান বাবল, ফেসক্যাম বা ওয়াটারমার্ক দেখাতে পরের স্ক্রীনে স্ক্রীন রেকর্ডারের জন্য \"Display over other apps\" (অন্য অ্যাপের উপরে দেখানো) চালু করুন, তারপর Back চাপুন।\n\nএগুলো ছাড়াও রেকর্ড করতে পারেন।</string>
+    <string name="overlay_prompt_skip">এগুলো ছাড়া রেকর্ড</string>
+
+    <!-- কলের অডিও চালুর ধাপে ধাপে গাইড -->
+    <string name="in_call_guide_title">কলের অডিও চালু করুন</string>
+    <string name="in_call_guide_intro">কল চলাকালীন Android কলের অ্যাপ ছাড়া অন্য সব অ্যাপের মাইক বন্ধ রাখে, তাই রেকর্ডিং নিঃশব্দ হয়। এটি চালু করলে স্ক্রীন রেকর্ডার শব্দ রেকর্ড করতে পারবে। এটি আপনার স্ক্রীন বা টাইপ করা কিছুই পড়ে না, আর যেকোনো সময় বন্ধ করা যায়।</string>
+    <string name="in_call_guide_step_enable">১. \"খুলুন\" চাপুন, \"স্ক্রিন রেকর্ডার: কলের অডিও\" বেছে নিন (\"Installed apps\" বা \"Downloaded apps\"-এর ভেতরে থাকতে পারে), চালু করুন এবং নিশ্চিত করুন।</string>
+    <string name="in_call_guide_step_restricted">২. যদি Android \"Restricted setting\" (সীমাবদ্ধ সেটিং) দেখায়, OK চাপুন। তারপর \"অ্যাপের তথ্য\" চাপুন, উপরে ডান কোণের ⋮ মেনু খুলুন, \"Allow restricted settings\" বেছে নিয়ে নিশ্চিত করুন। এবার আবার ১ নম্বর ধাপ করুন।</string>
+    <string name="in_call_guide_speaker">জরুরি: কলটি স্পিকারে দিন। Android কোনো অ্যাপকেই অপর পক্ষের কণ্ঠ সরাসরি রেকর্ড করতে দেয় না, তাই সেটা শুধু স্পিকার থেকে মাইকের মাধ্যমে রেকর্ড হয়।</string>
+    <string name="in_call_guide_open">খুলুন</string>
+    <string name="in_call_guide_app_info">অ্যাপের তথ্য</string>
 </resources>

@@ -142,6 +142,7 @@ fun SettingsScreen() {
     var pendingOverlayToggle by rememberSaveable { mutableStateOf<String?>(null) }
     var watermarkDialogOpen by rememberSaveable { mutableStateOf(false) }
     var inCallAudioDialogOpen by rememberSaveable { mutableStateOf(false) }
+    var inCallGuideOpen by rememberSaveable { mutableStateOf(false) }
     var liveStreamDialogOpen by rememberSaveable { mutableStateOf(false) }
 
     LifecycleResumeEffect(Unit) {
@@ -301,7 +302,9 @@ fun SettingsScreen() {
                 ),
                 checked = inCallAudioOn,
                 enabled = settings.audioSource.usesMic,
-                onCheckedChange = { openAccessibilitySettings(context) },
+                onCheckedChange = {
+                    if (inCallAudioOn) openAccessibilitySettings(context) else inCallGuideOpen = true
+                },
             )
         }
         VolumeSetting(
@@ -600,6 +603,9 @@ fun SettingsScreen() {
 
     if (inCallAudioDialogOpen) {
         InCallAudioEditionDialog(onDismiss = { inCallAudioDialogOpen = false })
+    }
+    if (inCallGuideOpen) {
+        InCallAudioGuideDialog(onDismiss = { inCallGuideOpen = false })
     }
 
     if (watermarkDialogOpen) {

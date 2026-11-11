@@ -67,6 +67,7 @@ class RecorderService : LifecycleService() {
     private var thermalListener: Any? = null
     private var thermalStatus = 0
 
+    private var screenAwake: ScreenAwake? = null
     private var bubble: FloatingBubble? = null
     private var countdownOverlay: CountdownOverlay? = null
     private var facecam: FacecamOverlay? = null
@@ -337,6 +338,8 @@ class RecorderService : LifecycleService() {
         }
         mainHandler.post(ticker)
         mainHandler.postDelayed(storageCheck, STORAGE_CHECK_MS)
+
+        if (screenAwake == null) screenAwake = ScreenAwake(this).also { it.start() }
 
         if (stopWhenStarted) stopRecording()
     }
@@ -645,6 +648,8 @@ class RecorderService : LifecycleService() {
     }
 
     private fun stopControls() {
+        screenAwake?.stop()
+        screenAwake = null
         stopThermalWatch()
         mainHandler.removeCallbacks(autoStopRunnable)
         autoStopRemainingMs = 0

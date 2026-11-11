@@ -387,4 +387,40 @@
     <string name="setting_bubble_shrink_hint">3 seconds after you use it, the bubble shrinks to a tiny dot at the screen edge, so it barely shows in the video. Tap the dot to open the controls.</string>
     <string name="setting_game_mode">Game mode</string>
     <string name="setting_game_mode_hint">Keeps your game smooth while you record or stream: picks the video size your phone handles comfortably instead of the most it can do, and runs the facecam lighter.</string>
+
+    <!-- First-run setup screen -->
+    <string name="setup_title">Setup Permissions</string>
+    <string name="setup_subtitle">Each item below says what it is for. Tap its button, allow it, and come back here. A green tick means it\'s done.</string>
+    <string name="setup_grant">Allow</string>
+    <string name="setup_open_settings">Open Settings</string>
+    <string name="setup_done">Start Using App</string>
+    <string name="setup_skip">Skip for now</string>
+    <string name="setup_later_note">You can change all of these later from the app\'s Settings tab.</string>
+    <string name="setup_blocked_hint">Android won\'t ask again after you deny twice. In Settings, open Permissions and allow it there.</string>
+    <string name="setup_mic_title">Microphone</string>
+    <string name="setup_mic_desc">Needed for any sound in your recordings: your voice and also the phone\'s own sound (games, videos). Without it, recordings are silent.</string>
+    <string name="setup_overlay_title">Display Over Other Apps</string>
+    <string name="setup_overlay_desc">Required to show the floating control bubble and countdown timer on top of other apps while recording is in progress.</string>
+    <string name="setup_notif_title">Notifications</string>
+    <string name="setup_notif_desc">Required on Android 13 and above to show the recording controls and status in the notification area, and to let you pause or stop from anywhere.</string>
+    <string name="setup_battery_title">Battery Optimization</string>
+    <string name="setup_battery_desc">Recommended. Excluding this app from battery optimization prevents Android from stopping a long recording in the background to save power.</string>
+    <string name="setup_incall_title">In-Call Audio (Accessibility)</string>
+    <string name="setup_incall_desc">For recording WhatsApp, Messenger, IMO or phone calls with sound. During a call Android mutes the microphone for every other app; this switch lets Screen Recorder keep the sound. It does not read your screen or anything you type.</string>
+    <string name="setup_incall_action">Show me how</string>
+    <string name="setup_screen_off_note">The screen stays on by itself while recording. If you turn it off with the power button, Android stops sending the picture: the video goes black although the sound keeps recording.</string>
+
+    <!-- Asked before the recording starts, only when the bubble, facecam or watermark is switched on -->
+    <string name="overlay_prompt_title">Allow the floating controls?</string>
+    <string name="overlay_prompt_message">To show the floating bubble, facecam or watermark over other apps while recording, allow \"Display over other apps\" for Screen Recorder on the next screen, then press Back.\n\nYou can also record without them.</string>
+    <string name="overlay_prompt_skip">Record without</string>
+
+    <!-- In-call audio step-by-step guide -->
+    <string name="in_call_guide_title">Turn on in-call audio</string>
+    <string name="in_call_guide_intro">During a call Android mutes the microphone for every app except the call app, so recordings come out silent. This switch lets Screen Recorder keep the sound. It does not read your screen or anything you type, and you can turn it off at any time.</string>
+    <string name="in_call_guide_step_enable">1. Tap \"Open\", choose \"Screen Recorder: in-call audio\" (it may be under \"Installed apps\" or \"Downloaded apps\"), turn it on and confirm.</string>
+    <string name="in_call_guide_step_restricted">2. If Android says \"Restricted setting\", tap OK. Then tap \"App info\", open the ⋮ menu at the top right, choose \"Allow restricted settings\" and confirm. Now repeat step 1.</string>
+    <string name="in_call_guide_speaker">Important: put the call on speakerphone. Android never lets any app record the other person\'s voice directly, so it is recorded only from the speaker through the microphone.</string>
+    <string name="in_call_guide_open">Open</string>
+    <string name="in_call_guide_app_info">App info</string>
 </resources>

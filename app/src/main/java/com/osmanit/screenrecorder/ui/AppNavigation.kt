@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
@@ -27,7 +28,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -48,10 +53,13 @@ import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.recording.RecorderEvent
 import com.osmanit.screenrecorder.recording.RecorderStateHolder
 import com.osmanit.screenrecorder.recording.RecordingNotifications
+import com.osmanit.screenrecorder.settings.SettingsRepository
 import com.osmanit.screenrecorder.theme.Gold
 import com.osmanit.screenrecorder.theme.InkMuted
 import com.osmanit.screenrecorder.theme.Navy
 import com.osmanit.screenrecorder.theme.OnGold
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 private enum class Destination(val route: String, @param:StringRes val label: Int, val icon: ImageVector) {
     HOME("home", R.string.nav_record, Icons.Rounded.RadioButtonChecked),
@@ -67,6 +75,27 @@ fun MainAppNavigation() {
     val currentRoute = backStackEntry?.destination?.route
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val repo = remember { SettingsRepository(context) }
+    val setupFlow = remember(repo) { repo.setupDone.map<Boolean, Boolean?> { it } }
+    val setupDone by setupFlow.collectAsStateWithLifecycle(initialValue = null)
+    val scope = rememberCoroutineScope()
+    var inCallGuideOpen by rememberSaveable { mutableStateOf(false) }
+
+    when (setupDone) {
+        // Still reading; showing the main screen here would flash it before the setup guide on first launch
+        null -> {
+            Box(Modifier.fillMaxSize().premiumBackground())
+            return
+        }
+        false -> {
+            SetupScreen(onDone = { scope.launch { repo.markSetupDone() } })
+            return
+        }
+        true -> Unit
+    }
+
+    if (inCallGuideOpen) InCallAudioGuideDialog(onDismiss = { inCallGuideOpen = false })
 
     // Play edition only: a new version has been downloaded by Play and only needs a restart. It stays on
     // screen until answered, since dismissing it by accident would mean waiting for the next run.
@@ -118,7 +147,7 @@ fun MainAppNavigation() {
                     )
                     if (result == SnackbarResult.ActionPerformed) {
                         if (event.assistAvailable) {
-                            openAccessibilitySettings(context)
+                            inCallGuideOpen = true
                         } else {
                             // Settings › Audio holds the full explanation
                             navController.navigateTo(Destination.SETTINGS.route)

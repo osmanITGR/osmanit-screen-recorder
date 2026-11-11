@@ -29,6 +29,14 @@ class SettingsRepository(context: Context) {
         dataStore.edit { prefs -> transform(prefs.toSettings()).writeTo(prefs) }
     }
 
+    val setupDone: Flow<Boolean> = dataStore.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { it[Keys.SETUP_DONE] ?: false }
+
+    suspend fun markSetupDone() {
+        dataStore.edit { it[Keys.SETUP_DONE] = true }
+    }
+
     private object Keys {
         val RESOLUTION = intPreferencesKey("resolution")
         val FRAME_RATE = intPreferencesKey("frame_rate")
@@ -62,6 +70,7 @@ class SettingsRepository(context: Context) {
         val RTMP_URL = stringPreferencesKey("rtmp_url")
         val RTMP_STREAM_KEY = stringPreferencesKey("rtmp_stream_key")
         val RTMP_ORIENTATION = stringPreferencesKey("rtmp_orientation")
+        val SETUP_DONE = booleanPreferencesKey("setup_done")
     }
 
     private fun Preferences.toSettings(): RecordingSettings {
