@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play edition overrides. During a call Android mutes the microphone for every other app, and this edition has
+     no in-call audio service, so the speakerphone advice in the shared tip only holds for the premium edition. -->
+<resources>
+    <string name="tip_calls">Recording a WhatsApp, Messenger or imo call? The video records fine, but Android mutes the microphone for other apps during a call, so the recording has no sound.</string>
+</resources>

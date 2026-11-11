@@ -15,4 +15,7 @@ object Edition {
     val callsScreen: (@Composable () -> Unit)? = null
     val updateSection: (@Composable () -> Unit)? = null
     val licenceSection: (@Composable () -> Unit)? = null
+
+    /** Says on the home screen that this version records no call audio. */
+    val homeNotice: (@Composable () -> Unit)? = { CallAudioNotice() }
 }

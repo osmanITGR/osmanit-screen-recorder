@@ -204,6 +204,7 @@ fun HomeScreen(onOpenSettings: () -> Unit, onOpenRecordings: () -> Unit) {
         Spacer(Modifier.height(28.dp))
         settings?.let { SetupCard(it, onOpenSettings) }
         Spacer(Modifier.height(16.dp))
+        Edition.homeNotice?.invoke()
         LatestRecordingCard(onOpenRecordings)
         TipsCard()
     }
