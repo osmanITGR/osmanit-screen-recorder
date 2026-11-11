@@ -1,14 +1,12 @@
 <en-US>
-• During a call Android mutes the microphone for every other app, so recordings made then are silent. The app now spots that and warns you, before and after recording
-• New "In-call audio" entry in Settings › Audio explains what Android allows, and why speakerphone doesn't help
-• The app now tells you when a new version is ready to install
-• Settings › About now links to our website
-• Ads now support the app — only on the recordings and settings screens, never while you record
+• Fixed: the app closed right after opening on version 1.2.0. Sorry about that!
+• New first-run setup screen explains each permission and helps you allow it
+• The screen now stays on while recording, so videos no longer go black when the display times out
+• A note on the home screen explains why call audio can't be recorded
 </en-US>
 <bn-BD>
-• কল চলাকালীন Android অন্য সব অ্যাপের মাইক্রোফোন বন্ধ রাখে, তাই তখনকার রেকর্ডিং নিঃশব্দ হয়। অ্যাপ এখন রেকর্ডিংয়ের আগে ও পরে সেটা জানিয়ে দেয়
-• সেটিংস › অডিও-তে নতুন "কলের অডিও" — Android কী করতে দেয়, আর স্পিকারে দিলেও কেন হয় না, তা স্পষ্ট করে বলা
-• নতুন সংস্করণ এলে অ্যাপ এখন নিজেই জানাবে
-• সেটিংস › সম্পর্কে এখন ওয়েবসাইটের লিংক
-• অ্যাপ এখন বিজ্ঞাপনে চলে — শুধু রেকর্ডিংস ও সেটিংস স্ক্রিনে, রেকর্ডিং চলাকালীন কখনো নয়
+• ঠিক করা হয়েছে: 1.2.0 সংস্করণে অ্যাপ খোলার সাথে সাথে বন্ধ হয়ে যাচ্ছিল। অসুবিধার জন্য দুঃখিত!
+• প্রথমবার খুললে নতুন সেটআপ স্ক্রিন প্রতিটি অনুমতি কেন লাগে তা বুঝিয়ে দেয় ও চালু করতে সাহায্য করে
+• রেকর্ডিং চলাকালীন স্ক্রিন এখন নিজে থেকেই চালু থাকে, তাই ডিসপ্লে বন্ধ হয়ে ভিডিও কালো হয়ে যায় না
+• কলের অডিও কেন রেকর্ড করা যায় না, হোম স্ক্রিনে তা জানিয়ে দেওয়া হয়েছে
 </bn-BD>

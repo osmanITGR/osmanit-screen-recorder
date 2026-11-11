@@ -1,0 +1,9 @@
+# The page itself asks for the password in password.php. Optionally also protect this folder in
+# cPanel -> Directory Privacy.
+Options -Indexes
+<FilesMatch "^password(\.example)?\.php$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

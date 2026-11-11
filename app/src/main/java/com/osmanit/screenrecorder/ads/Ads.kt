@@ -27,7 +27,8 @@ import com.osmanit.screenrecorder.recording.RecorderStateHolder
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Ads for the Play edition, which is free.
+ * Ads, in both editions: both are free, the Play one from the store and the premium one from the website. Each
+ * edition has its own AdMob app and banner unit (see social.properties), and shows nothing until they are set.
  *
  * Two rules shape where they are allowed to appear, and both come from this app in particular:
  *

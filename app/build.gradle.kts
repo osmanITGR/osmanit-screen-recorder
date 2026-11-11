@@ -27,13 +27,14 @@ val premiumUpdateUrl = socialProperties.getProperty("premium.updateUrl").orEmpty
 // Turns a phone's device ID into its unlock code. Premium only, and never in the Play APK: that edition is
 // free and unlimited, so it has no trial to lift and nothing to unlock.
 val premiumLicenceSecret = socialProperties.getProperty("premium.licenceSecret").orEmpty().trim()
-// AdMob, in the Play edition only: that is where the users are, and being ad-free is half of what the
-// premium edition is sold for. Leave these empty and the edition carries the SDK but shows nothing.
-val admobAppId = socialProperties.getProperty("admob.appId").orEmpty().trim()
+// AdMob, in both editions, each registered as its own app in AdMob because each has its own package name.
+// Leave an edition's pair empty and it carries the SDK but shows nothing.
 val admobBannerUnitId = socialProperties.getProperty("admob.bannerUnitId").orEmpty().trim()
+val premiumAdmobBannerUnitId = socialProperties.getProperty("premium.admob.bannerUnitId").orEmpty().trim()
 // The SDK refuses to start without an application id in the manifest, so an unconfigured build gets
-// Google's public test id. It never serves a real ad; the runtime switch above is what keeps ads off.
-val admobManifestAppId = admobAppId.ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
+// Google's public test id. It never serves a real ad; the empty banner unit is what keeps ads off.
+fun admobManifestAppId(key: String) =
+    socialProperties.getProperty(key).orEmpty().trim().ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
 
 android {
     namespace = "com.osmanit.screenrecorder"
@@ -47,8 +48,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.2.0"
+        versionCode = 10
+        versionName = "1.2.1"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -65,13 +66,15 @@ android {
     productFlavors {
         create("play") {
             dimension = "edition"
-            manifestPlaceholders["admobAppId"] = admobManifestAppId
+            manifestPlaceholders["admobAppId"] = admobManifestAppId("admob.appId")
             resValue("string", "admob_banner_unit_id", admobBannerUnitId)
         }
         create("premium") {
             dimension = "edition"
             applicationIdSuffix = ".premium"
             versionNameSuffix = "-premium"
+            manifestPlaceholders["admobAppId"] = admobManifestAppId("premium.admob.appId")
+            resValue("string", "admob_banner_unit_id", premiumAdmobBannerUnitId)
             // Empty when social.properties has no premium.updateUrl; the updater then hides itself
             resValue("string", "premium_update_url", premiumUpdateUrl)
             // Empty when no secret is configured, which leaves the edition unlimited and hides the unlock screen
@@ -160,10 +163,9 @@ dependencies {
   // Calls tab (premium only): no-root call recording path
   "premiumImplementation"(libs.shizuku.api)
   "premiumImplementation"(libs.shizuku.provider)
-  // Ads (play only). The premium edition is paid partly to be rid of them, so it must not even carry the
-  // SDK - that also keeps the AD_ID permission and the advertising identifier out of that build entirely.
-  "playImplementation"(libs.play.services.ads)
-  "playImplementation"(libs.user.messaging.platform)
+  // Ads, in both editions: the premium edition is handed out free from the website, so ads are what pays for it too
+  implementation(libs.play.services.ads)
+  implementation(libs.user.messaging.platform)
   // Play's own update prompt. Premium updates itself from the website instead, so it has no use for this.
   "playImplementation"(libs.play.app.update.ktx)
   // Live streaming: sign in to YouTube / Facebook and create the live event, so the stream key fills in by itself

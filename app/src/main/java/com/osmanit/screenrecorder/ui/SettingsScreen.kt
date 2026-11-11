@@ -597,7 +597,7 @@ fun SettingsScreen() {
             supportingContent = { Text(stringResource(R.string.about_developer)) },
             leadingContent = { Icon(Icons.Rounded.Info, contentDescription = null) },
         )
-        // Play edition only, at the very bottom where nothing can be tapped by mistake - see Ads
+        // At the very bottom where nothing can be tapped by mistake - see Ads
         Ads.Banner(Modifier.padding(top = 8.dp))
     }
 

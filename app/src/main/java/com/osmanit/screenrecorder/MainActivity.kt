@@ -11,6 +11,7 @@ import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
 import com.osmanit.screenrecorder.ui.MainAppNavigation
+import com.osmanit.screenrecorder.usage.UsagePing
 
 class MainActivity : ComponentActivity() {
 
@@ -23,11 +24,14 @@ class MainActivity : ComponentActivity() {
                 MainAppNavigation()
             }
         }
-        // Play edition only: asks for consent where it is required, then starts the ads SDK. The premium
-        // edition has no SDK to start, so this does nothing there.
+        // Asks for consent where it is required, then starts the ads SDK. Does nothing in an edition whose
+        // banner unit isn't configured.
         Ads.start(this)
         // Play edition only: offers a new version from inside the app instead of leaving it to arrive silently
         StoreUpdates.attach(this)
+        // Premium edition only: at most once a day, tells the website this phone uses the app, so shared copies
+        // count too. The Play edition sends nothing; Play Console counts its users.
+        UsagePing.maybeSend(this)
         if (savedInstanceState == null) handleShortcut(intent)
     }
 

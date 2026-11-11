@@ -31,12 +31,11 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Pulled in by the Facebook SDK for ads attribution, which the app does not use. The Play edition's own
-         manifest declares AD_ID again for AdMob, and that higher-priority declaration wins over this removal
-         (checked in the merged playRelease manifest); premium keeps it removed. -->
-    <uses-permission
-        android:name="com.google.android.gms.permission.AD_ID"
-        tools:node="remove" />
+    <!-- Lets the ads SDK (both editions) read the advertising identifier. Without it Android 13 and newer hand
+         back zeros and every ad served is non-personalised, which pays far less. It must be declared in the Play
+         Console's Data safety form as an identifier that is collected and shared. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Pulled in by the Facebook SDK for ads attribution, which the app does not use -->
     <uses-permission
         android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
         tools:node="remove" />
@@ -125,6 +124,21 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- AdMob. The SDK will not start without an application id; each edition supplies its own from
+             social.properties, and an unconfigured build gets Google's public test id, which never serves a
+             real ad. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <!-- Ads are requested only on screens the user is reading, never over a recording, so there is
+             nothing to gain from letting the SDK warm up before the app has drawn anything. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
 
         <!-- Facebook SDK, used only to sign in and create a live video. It is set up on demand (FacebookLive)
              instead of at app start, and its analytics and advertising-ID collection stay off. -->

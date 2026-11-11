@@ -66,3 +66,29 @@ and that structure, or the script will quietly stop updating the page.
   are separate names to a certificate. cPanel's AutoSSL normally covers both — confirm the padlock shows on
   the `www.` URL specifically, since that is the one in `social.properties`.
 - Permissions: files `644`, folders `755`. cPanel's File Manager sets these by itself.
+
+## Usage numbers (how many people use the premium app)
+
+Four more pieces, all uploaded alongside the rest:
+
+| File | What it does |
+|---|---|
+| `ping.php` | The app reports here at most once a day (from 1.2.1 on): an anonymous id, version, phone model, country and the app that installed it. A copy shared over SHAREit or WhatsApp has its own id, so it is counted as its own user. |
+| `download.php` | Counts each APK download, then sends the file. Nothing links to it: `.htaccess` routes every `ScreenRecorder-Premium-*.apk` request through it, so existing links and the in-app updater keep working. Updates are told apart from website downloads; link previews and crawlers are not counted. |
+| `stats-lib.php` | Shared by the two above and the dashboard. Never served on its own. |
+| `stats/` | The dashboard: **https://www.osmanit.online/screenrecorder/stats/**. Upload the folder with `index.php`, `.htaccess` and `password.php`. |
+
+The dashboard asks for the password in `stats/password.php` (not committed; copy `password.example.php` to
+make a new one). Without that file the page refuses to show anything. Adding cPanel → Directory Privacy on
+`stats/` as well does no harm.
+
+The numbers live in `stats-data/stats.json`, which the scripts create themselves on the server, together with
+an `.htaccess` that refuses every request for it. **Never upload a `stats-data/` folder from this computer**:
+it would overwrite the real numbers. To start counting from zero, delete `stats-data/` on the server.
+
+If the dashboard stays empty, check that PHP can write to the `screenrecorder/` folder (permissions `755`),
+because that is where `stats-data/` is created. If downloads aren't counted but users are, the host has
+`mod_rewrite` off; the APK still downloads, only uncounted.
+
+Users counted are those on 1.2.1 or newer, since older versions don't report. Users on 1.2.0 will appear as
+they take the in-app update.

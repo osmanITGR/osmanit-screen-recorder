@@ -33,9 +33,13 @@ premium.updateUrl=
 # Leave it empty and the premium build has no trial limit and no unlock screen.
 premium.licenceSecret=
 
-# AdMob, Play edition only. Both empty = no ads anywhere, which is also what the premium build does.
+# AdMob for the Play edition. Both empty = no ads in that edition.
 # Google's public test ids let you see a banner before you have an AdMob account:
 #   admob.appId=ca-app-pub-3940256099942544~3347511713
 #   admob.bannerUnitId=ca-app-pub-3940256099942544/6300978111
 admob.appId=
 admob.bannerUnitId=
+# AdMob for the premium (website) edition. It has its own package name, so it is its own app in AdMob
+# (added there as "not listed on an app store"). Both empty = no ads in that edition.
+premium.admob.appId=
+premium.admob.bannerUnitId=

@@ -2,3 +2,7 @@
 # The page, update.json and .htaccess are the sources; the APK is not.
 *.apk
 customers.csv
+
+# Usage dashboard password and the collected numbers (stats-data/ only ever exists on the server)
+stats/password.php
+stats-data/

@@ -53,7 +53,7 @@ Record anything on your screen in sharp, smooth video — with your voice, the s
 📁 YOUR FILES, ON YOUR PHONE
 • Recordings and screenshots are saved to your own Movies and Pictures folders
 • Rename, share or delete them from inside the app
-• No account, no sign-in and no ads
+• No account and no sign-in; free, with a small banner on the recordings and settings screens only
 
 Available in English and Bangla.
 

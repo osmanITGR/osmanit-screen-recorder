@@ -17,10 +17,21 @@ Options -Indexes
         Header set Pragma "no-cache"
     </FilesMatch>
 
-    # The APK filename carries the version, so each release is a new URL and can be cached hard.
-    <FilesMatch "\.apk$">
-        Header set Cache-Control "public, max-age=604800"
-    </FilesMatch>
+</IfModule>
+
+# Every APK request goes through download.php, which counts it and then sends the file. The address people use
+# stays the same, so the download button, links already shared and the in-app updater all keep working.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(ScreenRecorder-Premium-[0-9A-Za-z.\-]+\.apk)$ download.php?f=$1 [L,QSA]
+</IfModule>
+
+# The usage numbers and the code that reads them are never served as files
+<FilesMatch "(stats-lib\.php|\.json\.tmp|\.lock)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteRule ^stats-data(/|$) - [F,L]
 </IfModule>
 
 # An APK is already a compressed archive; compressing it again gains nothing and only risks a server

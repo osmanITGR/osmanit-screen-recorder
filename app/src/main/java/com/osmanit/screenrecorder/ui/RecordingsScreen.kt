@@ -188,7 +188,7 @@ fun RecordingsScreen() {
             }
         }
         }
-        // Play edition only, and it takes itself off screen while a recording is running - see Ads
+        // Both editions; it takes itself off screen while a recording is running - see Ads
         Ads.Banner()
     }
 
