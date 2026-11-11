@@ -30,7 +30,9 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Pulled in by the Facebook SDK for ads attribution; the app shows no ads and collects no advertising ID -->
+    <!-- Pulled in by the Facebook SDK for ads attribution, which the app does not use. The Play edition's own
+         manifest declares AD_ID again for AdMob, and that higher-priority declaration wins over this removal
+         (checked in the merged playRelease manifest); premium keeps it removed. -->
     <uses-permission
         android:name="com.google.android.gms.permission.AD_ID"
         tools:node="remove" />

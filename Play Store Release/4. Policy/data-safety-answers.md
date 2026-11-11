@@ -50,7 +50,9 @@ Play edition ফ্রি, আর খরচ ওঠে Google AdMob-এর বি
 
 এজন্যই উপরে **User IDs** ঘোষণা করা হয়েছে। ডেটা ডেভেলপারের কাছে আসে না।
 
-অ্যাপের Facebook SDK থেকে analytics (App Events) আর advertising ID সংগ্রহ বন্ধ করা আছে, আর `AD_ID` ও ad-services permission চূড়ান্ত বিল্ড থেকে সরানো হয়েছে (manifest যাচাই করা)। তাই **Device or other IDs** ঘোষণা লাগে না।
+অ্যাপের Facebook SDK থেকে analytics (App Events) আর advertising ID সংগ্রহ বন্ধ করা আছে। Facebook-এর আনা ad-services permission চূড়ান্ত বিল্ড থেকে সরানো। `AD_ID` এখন শুধু AdMob-এর জন্য Play edition-এ আছে, তাই উপরের **Device or other IDs** ঘোষণা (Advertising or marketing) বিজ্ঞাপনের কারণে, Facebook-এর কারণে নয়।
+
+**Play Console → App content → Advertising ID:** "Does your app use an advertising ID?" → **Yes**; কারণ → শুধু **Advertising or marketing**। "Turn off release errors" বক্সে টিক দেবেন না।
 
 **Account creation প্রশ্ন:** অ্যাপের নিজের কোনো অ্যাকাউন্ট নেই। Facebook সাইন-ইন শুধু ইউজারের নিজের Facebook অ্যাকাউন্টকে লাইভ তৈরির জন্য যুক্ত করে, আর "Disconnect" চাপলে বিচ্ছিন্ন হয়।
 
