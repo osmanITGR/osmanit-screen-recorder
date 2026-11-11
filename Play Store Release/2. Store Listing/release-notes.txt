@@ -1,14 +1,14 @@
 <en-US>
-• Recordings made during a call used to come out silent with no explanation. Android mutes the microphone for every other app while a call is running, and the app now spots that and tells you
-• The home screen says so before you record, not after
-• New "In-call audio" entry under Settings › Audio explains what Android allows during a call, and why speakerphone doesn't help
+• During a call Android mutes the microphone for every other app, so recordings made then are silent. The app now spots that and says so
+• The home screen warns you before you record, not after
+• New "In-call audio" entry in Settings › Audio explains what Android allows, and why speakerphone doesn't help
 • Settings › About now links to our website
-• Smaller fixes to how the microphone is set up and released
+• Ads now support the app — only on the recordings and settings screens, never while you record
 </en-US>
 <bn-BD>
-• কলের সময় করা রেকর্ডিং আগে বিনা কারণে নিঃশব্দ আসত। কল চলাকালীন Android অন্য সব অ্যাপের মাইক্রোফোন বন্ধ রাখে — অ্যাপ এখন সেটা ধরে ফেলে ও জানিয়ে দেয়
-• রেকর্ডিং শুরুর আগেই হোম স্ক্রিনে কথাটা লেখা থাকে, পরে নয়
-• সেটিংস › অডিও-তে নতুন "কলের অডিও" — কল চলাকালীন Android কী করতে দেয়, আর স্পিকারে দিলেও কেন কাজ হয় না, তা স্পষ্ট করে বলা
-• সেটিংস › সম্পর্কে এখন আমাদের ওয়েবসাইটের লিংক আছে
-• মাইক্রোফোন চালু ও বন্ধ করার কিছু ছোট ত্রুটি সংশোধন
+• কল চলাকালীন Android অন্য সব অ্যাপের মাইক্রোফোন বন্ধ রাখে, তাই তখনকার রেকর্ডিং নিঃশব্দ হয়। অ্যাপ এখন সেটা ধরে জানিয়ে দেয়
+• রেকর্ডিং শুরুর আগেই হোম স্ক্রিনে সতর্কবার্তা থাকে, পরে নয়
+• সেটিংস › অডিও-তে নতুন "কলের অডিও" — Android কী করতে দেয়, আর স্পিকারে দিলেও কেন হয় না, তা স্পষ্ট করে বলা
+• সেটিংস › সম্পর্কে এখন ওয়েবসাইটের লিংক
+• অ্যাপ এখন বিজ্ঞাপনে চলে — শুধু রেকর্ডিংস ও সেটিংস স্ক্রিনে, রেকর্ডিং চলাকালীন কখনো নয়
 </bn-BD>

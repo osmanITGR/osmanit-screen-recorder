@@ -1,0 +1,117 @@
+package com.osmanit.screenrecorder.ads
+
+import android.app.Activity
+import android.content.Context
+import android.util.Log
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
+import com.google.android.ump.ConsentDebugSettings
+import com.google.android.ump.ConsentInformation
+import com.google.android.ump.ConsentRequestParameters
+import com.google.android.ump.UserMessagingPlatform
+import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.recording.RecorderState
+import com.osmanit.screenrecorder.recording.RecorderStateHolder
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Ads for the Play edition, which is free.
+ *
+ * Two rules shape where they are allowed to appear, and both come from this app in particular:
+ *
+ *  - **Never over another app.** The floating bubble, the countdown and the drawing tools all draw on top
+ *    of whatever the user is doing. An ad there would be an ad outside our own UI, which AdMob forbids.
+ *  - **Never while recording.** Anything on screen is being written into the user's video. An ad would be
+ *    baked into the file they keep, and would count as an impression nobody chose to see.
+ *
+ * So banners live on the screens people read - the recordings list and settings - and [Banner] takes itself
+ * off screen the moment a recording starts.
+ */
+object Ads {
+
+    const val enabled = true
+
+    private const val TAG = "Ads"
+    private val started = AtomicBoolean(false)
+
+    /** True once an ad unit is configured. An unconfigured build carries the SDK but shows nothing. */
+    private fun unitId(context: Context): String = context.getString(R.string.admob_banner_unit_id).trim()
+
+    /**
+     * Asks for consent where the law requires it, then starts the SDK. Safe to call more than once; only
+     * the first call does anything. Everything here fails quietly: an ad that cannot load is a blank space,
+     * never an error in the user's way.
+     */
+    fun start(activity: Activity) {
+        if (unitId(activity).isEmpty()) return
+        val consent = UserMessagingPlatform.getConsentInformation(activity)
+        val params = ConsentRequestParameters.Builder()
+            .setConsentDebugSettings(ConsentDebugSettings.Builder(activity).build())
+            .build()
+        consent.requestConsentInfoUpdate(
+            activity,
+            params,
+            {
+                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
+                    if (error != null) Log.w(TAG, "Consent form: ${error.message}")
+                    startSdk(activity, consent)
+                }
+            },
+            { error ->
+                Log.w(TAG, "Consent info: ${error.message}")
+                startSdk(activity, consent)
+            },
+        )
+    }
+
+    private fun startSdk(context: Context, consent: ConsentInformation) {
+        // canRequestAds() is false while a required consent form is still unanswered
+        if (!consent.canRequestAds()) return
+        if (!started.compareAndSet(false, true)) return
+        runCatching { MobileAds.initialize(context) }
+            .onFailure { Log.w(TAG, "Ads SDK would not start", it) }
+    }
+
+    /**
+     * An adaptive banner, as wide as the screen. Renders nothing at all when ads are not configured, while
+     * a recording is running, or in a preview.
+     */
+    @Composable
+    fun Banner(modifier: Modifier = Modifier) {
+        if (LocalInspectionMode.current) return
+        val context = LocalContext.current
+        val unit = unitId(context)
+        if (unit.isEmpty()) return
+
+        val state by RecorderStateHolder.state.collectAsStateWithLifecycle()
+        if (state !is RecorderState.Idle) return
+
+        val widthDp = LocalConfiguration.current.screenWidthDp
+        AndroidView(
+            modifier = modifier.fillMaxWidth(),
+            factory = { viewContext ->
+                AdView(viewContext).apply {
+                    adUnitId = unit
+                    setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(viewContext, widthDp))
+                    runCatching { loadAd(AdRequest.Builder().build()) }
+                        .onFailure { Log.w(TAG, "Banner would not load", it) }
+                }
+            },
+            // Compose may reuse the view across recompositions; nothing to update, the SDK refreshes itself
+            update = {},
+            onRelease = { it.destroy() },
+        )
+    }
+}

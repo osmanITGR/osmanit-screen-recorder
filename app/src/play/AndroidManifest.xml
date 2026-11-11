@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play edition only. The ads SDK reads its application id from here and will not start without one;
+     an unconfigured build gets Google's public test id, which never serves a real ad. The premium edition
+     has no such entry because it has no ads SDK at all. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lets the ads SDK read the advertising identifier. Without it Android 13 and newer hand back zeros
+         and every ad served is non-personalised, which pays far less. It must be declared in the Play
+         Console's Data safety form as an identifier that is collected and shared. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <application>
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
+        <!-- Ads are requested only on screens the user is reading, never over a recording, so there is
+             nothing to gain from letting the SDK warm up before the app has drawn anything. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
+    </application>
+</manifest>

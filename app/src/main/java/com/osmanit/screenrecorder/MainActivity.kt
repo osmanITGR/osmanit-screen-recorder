@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
 import com.osmanit.screenrecorder.ui.MainAppNavigation
 
@@ -21,6 +22,9 @@ class MainActivity : ComponentActivity() {
                 MainAppNavigation()
             }
         }
+        // Play edition only: asks for consent where it is required, then starts the ads SDK. The premium
+        // edition has no SDK to start, so this does nothing there.
+        Ads.start(this)
         if (savedInstanceState == null) handleShortcut(intent)
     }
 

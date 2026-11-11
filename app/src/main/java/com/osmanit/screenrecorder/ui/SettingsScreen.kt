@@ -93,6 +93,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.recording.CaptureAssist
 import com.osmanit.screenrecorder.recording.InCallAudio
 import com.osmanit.screenrecorder.recording.MediaKind
@@ -593,6 +594,8 @@ fun SettingsScreen() {
             supportingContent = { Text(stringResource(R.string.about_developer)) },
             leadingContent = { Icon(Icons.Rounded.Info, contentDescription = null) },
         )
+        // Play edition only, at the very bottom where nothing can be tapped by mistake - see Ads
+        Ads.Banner(Modifier.padding(top = 8.dp))
     }
 
     if (inCallAudioDialogOpen) {

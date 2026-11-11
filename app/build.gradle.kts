@@ -27,6 +27,13 @@ val premiumUpdateUrl = socialProperties.getProperty("premium.updateUrl").orEmpty
 // Turns a phone's device ID into its unlock code. Premium only, and never in the Play APK: that edition is
 // free and unlimited, so it has no trial to lift and nothing to unlock.
 val premiumLicenceSecret = socialProperties.getProperty("premium.licenceSecret").orEmpty().trim()
+// AdMob, in the Play edition only: that is where the users are, and being ad-free is half of what the
+// premium edition is sold for. Leave these empty and the edition carries the SDK but shows nothing.
+val admobAppId = socialProperties.getProperty("admob.appId").orEmpty().trim()
+val admobBannerUnitId = socialProperties.getProperty("admob.bannerUnitId").orEmpty().trim()
+// The SDK refuses to start without an application id in the manifest, so an unconfigured build gets
+// Google's public test id. It never serves a real ad; the runtime switch above is what keeps ads off.
+val admobManifestAppId = admobAppId.ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
 
 android {
     namespace = "com.osmanit.screenrecorder"
@@ -58,6 +65,8 @@ android {
     productFlavors {
         create("play") {
             dimension = "edition"
+            manifestPlaceholders["admobAppId"] = admobManifestAppId
+            resValue("string", "admob_banner_unit_id", admobBannerUnitId)
         }
         create("premium") {
             dimension = "edition"
@@ -151,6 +160,10 @@ dependencies {
   // Calls tab (premium only): no-root call recording path
   "premiumImplementation"(libs.shizuku.api)
   "premiumImplementation"(libs.shizuku.provider)
+  // Ads (play only). The premium edition is paid partly to be rid of them, so it must not even carry the
+  // SDK - that also keeps the AD_ID permission and the advertising identifier out of that build entirely.
+  "playImplementation"(libs.play.services.ads)
+  "playImplementation"(libs.user.messaging.platform)
   // Live streaming: sign in to YouTube / Facebook and create the live event, so the stream key fills in by itself
   implementation(libs.play.services.auth)
   implementation(libs.facebook.login)

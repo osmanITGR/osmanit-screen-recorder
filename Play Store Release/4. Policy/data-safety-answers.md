@@ -20,10 +20,28 @@ Google-এর সংজ্ঞায় অ্যাপ থেকে ফোনে
 | **Photos and videos → Videos** | হ্যাঁ | না* | না | **Optional** (শুধু লাইভ চালু করলে) | App functionality |
 | **Audio → Voice or sound recordings** | হ্যাঁ | না* | না | **Optional** | App functionality |
 | **Personal info → User IDs** | হ্যাঁ | না* | না | **Optional** (শুধু "Sign in with Facebook" চাপলে) | App functionality, Account management |
+| **Device or other IDs** | হ্যাঁ | **হ্যাঁ** | না | **Required** | **Advertising or marketing** |
+| **App activity → Other actions** | হ্যাঁ | **হ্যাঁ** | না | **Required** | **Advertising or marketing** |
 
 \* ইউজার নিজে যে সার্ভার বেছে নেন সেখানে নিজের নির্দেশে পাঠানো ডেটা Google-এর নিয়মে "sharing" নয় ("user-initiated transfer")।
 
-**বাকি সব ধরন: Not collected।** এর মধ্যে আছে location, বাকি personal info, financial info, contacts, messages, app activity, web history, device ID, crash logs ও diagnostics। অ্যাপে কোনো analytics, crash-reporting বা বিজ্ঞাপনের লাইব্রেরি নেই।
+**বাকি সব ধরন: Not collected।** এর মধ্যে আছে precise location, বাকি personal info, financial info, contacts, messages, web history, crash logs ও diagnostics। অ্যাপে নিজস্ব কোনো analytics বা crash-reporting লাইব্রেরি নেই।
+
+## বিজ্ঞাপন (1.2.0 থেকে, শুধু Play edition) — নতুন
+
+Play edition ফ্রি, আর খরচ ওঠে Google AdMob-এর বিজ্ঞাপন থেকে। **প্রিমিয়াম edition-এ বিজ্ঞাপন নেই, SDK-ও নেই** — কিন্তু Data safety ফর্ম শুধু Play-তে জমা দেওয়া বিল্ডের কথা বলে, তাই নিচের উত্তরগুলোই প্রযোজ্য।
+
+| Play Console-এ যা করতে হবে | উত্তর |
+|---|---|
+| App content → **Ads** → "Does your app contain ads?" | **Yes** (লিস্টিংয়ে "Contains ads" ব্যাজ উঠবে) |
+| Data safety → Device or other IDs | **Collected + Shared**, purpose **Advertising or marketing** |
+| Data safety → App activity → Other actions | **Collected + Shared**, purpose **Advertising or marketing** |
+
+কেন "Shared": বিজ্ঞাপন দেখাতে AdMob SDK **advertising ID** আর অনুরোধের সাধারণ কারিগরি তথ্য (IP থেকে আনুমানিক এলাকা, ডিভাইস মডেল, ভাষা) সরাসরি Google-এ পাঠায়। ডেভেলপারের কাছে কিছুই আসে না, কিন্তু Google-এর সংজ্ঞায় তৃতীয় পক্ষে যাওয়া মানেই sharing।
+
+`com.google.android.gms.permission.AD_ID` পারমিশনটা Play edition-এর ম্যানিফেস্টে স্পষ্ট করে দেওয়া আছে (`app/src/play/AndroidManifest.xml`)। এটা না দিলে Android 13+ এ advertising ID শূন্য আসে আর সব বিজ্ঞাপন non-personalised হয়ে যায়, আয় অনেক কমে।
+
+ইউরোপ (EEA) ও যুক্তরাজ্যের ইউজারদের জন্য অ্যাপ প্রথমবার চালুর সময় Google-এর **User Messaging Platform** দিয়ে সম্মতি চায়। সম্মতির ফর্মটি **AdMob কনসোলে** একবার তৈরি করে নিতে হবে (Privacy & messaging → GDPR), নইলে ওই অঞ্চলে বিজ্ঞাপন বন্ধ থাকবে।
 
 ## Facebook সাইন-ইন (1.1.0 থেকে)
 লাইভ সেটআপে ইউজার চাইলে "Sign in with Facebook" দিয়ে Stream Key স্বয়ংক্রিয়ভাবে আনতে পারেন। তখন Facebook Login-এর মাধ্যমে ফোন থেকে সরাসরি Facebook-এ যায়:

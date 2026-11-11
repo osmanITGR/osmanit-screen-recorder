@@ -76,6 +76,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.recording.MediaKind
 import com.osmanit.screenrecorder.util.Format
 import kotlinx.coroutines.delay
@@ -164,6 +165,8 @@ fun RecordingsScreen() {
             onRename = { renameTarget = it },
             onDelete = { deleteTarget = it },
         )
+        // The list takes the space that is left, so the banner below it always has a place to sit
+        Box(Modifier.weight(1f)) {
         when {
             filteredList == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             filteredList.isEmpty() -> EmptyState(kind)
@@ -184,6 +187,9 @@ fun RecordingsScreen() {
                 items(filteredList, key = { it.uri.toString() }) { ScreenshotCell(it, onMenu) }
             }
         }
+        }
+        // Play edition only, and it takes itself off screen while a recording is running - see Ads
+        Ads.Banner()
     }
 
     renameTarget?.let { target ->
