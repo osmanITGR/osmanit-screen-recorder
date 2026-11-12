@@ -425,4 +425,13 @@
     <string name="in_call_guide_speaker">Important: put the call on speakerphone. Android never lets any app record the other person\'s voice directly, so it is recorded only from the speaker through the microphone.</string>
     <string name="in_call_guide_open">Open</string>
     <string name="in_call_guide_app_info">App info</string>
+    <!-- Android 13+ "restricted settings" for apps installed from a file: how to lift the block -->
+    <string name="restricted_title">One safety lock to open first</string>
+    <string name="restricted_body">Android is blocking \"%1$s\" because this app wasn\'t installed from the Play Store. Lift it once and it stays lifted:</string>
+    <string name="restricted_step_1">1. Tap \"Open App info\" below</string>
+    <string name="restricted_step_2">2. Tap ⋮ (three dots) at the top right</string>
+    <string name="restricted_step_3">3. Tap \"Allow restricted settings\" and confirm with your screen lock or fingerprint</string>
+    <string name="restricted_step_4">4. Press Back to return here: the permission screen opens again by itself, ready for you to switch it on</string>
+    <string name="restricted_no_menu">No \"Allow restricted settings\" in the ⋮ menu? Try switching the permission on once first (Android says \"App was denied access\"), then open App info again.</string>
+    <string name="restricted_open_app_info">Open App info</string>
 </resources>

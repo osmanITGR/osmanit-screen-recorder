@@ -58,11 +58,23 @@ fun sendRecorderAction(context: Context, intent: Intent) {
 
 /**
  * Sends the user to the system accessibility list, the only place the in-call audio service can be switched on.
- * No app can enable it on the user's behalf, which is the point of the permission.
+ * No app can enable it on the user's behalf, which is the point of the permission. The service's own page is
+ * closed to ordinary apps, so instead the list is asked to scroll to and highlight this app's entry, which
+ * the Settings app honours on most phones; where it doesn't, the plain list opens.
  */
 fun openAccessibilitySettings(context: Context) {
-    launchOrToast(context, Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    val intent = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+    com.osmanit.screenrecorder.recording.CaptureAssist.serviceClass?.let { service ->
+        val key = android.content.ComponentName(context.packageName, service).flattenToString()
+        intent.putExtra(SETTINGS_HIGHLIGHT_KEY, key)
+            .putExtra(SETTINGS_HIGHLIGHT_ARGS, android.os.Bundle().apply { putString(SETTINGS_HIGHLIGHT_KEY, key) })
+    }
+    launchOrToast(context, intent)
 }
+
+// Not public constants, but long-standing extras of the Settings app for "scroll to and highlight this row"
+private const val SETTINGS_HIGHLIGHT_KEY = ":settings:fragment_args_key"
+private const val SETTINGS_HIGHLIGHT_ARGS = ":settings:show_fragment_args"
 
 fun openMedia(context: Context, uri: Uri, kind: MediaKind) {
     val intent = Intent(Intent.ACTION_VIEW)

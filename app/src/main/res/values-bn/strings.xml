@@ -421,4 +421,13 @@
     <string name="in_call_guide_speaker">জরুরি: কলটি স্পিকারে দিন। Android কোনো অ্যাপকেই অপর পক্ষের কণ্ঠ সরাসরি রেকর্ড করতে দেয় না, তাই সেটা শুধু স্পিকার থেকে মাইকের মাধ্যমে রেকর্ড হয়।</string>
     <string name="in_call_guide_open">খুলুন</string>
     <string name="in_call_guide_app_info">অ্যাপের তথ্য</string>
+    <!-- Android 13+ "restricted settings" for apps installed from a file: how to lift the block -->
+    <string name="restricted_title">আগে একটা নিরাপত্তা বাধা খুলতে হবে</string>
+    <string name="restricted_body">অ্যাপটি Play Store থেকে ইনস্টল হয়নি বলে Android \"%1$s\" চালু করতে দিচ্ছে না। একবার খুলে দিলেই হবে:</string>
+    <string name="restricted_step_1">১. নিচের \"অ্যাপ ইনফো খুলুন\" চাপুন</string>
+    <string name="restricted_step_2">২. উপরে ডান কোণে ⋮ (তিন ডট) চাপুন</string>
+    <string name="restricted_step_3">৩. \"Allow restricted settings\" চাপুন, তারপর ফোনের লক বা আঙুলের ছাপ দিন</string>
+    <string name="restricted_step_4">৪. ব্যাক চেপে এই অ্যাপে ফিরে আসুন — অনুমতির পেজ নিজে থেকেই খুলে যাবে, শুধু সুইচটা চালু করবেন</string>
+    <string name="restricted_no_menu">⋮ মেনুতে \"Allow restricted settings\" না দেখালে: আগে অনুমতির সুইচটা একবার চালু করার চেষ্টা করুন (\"App was denied access\" দেখাবে), তারপর আবার অ্যাপ ইনফো খুলুন।</string>
+    <string name="restricted_open_app_info">অ্যাপ ইনফো খুলুন</string>
 </resources>

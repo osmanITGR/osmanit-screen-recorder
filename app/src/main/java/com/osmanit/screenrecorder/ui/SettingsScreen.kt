@@ -165,10 +165,18 @@ fun SettingsScreen() {
         onPauseOrDispose { }
     }
 
-    fun requestOverlayPermission(toggle: String) {
-        pendingOverlayToggle = toggle
+    // Android may block this one for an app installed from a file; the gate walks the user through lifting it
+    val openOverlaySettings = rememberRestrictedSettingsGate(
+        permissionName = stringResource(R.string.setup_overlay_title),
+        isGranted = { Settings.canDrawOverlays(context) },
+    ) {
         val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri())
         runCatching { context.startActivity(intent) }
+    }
+
+    fun requestOverlayPermission(toggle: String) {
+        pendingOverlayToggle = toggle
+        openOverlaySettings()
     }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

@@ -41,6 +41,11 @@ fun InCallAudioGuideDialog(onDismiss: () -> Unit) {
         if (InCallAudio.assistEnabled(context)) onDismiss()
         onPauseOrDispose { }
     }
+    // Accessibility is the setting Android restricts most often for an app installed from a file
+    val openAccessibility = rememberRestrictedSettingsGate(
+        permissionName = stringResource(R.string.setup_incall_title),
+        isGranted = { InCallAudio.assistEnabled(context) },
+    ) { openAccessibilitySettings(context) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -64,7 +69,7 @@ fun InCallAudioGuideDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { openAccessibilitySettings(context) }) {
+            TextButton(onClick = { openAccessibility() }) {
                 Text(stringResource(R.string.in_call_guide_open))
             }
         },

@@ -109,6 +109,17 @@ fun SetupScreen(onDone: () -> Unit) {
         notifGranted = granted
         notifBlocked = blockedAfterDenial(granted, Manifest.permission.POST_NOTIFICATIONS)
     }
+    // Android may block this one for an app installed from a file; the gate walks the user through lifting it
+    val openOverlaySettings = rememberRestrictedSettingsGate(
+        permissionName = stringResource(R.string.setup_overlay_title),
+        isGranted = { Settings.canDrawOverlays(context) },
+    ) {
+        try {
+            context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}")))
+        } catch (_: ActivityNotFoundException) {
+            DeviceCompat.openAppDetails(context)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -156,13 +167,7 @@ fun SetupScreen(onDone: () -> Unit) {
             required = true,
             actionLabel = stringResource(R.string.setup_open_settings),
         ) {
-            try {
-                context.startActivity(
-                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))
-                )
-            } catch (_: ActivityNotFoundException) {
-                DeviceCompat.openAppDetails(context)
-            }
+            openOverlaySettings()
         }
         Spacer(Modifier.height(12.dp))
 

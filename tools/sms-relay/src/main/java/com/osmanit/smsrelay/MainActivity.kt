@@ -140,10 +140,16 @@ private fun RelayScreen() {
                 Check(
                     ok = smsGranted,
                     title = "SMS পড়ার অনুমতি",
-                    hint = "অনুমতি না দেওয়া গেলে: অ্যাপ সেটিংস → ⋮ (উপরে ডানে) → Allow restricted settings, তারপর আবার চেষ্টা করুন।",
+                    hint = "অনুমতি না দেওয়া গেলে (\"App was denied access\" / \"Restricted setting\"):\n" +
+                        "১. নিচের \"অ্যাপ ইনফো খুলুন\" চাপুন\n" +
+                        "২. উপরে ডানে ⋮ চাপুন → \"Allow restricted settings\" → ফোনের লক দিন\n" +
+                        "৩. ব্যাক চেপে ফিরে এসে আবার \"অনুমতি দিন\" চাপুন",
                     action = "অনুমতি দিন",
                 ) {
                     permissionLauncher.launch(arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS))
+                }
+                if (!smsGranted) {
+                    OutlinedButton(onClick = { openAppSettings(context) }) { Text("অ্যাপ ইনফো খুলুন") }
                 }
                 Check(
                     ok = batteryFree,
