@@ -35,3 +35,6 @@ social.properties
 
 # Signed test builds handed out for phone testing (rebuild from source instead)
 /Test APK/
+
+# The SMS relay APK carries the forwarding key inside it: never commit or share it
+/tools/sms-relay/*.apk

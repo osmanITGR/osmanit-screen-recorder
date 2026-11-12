@@ -92,3 +92,58 @@ because that is where `stats-data/` is created. If downloads aren't counted but 
 
 Users counted are those on 1.2.1 or newer, since older versions don't report. Users on 1.2.0 will appear as
 they take the in-app update.
+
+## Automatic sales (`buy/`)
+
+Customers pay by bKash or Nagad and get their unlock code straight away, from the app (Settings → Unlock call
+audio) or from **https://www.osmanit.online/screenrecorder/buy/**. Nobody has to be awake to answer them.
+
+How it knows a payment is real: the phone holding the SIMs forwards each incoming SMS to `buy/sms.php`. A
+payment SMS from bKash or Nagad is stored by its TrxID. When the customer enters that TrxID and the number they
+paid from, `lib.php` checks it arrived, hasn't been used, and covers a plan, then returns the code. The same
+TrxID asked for again from the same phone returns the same code; from another phone it is refused.
+
+| File | What it does |
+|---|---|
+| `buy/index.php` | The page people buy from. `buy/?d=7K4M-92XB` fills the device ID in. |
+| `buy/claim.php` | The same for the app: GET gives plans and numbers, POST claims a TrxID. |
+| `buy/sms.php` | Where the SMS forwarder posts. Needs `?key=` (SMS_KEY). Only believes sender `bKash` / `NAGAD`. |
+| `buy/lib.php` | Plans, prices, payment numbers, the SMS reader and the code maker. **Prices are changed here.** |
+| `buy/config.php` | Not committed. Copy `config.example.php`, set `SMS_KEY`. Reuses `licence/secret.php`. |
+| `buy/data/` | Created by itself on the server: payments, what each phone owns, and `sms.log` of every SMS received. Never served. |
+
+Each sale is also added to `public_html/licence/customers.csv`, so it appears on the customers page next to
+codes issued by hand (note starts with "অটো").
+
+### Setting it up
+
+1. Upload `buy/` (with `.htaccess`) to `public_html/screenrecorder/buy/`.
+2. On the server, copy `config.example.php` to `config.php` and put a long random value in `SMS_KEY`.
+   `public_html/licence/secret.php` must exist, since config.php reads the secret from there.
+3. On the phone with the bKash and Nagad SIMs, install our own **OsmanIT SMS Relay** (`tools/sms-relay/`,
+   see its README). It sends only bKash and Nagad SMS, to `sms.php?key=<SMS_KEY>`, and catches up on anything
+   missed. Keep the phone charged and on data or Wi-Fi.
+4. Test: send yourself 50 Tk from another number, check `buy/data/sms.log` in cPanel's File Manager shows the
+   SMS, then buy on the page with that TrxID.
+
+If a real payment isn't recognised, its SMS is in `sms.log`: send the wording to whoever maintains
+`buy_parse_sms()` in lib.php. Until then, issue the code by hand from the licence page.
+
+Codes issued by hand from the licence page aren't known to `buy/`, so a later automatic renewal for that
+phone starts from today rather than from the end of the hand-issued plan.
+
+### Guarding against paying twice
+
+- Before paying, the page and the app show what the phone already has: lifetime (nothing to buy), a plan
+  still running (new time is added after it), or a purchase in the last 24 hours.
+- Every payment step says to send the money once only, and that a slow code means "try the same TrxID again".
+- The app remembers a payment it hasn't confirmed yet. Closing and reopening the screen resumes checking that
+  TrxID instead of offering a fresh payment. The web page re-checks by itself for about three minutes.
+- The same TrxID asked for again (double tap, dropped connection) returns the same code, never a second sale.
+- A second payment within 24 hours (same phone, or same paying number) still counts, but the customer is told
+  and offered a refund, and the sale is marked "⚠ সম্ভাব্য ডুপ্লিকেট" in customers.csv.
+- A phone that already has lifetime is not charged again: the payment is left unused and flagged for refund.
+
+**`licence/payments.php`** (behind the licence folder's password) lists every payment the server has seen,
+with the ones needing you first: *Refund*, *Check* (possible double payment) and *Unused* (money arrived but
+nobody entered the TrxID). Refunds are sent by hand from the bKash/Nagad app.

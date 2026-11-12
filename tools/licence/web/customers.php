@@ -219,6 +219,7 @@ foreach ($rows as $row) {
     <h1>Premium customers</h1>
     <span class="spacer"></span>
     <a class="link" href="index.php">Issue a code</a>
+    <a class="link" href="payments.php">Payments</a>
     <?php if ($total): ?><a class="link" href="?download=1">Download CSV</a><?php endif; ?>
   </header>
 

@@ -1,0 +1,15 @@
+# Only index.php (the page), claim.php (the app) and sms.php (the forwarder) are meant to be reached.
+# The library, the configuration with the secret, and the payment records never are.
+<FilesMatch "^(lib\.php|config\.php|config\.example\.php|FORWARDER-URL\.txt)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^data(/|$) - [F,L]
+</IfModule>
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-store"
+</IfModule>

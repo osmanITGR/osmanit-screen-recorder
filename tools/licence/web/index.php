@@ -46,6 +46,13 @@ function unlockCode(string $cleanDeviceId): string {
     return group(encode($signature, CODE_LEN), 4);
 }
 
+/** Valid up to and including $lastDay (days since 1970-01-01 UTC). Same as Licence.timedCodeFor in the app. */
+function timedCode(string $cleanDeviceId, int $lastDay, string $secret = LICENCE_SECRET): string {
+    $day = ALPHABET[($lastDay >> 10) & 31] . ALPHABET[($lastDay >> 5) & 31] . ALPHABET[$lastDay & 31];
+    $signature = hash_hmac('sha256', 'SRP2:' . $cleanDeviceId . ':' . $lastDay, $secret, true);
+    return group($day . encode($signature, 9), 4);
+}
+
 function earlierSale(string $deviceId): ?array {
     if (!is_file(LEDGER)) return null;
     $found = null;
@@ -65,7 +72,8 @@ function earlierSale(string $deviceId): ?array {
  */
 function selfCheckPasses(): bool {
     $signature = hash_hmac('sha256', 'SRP1:7K4M92XB', 'test-secret-do-not-use-in-a-build', true);
-    return group(encode($signature, CODE_LEN), 4) === 'HJVG-MKVP-DG';
+    return group(encode($signature, CODE_LEN), 4) === 'HJVG-MKVP-DG'
+        && timedCode('7K4M92XB', 20800, 'test-secret-do-not-use-in-a-build') === 'MA0T-RX87-N1WA';
 }
 
 $healthy = selfCheckPasses();
@@ -79,8 +87,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'A device ID is 8 characters, like 7K4M-92XB.';
     } else {
         $deviceId = group($cleanId, 4);
-        $code = unlockCode($cleanId);
+        // 0 = lifetime; otherwise the code lasts this many days, counting today
+        $days = max(0, min((int) ($_POST['days'] ?? 0), 3650));
+        $until = null;
+        if ($days > 0) {
+            $lastDay = intdiv(time(), 86400) - 1 + $days;
+            $code = timedCode($cleanId, $lastDay);
+            $until = gmdate('d/m/Y', $lastDay * 86400);
+        } else {
+            $code = unlockCode($cleanId);
+        }
         $repeat = earlierSale($deviceId);
+        $note = trim((string)($_POST['note'] ?? ''));
+        if ($until !== null) $note = ($note !== '' ? $note . ' · ' : '') . 'until ' . $until;
 
         if (($_POST['action'] ?? '') === 'save') {
             $row = [
@@ -90,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $deviceId,
                 $code,
                 trim((string)($_POST['paid'] ?? '')),
-                trim((string)($_POST['note'] ?? '')),
+                $note,
             ];
             $new = !is_file(LEDGER);
             if (($handle = fopen(LEDGER, 'a')) !== false) {
@@ -101,7 +120,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Could not write customers.csv — check the folder is writable.';
             }
         }
-        $issued = ['deviceId' => $deviceId, 'code' => $code, 'saved' => ($_POST['action'] ?? '') === 'save'];
+        $issued = ['deviceId' => $deviceId, 'code' => $code, 'until' => $until,
+                   'saved' => ($_POST['action'] ?? '') === 'save'];
     }
 }
 ?><!doctype html>
@@ -133,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
   label{display:block;font-size:.85rem;color:var(--dim);margin:12px 0 5px}
   label:first-child{margin-top:0}
-  input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);
+  input,select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);
         background:var(--panel2);color:var(--text);font:inherit}
   input:focus{outline:2px solid var(--amber);outline-offset:1px}
   button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;cursor:pointer;
@@ -167,7 +187,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php if ($issued): ?>
     <div class="card">
       <p class="code"><?= htmlspecialchars($issued['code']) ?></p>
-      <p class="meta">for device <?= htmlspecialchars($issued['deviceId']) ?></p>
+      <p class="meta">for device <?= htmlspecialchars($issued['deviceId']) ?> ·
+        <?= $issued['until'] ? 'valid until ' . htmlspecialchars($issued['until']) : 'lifetime' ?></p>
       <?php if ($issued['saved']): ?>
         <p class="good">Saved to customers.csv</p>
       <?php endif; ?>
@@ -182,6 +203,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label for="device_id">Device ID</label>
     <input id="device_id" name="device_id" placeholder="7K4M-92XB" autocapitalize="characters"
            autocomplete="off" required value="<?= htmlspecialchars($_POST['device_id'] ?? '') ?>">
+
+    <label for="days">Plan</label>
+    <?php $daysNow = (int) ($_POST['days'] ?? 0); ?>
+    <select id="days" name="days">
+      <?php foreach ([0 => 'Lifetime', 30 => '1 month (30 days)', 60 => '2 months (60 days)',
+                      90 => '3 months (90 days)', 180 => '6 months (180 days)'] as $d => $label): ?>
+        <option value="<?= $d ?>" <?= $daysNow === $d ? 'selected' : '' ?>><?= $label ?></option>
+      <?php endforeach; ?>
+    </select>
 
     <label for="name">Customer name</label>
     <input id="name" name="name" autocomplete="off" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">

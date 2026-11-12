@@ -6,3 +6,8 @@ customers.csv
 # Usage dashboard password and the collected numbers (stats-data/ only ever exists on the server)
 stats/password.php
 stats-data/
+
+# Automatic sales: the server's own secret and key, and the payment records (only ever exist on the server)
+buy/config.php
+buy/data/
+buy/FORWARDER-URL.txt

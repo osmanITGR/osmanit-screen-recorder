@@ -188,7 +188,7 @@ fun RecordingsScreen() {
             }
         }
         }
-        // Both editions; it takes itself off screen while a recording is running - see Ads
+        // Play edition (premium has no ad unit); it takes itself off screen while a recording is running - see Ads
         Ads.Banner()
     }
 

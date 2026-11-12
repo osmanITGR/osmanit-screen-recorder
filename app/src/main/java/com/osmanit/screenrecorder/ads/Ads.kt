@@ -24,11 +24,15 @@ import com.google.android.ump.UserMessagingPlatform
 import com.osmanit.screenrecorder.R
 import com.osmanit.screenrecorder.recording.RecorderState
 import com.osmanit.screenrecorder.recording.RecorderStateHolder
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Ads, in both editions: both are free, the Play one from the store and the premium one from the website. Each
- * edition has its own AdMob app and banner unit (see social.properties), and shows nothing until they are set.
+ * Ads. Each edition has its own AdMob app and banner unit (see social.properties), and shows nothing until
+ * they are set. Only the Play edition sets them: the premium edition isn't on a store, which keeps it on AdMob's
+ * limited ad serving, so it ships ad-free and everything here stays inert in that build.
  *
  * Two rules shape where they are allowed to appear, and both come from this app in particular:
  *
@@ -46,6 +50,14 @@ object Ads {
 
     private const val TAG = "Ads"
     private val started = AtomicBoolean(false)
+
+    private val _privacyOptionsRequired = MutableStateFlow(false)
+
+    /**
+     * True when the user is somewhere a consent law applies (the EEA, UK, Switzerland, some US states) and so
+     * must be able to revisit their ad choices from inside the app. Settings shows its entry only then.
+     */
+    val privacyOptionsRequired: StateFlow<Boolean> = _privacyOptionsRequired.asStateFlow()
 
     /** True once an ad unit is configured. An unconfigured build carries the SDK but shows nothing. */
     private fun unitId(context: Context): String = context.getString(R.string.admob_banner_unit_id).trim()
@@ -67,6 +79,7 @@ object Ads {
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
                     if (error != null) Log.w(TAG, "Consent form: ${error.message}")
+                    refreshPrivacyOptions(consent)
                     startSdk(activity, consent)
                 }
             },
@@ -75,6 +88,25 @@ object Ads {
                 startSdk(activity, consent)
             },
         )
+    }
+
+    /**
+     * Opens Google's form for changing or withdrawing ad consent. The consent message tells EEA users they can
+     * do this from the app, and a US-states message is reachable only this way, so Settings links here.
+     */
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { error ->
+            if (error != null) Log.w(TAG, "Privacy options: ${error.message}")
+            val consent = UserMessagingPlatform.getConsentInformation(activity)
+            refreshPrivacyOptions(consent)
+            // Someone who first declined and now agrees can see ads from here on
+            startSdk(activity, consent)
+        }
+    }
+
+    private fun refreshPrivacyOptions(consent: ConsentInformation) {
+        _privacyOptionsRequired.value =
+            consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
     }
 
     private fun startSdk(context: Context, consent: ConsentInformation) {

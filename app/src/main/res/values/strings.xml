@@ -326,6 +326,8 @@
     <string name="about_email">Email support</string>
     <string name="about_whatsapp">WhatsApp support</string>
     <string name="about_website">Our website</string>
+    <string name="about_ad_privacy">Ad privacy choices</string>
+    <string name="about_ad_privacy_hint">Change or withdraw your consent for personalised ads</string>
     <!-- Google Play's own update flow (Play edition): the new version is downloaded and waits for a restart -->
     <string name="store_update_ready">A new version is ready to install</string>
     <string name="store_update_restart">Restart</string>

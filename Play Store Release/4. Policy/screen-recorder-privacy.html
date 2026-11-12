@@ -365,7 +365,7 @@
       </div>
       <div class="summary-item">
         <div class="big">Nothing personal</div>
-        <div class="small">No name, number or account. Both editions are free and show ads.</div>
+        <div class="small">No name, number or account. Both editions are free; only the Play edition shows ads.</div>
       </div>
       <div class="summary-item">
         <div class="big">Recordings stay with you</div>
@@ -381,7 +381,7 @@
         <li>the <strong>Premium edition</strong>, package <code>com.osmanit.screenrecorder.premium</code>, which is not on Google Play and is downloaded from osmanit.online. Section 12 covers the things it does differently.</li>
       </ul>
       <div class="highlight-box">
-        In short: the App has no account and we keep nothing that identifies you. Both editions are free and show ads, which is covered in section 7. The Premium edition also sends an anonymous usage count once a day, described in section 12. <strong>Your recordings stay on your phone</strong> unless you choose to share them or to stream live.
+        In short: the App has no account and we keep nothing that identifies you. Both editions are free; the Play edition shows ads, which is covered in section 7, and the Premium edition shows none. The Premium edition also sends an anonymous usage count once a day, described in section 12. <strong>Your recordings stay on your phone</strong> unless you choose to share them or to stream live.
       </div>
     </div>
 
@@ -435,7 +435,7 @@
 
     <div class="section">
       <h2><span class="section-num">7</span>Advertising</h2>
-      <p>Both editions are free and pay for themselves with advertising, supplied by Google AdMob. Everything in this section applies to both.</p>
+      <p>The Play edition is free and pays for itself with advertising, supplied by Google AdMob. Everything in this section applies to the Play edition only: the Premium edition shows no ads and sends nothing to an ad network.</p>
       <p>Where ads appear, and where they never do:</p>
       <ul>
         <li>Banners appear at the foot of the recordings list and the settings screen — places you are reading, not acting.</li>
@@ -450,7 +450,7 @@
       <h2><span class="section-num">8</span>What the App Does Not Do</h2>
       <ul>
         <li>It does not collect your name, contacts, accounts, precise location or the contents of your recordings.</li>
-        <li>It contains no analytics or tracking libraries. Facebook's sign-in software is included only for the optional Facebook connection, with its analytics turned off. Advertising is covered in section 7, and the Premium edition's anonymous usage count in section 12.</li>
+        <li>It contains no analytics or tracking libraries. Facebook's sign-in software is included only for the optional Facebook connection, with its analytics turned off. The Play edition's advertising is covered in section 7, and the Premium edition's anonymous usage count in section 12.</li>
         <li>The developer does not sell or share your data, and keeps nothing on any server that identifies you.</li>
       </ul>
     </div>
@@ -480,7 +480,8 @@
 
     <div class="section">
       <h2><span class="section-num">12</span>The Premium Edition</h2>
-      <p>Everything above applies to the Premium edition too, including the advertising in section 7, which it shows through its own AdMob registration. Beyond that it differs in three ways.</p>
+      <p>Everything above applies to the Premium edition too, except the advertising in section 7: the Premium edition shows no ads and does not use the advertising identifier. Beyond that it differs in four ways.</p>
+      <p><strong>Buying a plan.</strong> Recording call audio for longer than two minutes needs a paid plan, bought with bKash or Nagad. When you buy, from the App or from <code>osmanit.online/screenrecorder/buy/</code>, we receive the App's device ID (a short code derived one-way from Android's per-app ID, which cannot be turned back into it), the mobile number you paid from, the transaction ID, and, if you choose to give them, your name and WhatsApp number. The payment confirmation SMS that bKash or Nagad sends to our own number is read automatically to check the transaction. We use this only to issue and later re-issue your unlock code and to answer you if something goes wrong; it is kept on our own server and is never sold or shared. The code itself is checked on your phone, with no further contact with us.</p>
       <p><strong>An anonymous daily usage count.</strong> The Premium edition is downloaded from our site and often passed from phone to phone, so a download count cannot tell us how many people use it. At most once a day, when you open it, the App therefore sends <code>osmanit.online</code> a short message with: an anonymous number for this copy of the App (made by scrambling Android's per-app device ID, so it cannot be turned back into that ID or matched with what any other app sees), the App's version, the Android version, the phone's make and model, the country of its SIM card or network, and the name of the app that installed it (for example a browser or a file-sharing app). It contains <strong>no name, phone number, account, precise location, contacts or recordings</strong>. We use it only to count users and to see which phones and versions to support; it stays on our own server and is never sold or shared. We also count how many times the app file is downloaded from our site. The Play edition sends none of this.</p>
       <p><strong>Checking for its own updates.</strong> The Premium edition is not on a store, so it looks for new versions itself. When you tap <em>Check for updates</em>, it asks <code>osmanit.online</code> for a small file listing the latest version, and downloads the new app file only if you then choose to install it. Like any web request, this reaches our hosting provider's ordinary server log, which records the requesting IP address and the time. We do not use those logs to identify or profile anyone, nothing is sent with the request to say who you are, and no such check is ever made by the Play edition.</p>
       <p><strong>An accessibility service you may switch on.</strong> While a call is running, Android mutes the microphone for every app except the one handling the call, so a recording made then is silent. Android lifts that restriction for an app whose accessibility service the user has enabled. The Premium edition therefore includes one, named "Screen Recorder: in-call audio", which is <strong>off unless you switch it on yourself</strong> in Android's accessibility settings.</p>

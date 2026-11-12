@@ -17,6 +17,8 @@ param(
     # Given a device ID, print its code and stop - no questions. Handy for a quick check, and the only way to
     # run this where there is no console to type into.
     [string]$DeviceId,
+    # How many days the code lasts, counting today (30 = one month). Leave out for a lifetime code.
+    [int]$Days = 0,
     [string]$Name,
     [string]$Phone,
     [string]$Paid,
@@ -66,16 +68,36 @@ try {
         $parts -join '-'
     }
 
-    function Get-UnlockCode([string]$deviceId) {
+    # A timed code: the last valid day (days since 1970-01-01 UTC) in three base-32 characters, then a
+    # signature over the device and that day, so the day cannot be edited.
+    function Get-TimedCode([string]$clean, [int]$lastDay, [string]$key) {
+        $day = '' + $ALPHABET[($lastDay -shr 10) -band 31] + $ALPHABET[($lastDay -shr 5) -band 31] + $ALPHABET[$lastDay -band 31]
+        $h = New-Object System.Security.Cryptography.HMACSHA256
+        $h.Key = [Text.Encoding]::UTF8.GetBytes($key)
+        $sig = $h.ComputeHash([Text.Encoding]::UTF8.GetBytes("SRP2:${clean}:$lastDay"))
+        Group-Text ($day + (Convert-ToCode $sig 9)) 4
+    }
+
+    function Get-UnlockCode([string]$deviceId, [int]$days = 0) {
         # Accept whatever the customer typed: lower case, spaces, missing dashes
         $clean = ($deviceId.ToUpper().ToCharArray() | Where-Object { $ALPHABET.Contains($_) }) -join ''
         if ($clean.Length -ne 8) { throw "A device ID is 8 characters, like 7K4M-92XB. Got '$deviceId'." }
+        if ($days -gt 0) {
+            $today = [int][Math]::Floor([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() / 86400)
+            $lastDay = $today - 1 + $days
+            return [pscustomobject]@{
+                DeviceId = Group-Text $clean 4
+                Code     = Get-TimedCode $clean $lastDay $secret
+                Until    = [DateTimeOffset]::FromUnixTimeSeconds([int64]$lastDay * 86400).UtcDateTime.ToString('dd/MM/yyyy')
+            }
+        }
         $hmac = New-Object System.Security.Cryptography.HMACSHA256
         $hmac.Key = [Text.Encoding]::UTF8.GetBytes($secret)
         $signature = $hmac.ComputeHash([Text.Encoding]::UTF8.GetBytes("SRP1:$clean"))
         [pscustomobject]@{
             DeviceId = Group-Text $clean 4
             Code     = Group-Text (Convert-ToCode $signature 10) 4
+            Until    = ''
         }
     }
 
@@ -84,7 +106,8 @@ try {
     $checkHmac = New-Object System.Security.Cryptography.HMACSHA256
     $checkHmac.Key = [Text.Encoding]::UTF8.GetBytes('test-secret-do-not-use-in-a-build')
     $checkSig = $checkHmac.ComputeHash([Text.Encoding]::UTF8.GetBytes('SRP1:7K4M92XB'))
-    if ((Group-Text (Convert-ToCode $checkSig 10) 4) -ne 'HJVG-MKVP-DG') {
+    if ((Group-Text (Convert-ToCode $checkSig 10) 4) -ne 'HJVG-MKVP-DG' -or
+        (Get-TimedCode '7K4M92XB' 20800 'test-secret-do-not-use-in-a-build') -ne 'MA0T-RX87-N1WA') {
         Show-Fatal "Self-check failed: this machine would produce codes the app rejects. Do not issue any."
         exit 1
     }
@@ -101,9 +124,16 @@ try {
         } | Export-Csv -Path $ledger -Append -NoTypeInformation -Encoding UTF8
     }
 
+    # The ledger has no column for it, so a timed code's last day goes into the note
+    function Add-Until([string]$note, $issued) {
+        if (-not $issued.Until) { return $note }
+        $until = "until $($issued.Until)"
+        if ($note) { "$note - $until" } else { $until }
+    }
+
     # --- one shot, no questions ------------------------------------------------------------------------------
     if ($DeviceId) {
-        $issued = Get-UnlockCode $DeviceId
+        $issued = Get-UnlockCode $DeviceId $Days
         if (Test-Path $ledger) {
             $earlier = @(Import-Csv $ledger | Where-Object { $_.DeviceId -eq $issued.DeviceId })
             if ($earlier.Count -gt 0) {
@@ -111,10 +141,11 @@ try {
                 Write-Host "  Already issued to $($earlier[-1].Name) on $($earlier[-1].Date)." -ForegroundColor Yellow
             }
         }
-        if ($Name) { Save-Sale $issued $Name $Phone $Paid $Note }
+        if ($Name) { Save-Sale $issued $Name $Phone $Paid (Add-Until $Note $issued) }
         Write-Host ""
         Write-Host "  Unlock code:  $($issued.Code)" -ForegroundColor Green
         Write-Host "  for device    $($issued.DeviceId)" -ForegroundColor DarkGray
+        if ($issued.Until) { Write-Host "  valid until   $($issued.Until)" -ForegroundColor DarkGray } else { Write-Host "  lifetime" -ForegroundColor DarkGray }
         if ($Name) { Write-Host "  saved to customers.csv" -ForegroundColor DarkGray }
         Write-Host ""
         exit 0
@@ -130,8 +161,18 @@ try {
         $deviceId = Read-Host "  Device ID (blank to quit)"
         if (-not $deviceId -or -not $deviceId.Trim()) { break }
 
+        $daysText = Read-Host "  Days (30 = 1 month, blank = lifetime)"
+        $days = 0
+        if ($daysText -and $daysText.Trim()) {
+            if (-not [int]::TryParse($daysText.Trim(), [ref]$days) -or $days -lt 1) {
+                Write-Host "  Days must be a whole number, like 30." -ForegroundColor Red
+                Write-Host ""
+                continue
+            }
+        }
+
         try {
-            $issued = Get-UnlockCode $deviceId
+            $issued = Get-UnlockCode $deviceId $days
         } catch {
             Write-Host "  $($_.Exception.Message)" -ForegroundColor Red
             Write-Host ""
@@ -152,11 +193,12 @@ try {
         $paid = Read-Host "  Amount paid"
         $note = Read-Host "  Note (optional)"
 
-        Save-Sale $issued $name $phone $paid $note
+        Save-Sale $issued $name $phone $paid (Add-Until $note $issued)
 
         Write-Host ""
         Write-Host "  Unlock code:  $($issued.Code)" -ForegroundColor Green
         Write-Host "  for device    $($issued.DeviceId)" -ForegroundColor DarkGray
+        if ($issued.Until) { Write-Host "  valid until   $($issued.Until)" -ForegroundColor DarkGray } else { Write-Host "  lifetime" -ForegroundColor DarkGray }
         Write-Host "  saved to customers.csv" -ForegroundColor DarkGray
 
         try {

@@ -30,7 +30,36 @@ if (-not $versionCode -or -not $versionName) { throw "Could not read versionCode
 Write-Host "Version $versionName (code $versionCode)" -ForegroundColor Cyan
 
 # --- build -------------------------------------------------------------------------------------------------
+# Outside Android Studio nothing tells Gradle where Java and the SDK are, so point it at Studio's own copies.
+function Find-FirstPath([string[]]$candidates) {
+    $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+}
 if (-not $SkipBuild) {
+    if (-not $env:JAVA_HOME -or -not (Test-Path $env:JAVA_HOME)) {
+        $jdk = Find-FirstPath @(
+            "$env:ProgramFiles\Android\Android Studio\jbr",
+            "$env:LOCALAPPDATA\Programs\Android Studio\jbr",
+            "$env:ProgramFiles\Android\Android Studio\jre"
+        )
+        if (-not $jdk) { throw "No Java found. Install Android Studio, or set JAVA_HOME to a JDK 17+." }
+        $env:JAVA_HOME = $jdk
+    }
+    if (-not $env:ANDROID_HOME -or -not (Test-Path $env:ANDROID_HOME)) {
+        # local.properties is tried first; a byte-order mark at its start is stripped so sdk.dir still reads
+        $sdkFromProps = $null
+        $propsFile = Join-Path $root 'local.properties'
+        if (Test-Path $propsFile) {
+            $line = (Get-Content $propsFile -Encoding UTF8) | ForEach-Object { $_.TrimStart([char]0xFEFF) } |
+                Where-Object { $_ -match '^\s*sdk\.dir\s*=' } | Select-Object -First 1
+            if ($line) { $sdkFromProps = ($line -replace '^\s*sdk\.dir\s*=\s*', '') -replace '\\(.)', '$1' }
+        }
+        $sdk = Find-FirstPath @($sdkFromProps, $env:ANDROID_SDK_ROOT, "$env:LOCALAPPDATA\Android\Sdk")
+        if (-not $sdk) { throw "No Android SDK found. Set ANDROID_HOME, or sdk.dir in local.properties." }
+        $env:ANDROID_HOME = $sdk
+    }
+    Write-Host "Java: $env:JAVA_HOME" -ForegroundColor DarkGray
+    Write-Host "SDK:  $env:ANDROID_HOME" -ForegroundColor DarkGray
+
     Write-Host "Building the signed premium release. R8 takes a few minutes." -ForegroundColor Cyan
     Push-Location $root
     try {

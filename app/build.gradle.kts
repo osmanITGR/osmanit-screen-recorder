@@ -27,8 +27,9 @@ val premiumUpdateUrl = socialProperties.getProperty("premium.updateUrl").orEmpty
 // Turns a phone's device ID into its unlock code. Premium only, and never in the Play APK: that edition is
 // free and unlimited, so it has no trial to lift and nothing to unlock.
 val premiumLicenceSecret = socialProperties.getProperty("premium.licenceSecret").orEmpty().trim()
-// AdMob, in both editions, each registered as its own app in AdMob because each has its own package name.
-// Leave an edition's pair empty and it carries the SDK but shows nothing.
+// AdMob, per edition, each registered as its own app in AdMob because each has its own package name.
+// Leave an edition's pair empty and it carries the SDK but shows nothing. The premium pair is left empty: an app
+// that isn't on a supported store stays on AdMob's "limited ad serving", so its banners earned next to nothing.
 val admobBannerUnitId = socialProperties.getProperty("admob.bannerUnitId").orEmpty().trim()
 val premiumAdmobBannerUnitId = socialProperties.getProperty("premium.admob.bannerUnitId").orEmpty().trim()
 // The SDK refuses to start without an application id in the manifest, so an unconfigured build gets
@@ -48,8 +49,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.2.1"
+        versionCode = 12
+        versionName = "1.2.3"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -163,7 +164,7 @@ dependencies {
   // Calls tab (premium only): no-root call recording path
   "premiumImplementation"(libs.shizuku.api)
   "premiumImplementation"(libs.shizuku.provider)
-  // Ads, in both editions: the premium edition is handed out free from the website, so ads are what pays for it too
+  // Ads: the SDK is in both editions, but only the Play edition has an ad unit (premium.admob.* is left empty)
   implementation(libs.play.services.ads)
   implementation(libs.user.messaging.platform)
   // Play's own update prompt. Premium updates itself from the website instead, so it has no use for this.

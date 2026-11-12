@@ -37,6 +37,31 @@ class LicenceTest {
         assertNotEquals(Licence.codeFor("7K4M-92XB", secret), Licence.codeFor("7K4M-92XB", "another secret"))
     }
 
+    /** Also pinned in the website's buy/lib.php (BUY_TIMED_VECTOR), Make-Code.ps1 and licence/index.php. */
+    @Test
+    fun `timed code for a known device id and day is fixed`() {
+        assertEquals("MA0T-RX87-N1WA", Licence.timedCodeFor("7K4M-92XB", 20800, secret))
+    }
+
+    @Test
+    fun `a timed code carries its last day in the first three characters`() {
+        // 20800 = 20*1024 + 10*32 + 0 -> M, A, 0
+        assertEquals("MA0", Licence.timedCodeFor("7K4M-92XB", 20800, secret).take(3))
+    }
+
+    @Test
+    fun `a later day gets a different signature, so the day can't be edited`() {
+        val a = Licence.timedCodeFor("7K4M-92XB", 20800, secret).drop(3)
+        val b = Licence.timedCodeFor("7K4M-92XB", 20801, secret).drop(3)
+        assertNotEquals(a, b)
+    }
+
+    @Test
+    fun `timed and lifetime codes differ in length`() {
+        assertEquals(12, Licence.timedCodeFor("7K4M-92XB", 20800, secret).replace("-", "").length)
+        assertEquals(10, Licence.codeFor("7K4M-92XB", secret).replace("-", "").length)
+    }
+
     @Test
     fun `the code avoids letters that are misread`() {
         val code = Licence.codeFor("7K4M-92XB", secret).replace("-", "")

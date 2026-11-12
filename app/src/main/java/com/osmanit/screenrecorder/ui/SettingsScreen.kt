@@ -1,7 +1,9 @@
 package com.osmanit.screenrecorder.ui
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.audiofx.NoiseSuppressor
@@ -50,6 +52,7 @@ import androidx.compose.material.icons.rounded.NoiseAware
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PhoneInTalk
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.ScreenLockPortrait
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Speed
@@ -124,6 +127,7 @@ fun SettingsScreen() {
     val scope = rememberCoroutineScope()
     val loaded by repository.settings.collectAsStateWithLifecycle(initialValue = null)
     val recorderState by RecorderStateHolder.state.collectAsStateWithLifecycle()
+    val adPrivacyRequired by Ads.privacyOptionsRequired.collectAsStateWithLifecycle()
     val settings = loaded ?: return
 
     fun update(transform: (RecordingSettings) -> RecordingSettings) {
@@ -591,6 +595,15 @@ fun SettingsScreen() {
             description = OsmanIT.WEBSITE_LABEL,
             onClick = { OsmanIT.openWebsite(context) },
         )
+        // Only where a consent law applies; elsewhere there is no choice to revisit
+        if (adPrivacyRequired) {
+            ActionSetting(
+                icon = Icons.Rounded.PrivacyTip,
+                title = stringResource(R.string.about_ad_privacy),
+                description = stringResource(R.string.about_ad_privacy_hint),
+                onClick = { context.findActivity()?.let(Ads::showPrivacyOptions) },
+            )
+        }
         ListItem(
             colors = clearListItemColors(),
             headlineContent = { Text(stringResource(R.string.about_version, stringResource(R.string.app_name), OsmanIT.appVersion(context))) },
@@ -719,6 +732,12 @@ private fun WatermarkDialog(
 
 private const val TOGGLE_BUBBLE = "bubble"
 private const val TOGGLE_FACECAM = "facecam"
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
 
 private fun isGranted(context: Context, permission: String) =
     ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED

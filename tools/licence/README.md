@@ -108,3 +108,15 @@ The same three steps live in `app/src/premium/.../licence/Licence.kt`, `Make-Cod
 Change one and you must change all three. `app/src/testPremium/.../LicenceTest.kt` pins a known answer, and
 the web page checks itself against that same answer, so a mismatch shows up as a failing test or a red banner
 rather than as a customer who paid and still cannot unlock.
+
+## Plans (timed codes)
+
+Since 1.2.3 most sales happen by themselves through the website's `buy/` page and the app (see
+`Premium Release/website/README.md`). Both tools here still issue codes by hand, now with a plan:
+
+- **Lifetime**: the original 10-character code. Every code sold before plans existed is one of these.
+- **Timed**: 12 characters. Pick 30, 60, 90 or 180 days (web page: *Plan*; desktop: the *Days* question or
+  `-Days 30`). The code works up to and including the last day and stops by itself afterwards. The first three
+  characters carry that day, and the signature covers it, so it can't be edited.
+
+The ledger has no column for the end date, so it is added to the note ("until 11/12/2026").
