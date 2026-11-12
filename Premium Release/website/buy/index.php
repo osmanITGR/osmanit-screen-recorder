@@ -129,13 +129,14 @@ footer a{color:var(--dim)}
 
   <h1>স্ক্রিন রেকর্ডার প্রিমিয়াম কিনুন</h1>
   <p class="lede">বিকাশ বা নগদে টাকা পাঠান, ট্রানজেকশন আইডি দিন — কোড সাথে সাথে পেয়ে যাবেন।</p>
+  <p class="lede"><a href="guide.html" style="color:var(--amber)">ছবিসহ কেনার নিয়ম দেখুন →</a></p>
 
   <?php if ($result !== null): ?>
     <div class="card result <?= $e($result['status']) ?>" id="result">
       <?php if ($result['status'] === 'ok'): ?>
         <p class="msg-ok"><?= $e($result['message']) ?></p>
         <p class="code" title="কপি করতে চাপ দিন" data-copy="<?= $e($result['code']) ?>"><?= $e($result['code']) ?></p>
-        <p class="hint">অ্যাপে <b>সেটিংস → কলের অডিও আনলক → কোড আছে?</b>-তে এই কোডটি বসান।
+        <p class="hint">অ্যাপে <b>সেটিংস → অডিও → কলের অডিও আনলক → কোড আছে?</b>-তে এই কোডটি বসান।
           কোডটি শুধু এই ডিভাইস আইডির ফোনেই কাজ করবে।</p>
       <?php elseif ($result['status'] === 'pending'): ?>
         <p><span class="spinner"></span><?= $e($result['message']) ?></p>
@@ -200,7 +201,7 @@ footer a{color:var(--dim)}
       <label for="device_id">ডিভাইস আইডি</label>
       <input type="text" class="mono" id="device_id" name="device_id" required placeholder="7K4M-92XB"
              autocomplete="off" autocapitalize="characters" value="<?= $e($deviceDefault) ?>">
-      <p class="hint">অ্যাপে সেটিংস → কলের অডিও আনলক-এ দেখাবে। যে ফোনে আনলক করবেন, সেই ফোনের আইডি দিন।</p>
+      <p class="hint">অ্যাপে সেটিংস → অডিও → কলের অডিও আনলক-এ দেখাবে। যে ফোনে আনলক করবেন, সেই ফোনের আইডি দিন।</p>
 
       <label for="sender">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
       <input type="tel" id="sender" name="sender" required placeholder="01XXXXXXXXX" inputmode="numeric"

@@ -1,11 +1,10 @@
 <?php
 // Copy to config.php on the server (buy/config.php). config.php itself is never committed.
 
-// The same secret as premium.licenceSecret in social.properties. The licence pages already keep a copy in
-// public_html/licence/secret.php, so the simplest is to reuse that one file:
-require dirname(__DIR__, 2) . '/licence/secret.php';     // defines LICENCE_SECRET
-// ...or, if the licence folder isn't on this server, delete the line above and use:
-// const LICENCE_SECRET = 'paste-the-secret-here';
+// The same secret as premium.licenceSecret in social.properties. Written out here rather than read from
+// licence/secret.php, so buying keeps working even when the licence pages aren't on the server (a missing
+// file there would stop every page in buy/ with an error 500).
+const LICENCE_SECRET = 'paste-the-secret-here';
 
 // A long random password only the SMS forwarder app knows. It goes at the end of the forwarder's URL:
 //   https://www.osmanit.online/screenrecorder/buy/sms.php?key=<this>

@@ -9,7 +9,7 @@ other. Nothing is checked over the internet, so a customer can unlock with no si
 
 ## How a sale goes
 
-1. Customer installs the premium APK and opens **Settings → Unlock call audio**.
+1. Customer installs the premium APK and opens **Settings → Audio → Unlock call audio**.
 2. They tap the device ID to copy it and send it to you: `7K4M-92XB`.
 3. You take the payment, then generate the code with either tool below.
 4. They type the code into the same screen. Done, permanently, on that phone.

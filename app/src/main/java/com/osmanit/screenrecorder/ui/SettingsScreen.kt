@@ -311,6 +311,8 @@ fun SettingsScreen() {
                 },
             )
         }
+        // Premium only: buying or renewing call audio, right under the switch it is about, where people look
+        Edition.licenceSection?.invoke()
         VolumeSetting(
             icon = Icons.Rounded.Mic,
             title = stringResource(R.string.setting_mic_volume),
@@ -574,8 +576,6 @@ fun SettingsScreen() {
 
         SectionTitle(R.string.settings_section_about)
         // Premium only: that edition is distributed outside any store, so it checks for its own updates
-        // Premium only: unlocking call audio, and the edition's own update check
-        Edition.licenceSection?.invoke()
         Edition.updateSection?.invoke()
         ActionSetting(
             icon = Icons.Rounded.Email,

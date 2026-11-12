@@ -7,7 +7,7 @@
     <string name="capture_assist_label">Screen Recorder: in-call audio</string>
     <string name="capture_assist_summary">Lets screen recordings keep their sound during a call</string>
     <string name="capture_assist_description">Android silences the microphone for every other app while a call is running, so screen recordings made during a video call have no sound. Turning this on allows Screen Recorder to keep recording audio during a call. It does not read your screen, your windows, or anything you type, and it performs no actions for you. Turn it off any time; recording outside calls works without it.</string>
-    <string name="toast_call_audio_trial_ended">Trial: %1$d minutes of call audio recorded. The video carries on.</string>
+    <string name="toast_call_audio_trial_ended">Trial: %1$d minutes of call audio recorded; the video carries on. To record it all: Settings → Audio → Unlock call audio.</string>
     <string name="licence_locked_title">Unlock call audio</string>
     <string name="licence_locked_hint">Trial: %1$d minutes of call audio per recording. Tap to unlock</string>
     <string name="licence_unlocked_title">Call audio unlocked</string>
@@ -41,6 +41,16 @@
     <string name="licence_have_code">Already have a code?</string>
     <string name="licence_code_expired">That code\'s plan has already ended.</string>
     <string name="licence_close">Close</string>
+    <string name="licence_home_title_locked">Record whole calls with sound</string>
+    <string name="licence_home_title_expired">Call audio plan ended</string>
+    <string name="licence_home_title_ending">Call audio plan ending soon</string>
+    <string name="licence_home_body_locked">Right now each recording keeps only %1$d minutes of call audio, then the call goes quiet. A plan records the whole call.</string>
+    <string name="licence_home_body_expired">Your plan ended on %1$s. Renew to record whole calls again.</string>
+    <string name="licence_home_body_ending">Active until %1$s. Renewing now adds the new time after that date.</string>
+    <string name="licence_home_price">From 50 Tk a month · Lifetime 499 Tk</string>
+    <string name="licence_home_action_buy">Buy now</string>
+    <string name="licence_home_action_renew">Renew</string>
+    <string name="licence_home_methods">Pay with bKash or Nagad · the code arrives instantly</string>
     <string name="licence_device_id_hint">Your device ID — tap to copy</string>
     <string name="licence_device_id_copied">Device ID copied</string>
     <string name="licence_code_label">Unlock code</string>

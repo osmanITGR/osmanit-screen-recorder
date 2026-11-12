@@ -20,10 +20,13 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -42,6 +45,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -54,7 +58,10 @@ import androidx.compose.ui.unit.dp
 import com.osmanit.screenrecorder.R
 import com.osmanit.screenrecorder.licence.Licence
 import com.osmanit.screenrecorder.licence.LicencePurchase
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.osmanit.screenrecorder.recording.CallAudioTrial
+import com.osmanit.screenrecorder.theme.Gold
+import com.osmanit.screenrecorder.theme.GoldContainer
 import com.osmanit.screenrecorder.util.OsmanIT
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -75,6 +82,11 @@ fun LicenceSection() {
 
     var status by remember { mutableStateOf(Licence.status(context)) }
     var dialogOpen by remember { mutableStateOf(false) }
+    // Bought from the home screen meanwhile? Then this row says so when Settings comes back into view
+    LifecycleResumeEffect(Unit) {
+        status = Licence.status(context)
+        onPauseOrDispose { }
+    }
 
     val (title, hint) = when (val s = status) {
         Licence.Status.Lifetime ->
@@ -113,6 +125,102 @@ fun LicenceSection() {
         },
     )
 }
+
+/**
+ * The home screen's way in: a card that can't be missed while call audio is locked, has run out, or runs out
+ * within a few days. Out of the way once there is nothing to buy (lifetime, or a plan with time to spare).
+ */
+@Composable
+fun LicenceHomeCard() {
+    val context = LocalContext.current
+    if (!remember { Licence.isEnforced(context) }) return
+
+    var status by remember { mutableStateOf(Licence.status(context)) }
+    var dialogOpen by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        status = Licence.status(context)
+        onPauseOrDispose { }
+    }
+
+    val today = remember(status) { Math.floorDiv(System.currentTimeMillis(), 24L * 60 * 60 * 1000) }
+    val (title, body, action) = when (val s = status) {
+        Licence.Status.Lifetime -> return
+        is Licence.Status.Active -> {
+            if (s.lastDay - today > ENDING_SOON_DAYS) return
+            Triple(
+                stringResource(R.string.licence_home_title_ending),
+                stringResource(R.string.licence_home_body_ending, dayText(s.lastDay)),
+                stringResource(R.string.licence_home_action_renew),
+            )
+        }
+        is Licence.Status.Expired -> Triple(
+            stringResource(R.string.licence_home_title_expired),
+            stringResource(R.string.licence_home_body_expired, dayText(s.lastDay)),
+            stringResource(R.string.licence_home_action_renew),
+        )
+        Licence.Status.Locked -> Triple(
+            stringResource(R.string.licence_home_title_locked),
+            stringResource(R.string.licence_home_body_locked, CallAudioTrial.TRIAL_MINUTES),
+            stringResource(R.string.licence_home_action_buy),
+        )
+    }
+
+    PremiumCard(modifier = Modifier.fillMaxWidth(), onClick = { dialogOpen = true }) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(shape = CircleShape, color = GoldContainer, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        imageVector = Icons.Rounded.PhoneInTalk,
+                        contentDescription = null,
+                        tint = Gold,
+                        modifier = Modifier.padding(9.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        stringResource(R.string.licence_home_price),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Gold,
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(14.dp))
+            Button(
+                onClick = { dialogOpen = true },
+                colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Color(0xFF2A1E00)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(action, fontWeight = FontWeight.Bold)
+            }
+            Text(
+                stringResource(R.string.licence_home_methods),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+
+    if (dialogOpen) {
+        BuyDialog(
+            status = status,
+            onDismiss = { dialogOpen = false },
+            onUnlocked = {
+                status = Licence.status(context)
+                dialogOpen = false
+            },
+        )
+    }
+}
+
+/** A running plan starts showing the home card again this many days before it ends. */
+private const val ENDING_SOON_DAYS = 5
 
 @Composable
 private fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked: () -> Unit) {

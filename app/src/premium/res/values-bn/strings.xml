@@ -5,7 +5,7 @@
     <string name="capture_assist_label">স্ক্রিন রেকর্ডার: কলের অডিও</string>
     <string name="capture_assist_summary">কল চলাকালীন স্ক্রিন রেকর্ডিংয়ে শব্দ রাখতে দেয়</string>
     <string name="capture_assist_description">কল চলাকালীন Android অন্য সব অ্যাপের জন্য মাইক্রোফোন বন্ধ রাখে, তাই ভিডিও কলের সময় করা স্ক্রিন রেকর্ডিংয়ে কোনো শব্দ থাকে না। এটি চালু করলে স্ক্রিন রেকর্ডার কল চলাকালীনও অডিও রেকর্ড করতে পারবে। এটি আপনার স্ক্রিন, উইন্ডো বা টাইপ করা কিছুই পড়ে না, এবং আপনার হয়ে কোনো কাজ করে না। যখন খুশি বন্ধ করতে পারেন; কল ছাড়া রেকর্ডিং এটি ছাড়াই চলে।</string>
-    <string name="toast_call_audio_trial_ended">ট্রায়াল: কলের অডিও %1$d মিনিট রেকর্ড হয়েছে। ভিডিও চলতে থাকবে।</string>
+    <string name="toast_call_audio_trial_ended">ট্রায়াল: কলের অডিও %1$d মিনিট রেকর্ড হয়েছে, ভিডিও চলতে থাকবে। পুরোটা রেকর্ড করতে: সেটিংস → অডিও → কলের অডিও আনলক।</string>
     <string name="licence_locked_title">কলের অডিও আনলক করুন</string>
     <string name="licence_locked_hint">ট্রায়ালে প্রতি রেকর্ডিংয়ে কলের অডিও %1$d মিনিট। আনলক করতে চাপ দিন</string>
     <string name="licence_unlocked_title">কলের অডিও আনলক করা</string>
@@ -39,6 +39,16 @@
     <string name="licence_have_code">কোড আছে?</string>
     <string name="licence_code_expired">এই কোডের মেয়াদ আগেই শেষ হয়ে গেছে।</string>
     <string name="licence_close">বন্ধ</string>
+    <string name="licence_home_title_locked">কলের পুরো অডিও রেকর্ড করুন</string>
+    <string name="licence_home_title_expired">কলের অডিওর মেয়াদ শেষ</string>
+    <string name="licence_home_title_ending">কলের অডিওর মেয়াদ শেষ হচ্ছে</string>
+    <string name="licence_home_body_locked">এখন প্রতি রেকর্ডিংয়ে কলের অডিও মাত্র %1$d মিনিট, তারপর কলের শব্দ থেমে যায়। একটি প্ল্যান নিলে পুরো কল রেকর্ড হবে।</string>
+    <string name="licence_home_body_expired">%1$s-এ মেয়াদ শেষ হয়েছে। নবায়ন করলে আবার পুরো কল রেকর্ড হবে।</string>
+    <string name="licence_home_body_ending">%1$s পর্যন্ত চালু আছে। এখন নবায়ন করলে নতুন মেয়াদ ওই তারিখের পর থেকে যোগ হবে।</string>
+    <string name="licence_home_price">মাসে মাত্র ৫০ টাকা · লাইফটাইম ৪৯৯ টাকা</string>
+    <string name="licence_home_action_buy">এখনই কিনুন</string>
+    <string name="licence_home_action_renew">নবায়ন করুন</string>
+    <string name="licence_home_methods">বিকাশ বা নগদে পেমেন্ট · কোড সাথে সাথে চলে আসে</string>
     <string name="licence_device_id_hint">আপনার ডিভাইস আইডি — কপি করতে চাপ দিন</string>
     <string name="licence_device_id_copied">ডিভাইস আইডি কপি হয়েছে</string>
     <string name="licence_code_label">আনলক কোড</string>

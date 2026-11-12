@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কিভাবে কিনবেন — স্ক্রিন রেকর্ডার প্রিমিয়াম</title>
+<meta name="description" content="বিকাশ বা নগদে পেমেন্ট করে স্ক্রিন রেকর্ডার প্রিমিয়ামে কলের পুরো অডিও আনলক করার ধাপগুলো, ছবিসহ।">
+<meta name="theme-color" content="#0a0604">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="কিভাবে কিনবেন — স্ক্রিন রেকর্ডার প্রিমিয়াম">
+<meta property="og:description" content="বিকাশ বা নগদে পেমেন্ট, কোড সাথে সাথে। ছবিসহ ধাপগুলো।">
+<meta property="og:image" content="https://www.osmanit.online/assets/og-image.jpg">
+<link rel="canonical" href="https://www.osmanit.online/screenrecorder/buy/guide.html">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/kalpurush.woff2">
+<style>
+@font-face{font-family:"Kalpurush";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/kalpurush.woff2) format("woff2")}
+
+/* The page wears the site's colours (light and dark); the phones wear the app's, which is always dark navy and gold,
+   so the pictures look like what the customer will actually see. */
+:root{
+  --ink:#0a0604; --ink2:#100a07; --text:#f5eee7; --dim:#85766a;
+  --panel:#150e0a; --line:rgba(255,184,120,.14); --line2:rgba(255,184,120,.28);
+  --ember:#ff6a13; --amber:#ffb52e;
+  --font:"Kalpurush","Noto Sans Bengali","Nirmala UI",Vrinda,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* the app */
+  --a-bg:#111829; --a-surface:#161E31; --a-surface-hi:#1C2540; --a-surface-top:#242E4C;
+  --a-gold:#E9B949; --a-gold-light:#FFDA85; --a-gold-box:#3A2D0D; --a-on-gold:#2A1D00;
+  --a-ink:#EEF1F8; --a-muted:#A3ADC4; --a-hair:#2C3654;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --ink:#faf6f1; --ink2:#f3ece4; --text:#21150d; --dim:#80736a;
+    --panel:#fff; --line:rgba(110,60,10,.14); --line2:rgba(110,60,10,.28);
+    --ember:#e5560a; --amber:#b86500;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;font:1rem/1.75 var(--font);color:var(--text);background:var(--ink);
+  background-image:radial-gradient(60% 40% at 50% -5%, rgba(255,106,19,.18), transparent 70%);background-repeat:no-repeat}
+main{max-width:940px;margin:0 auto;padding-block:0 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--amber)}
+
+.top{display:flex;align-items:center;gap:10px;padding:18px 2px 8px}
+.top img{width:30px;height:30px;border-radius:9px}
+.top a{margin-inline-start:auto;color:var(--dim);text-decoration:none;font-size:.95rem}
+
+.hero{text-align:center;padding:22px 0 4px;max-width:620px;margin:0 auto}
+.hero h1{font-size:1.75rem;line-height:1.4;margin:0 0 8px;text-wrap:balance}
+.hero p{color:var(--dim);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:4px 13px;font-size:.92rem}
+.chip b{color:var(--amber)}
+
+.steps{display:grid;gap:56px;margin-top:44px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center}
+.step:nth-child(even){grid-template-columns:300px minmax(0,1fr)}
+.step:nth-child(even) .text{order:2}
+@media (max-width:720px){
+  .step,.step:nth-child(even){grid-template-columns:minmax(0,1fr);gap:18px}
+  .step:nth-child(even) .text{order:0}
+  .phone{margin:0 auto}
+}
+.text{min-width:0}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:700;
+  background:linear-gradient(135deg,var(--ember),var(--amber));color:#2a1300}
+.text h2{font-size:1.3rem;margin:10px 0 6px;text-wrap:balance}
+.text p{margin:0 0 8px;color:var(--dim)}
+.text p b{color:var(--text)}
+.tip{border-inline-start:3px solid var(--amber);padding:3px 0 3px 12px;color:var(--text)!important;margin-top:12px!important}
+
+/* ---- the phone, in the app's colours ------------------------------------------------------------------ */
+.phone{width:300px;max-width:100%;border-radius:34px;padding:10px;background:#05070D;
+  box-shadow:0 0 0 1px var(--line2),0 30px 60px -30px rgba(0,0,0,.6)}
+.screen{border-radius:26px;background:var(--a-bg);color:var(--a-ink);overflow:hidden;min-height:520px;position:relative;
+  font:13px/1.5 var(--font);display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:8px 18px 4px;color:var(--a-muted);font-size:11px;font-family:var(--mono)}
+.appbar{padding:6px 16px 10px;font-weight:700;font-size:15px}
+.content{padding:0 12px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dim2{color:var(--a-muted)}
+.card{background:var(--a-surface);border:1px solid var(--a-hair);border-radius:16px;padding:12px}
+.card.gold{border-color:rgba(233,185,73,.55);box-shadow:0 0 0 3px rgba(233,185,73,.10)}
+.row{display:flex;gap:10px;align-items:center}
+.icon{width:32px;height:32px;border-radius:50%;background:var(--a-gold-box);display:grid;place-items:center;flex:none}
+.icon svg,.setting svg{width:17px;height:17px;stroke:var(--a-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t{font-weight:700;font-size:14px}
+.price{color:var(--a-gold);font-size:12px}
+.btn{display:block;text-align:center;background:var(--a-gold);color:var(--a-on-gold);font-weight:700;border-radius:20px;padding:8px}
+.btn.ghost{background:none;color:var(--a-gold);border:1px solid var(--a-hair)}
+.small{font-size:11px}
+.center{text-align:center}
+.faded{opacity:.45}
+.hl{position:relative}
+.hl::after{content:"";position:absolute;inset:-5px;border:2px dashed var(--a-gold);border-radius:20px;pointer-events:none}
+.dialog{background:var(--a-surface-hi);border-radius:22px;padding:14px;margin:0 6px;display:flex;flex-direction:column;gap:6px}
+.dialog h3{margin:0 0 2px;font-size:15px}
+.sub{color:var(--a-gold);font-weight:700;font-size:12px;margin-top:6px}
+.radio{display:flex;gap:8px;align-items:center;padding:3px 0}
+.radio i{width:14px;height:14px;border-radius:50%;border:2px solid var(--a-muted);flex:none}
+.radio.on i{border-color:var(--a-gold);background:radial-gradient(circle,var(--a-gold) 0 3px,transparent 4px)}
+.paybox{background:var(--a-surface-top);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:2px}
+.number{font-family:var(--mono);color:var(--a-gold);font-size:17px}
+.field{border:1px solid var(--a-muted);border-radius:8px;padding:7px 9px;position:relative;margin-top:6px}
+.field label{position:absolute;top:-9px;left:8px;background:var(--a-surface-hi);padding:0 4px;font-size:10px;color:var(--a-gold)}
+.field span{font-family:var(--mono)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(42,29,0,.35);border-top-color:var(--a-on-gold);
+  border-radius:50%;vertical-align:-2px;margin-right:6px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.sms{background:var(--a-surface-top);border-radius:16px 16px 16px 4px;padding:10px;font-size:12px;max-width:92%}
+.sms mark{background:var(--a-gold-box);color:var(--a-gold-light);padding:0 3px;border-radius:4px}
+.wallet{background:var(--a-surface);border:1px dashed var(--a-hair);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:8px}
+.kv b{font-family:var(--mono);font-weight:500}
+.toast{position:absolute;left:14px;right:14px;bottom:16px;background:#E3E6EE;color:#141824;border-radius:12px;padding:9px 12px;font-size:12px}
+.setting{display:flex;gap:12px;align-items:center;padding:8px 4px}
+.setting svg{width:20px;height:20px;flex:none}
+
+/* ---- after the steps ---------------------------------------------------------------------------------- */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:56px}
+.box h2{font-size:.9rem;font-weight:700;letter-spacing:.1em;color:var(--amber);margin:0 0 14px}
+.faq{display:grid;gap:14px}
+.faq b{display:block}
+.faq span{color:var(--dim)}
+.go{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.05rem;margin-top:18px;
+  background:linear-gradient(135deg,var(--ember),var(--amber));color:#2a1300;padding:16px;border-radius:14px}
+.note{color:var(--dim);font-size:.88rem;text-align:center;margin:10px 0 0}
+footer{color:var(--dim);font-size:.9rem;text-align:center;margin-top:30px}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="/assets/apple-touch-icon.png" alt="" width="30" height="30">
+    <b>OsmanIT</b>
+    <a href="../">← অ্যাপের পেজ</a>
+  </div>
+
+  <div class="hero">
+    <h1>কলের পুরো অডিও আনলক করবেন কিভাবে</h1>
+    <p>সবকিছু অ্যাপের ভেতরেই হয়। বিকাশ বা নগদে টাকা পাঠান, তারপর TrxID দিন। ১-২ মিনিটের মধ্যে আনলক হয়ে যাবে।</p>
+    <div class="chips">
+      <span class="chip">১ মাস <b>৫০৳</b></span>
+      <span class="chip">২ মাস <b>৯৫৳</b></span>
+      <span class="chip">৩ মাস <b>১৪০৳</b></span>
+      <span class="chip">৬ মাস <b>২৫০৳</b></span>
+      <span class="chip">লাইফটাইম <b>৪৯৯৳</b></span>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <section class="step">
+      <div class="text">
+        <span class="num">১</span>
+        <h2>অ্যাপ খুলে "এখনই কিনুন" চাপুন</h2>
+        <p>হোম স্ক্রিনে রেকর্ড বাটনের নিচে সোনালি কার্ডটা দেখবেন।</p>
+        <p>কার্ড না দেখলে <b>সেটিংস → অডিও → কলের অডিও আনলক করুন</b>-এ চাপ দিন।</p>
+      </div>
+      <div class="phone" role="img" aria-label="হোম স্ক্রিনে কলের অডিও কেনার কার্ড">
+        <div class="screen">
+          <div class="status"><span>10:42</span><span>82%</span></div>
+          <div class="appbar">স্ক্রিন রেকর্ডার</div>
+          <div class="content">
+            <div class="card faded center" style="padding:22px 12px">
+              <div style="width:58px;height:58px;border-radius:50%;background:#E53935;margin:0 auto 8px"></div>
+              <div class="t">রেকর্ড শুরু করুন</div>
+              <div class="dim2 small">১০৮০p · ৩০ fps · মাইক্রোফোন</div>
+            </div>
+            <div class="card gold hl">
+              <div class="row">
+                <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+                <div>
+                  <div class="t">কলের পুরো অডিও রেকর্ড করুন</div>
+                  <div class="price">মাসে মাত্র ৫০ টাকা · লাইফটাইম ৪৯৯ টাকা</div>
+                </div>
+              </div>
+              <p class="dim2 small" style="margin:8px 0">এখন প্রতি রেকর্ডিংয়ে কলের অডিও মাত্র ২ মিনিট, তারপর কলের শব্দ থেমে যায়। একটি প্ল্যান নিলে পুরো কল রেকর্ড হবে।</p>
+              <span class="btn">এখনই কিনুন</span>
+              <div class="dim2 center" style="font-size:10.5px;margin-top:6px">বিকাশ বা নগদে পেমেন্ট · কোড সাথে সাথে চলে আসে</div>
+            </div>
+            <div class="card faded"><div class="t" style="font-size:13px">সর্বশেষ রেকর্ডিং</div><div class="dim2 small">৪:১২ মিনিট</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="text">
+        <span class="num">২</span>
+        <h2>প্ল্যান আর পেমেন্টের উপায় বাছুন</h2>
+        <p>প্ল্যান বাছুন, তারপর বিকাশ বা নগদ বেছে নিন। বাক্সে দেখাবে কোন নম্বরে কত টাকা পাঠাতে হবে।</p>
+        <p>নম্বরে চাপ দিলে কপি হয়ে যাবে।</p>
+        <p class="tip">টাকা <b>একবারই</b> পাঠান। কোড আসতে দেরি হলে আবার টাকা পাঠাবেন না।</p>
+      </div>
+      <div class="phone" role="img" aria-label="প্ল্যান আর পেমেন্টের উপায় বাছাইয়ের স্ক্রিন">
+        <div class="screen" style="background:rgba(5,7,13,.92);justify-content:center">
+          <div class="dialog">
+            <h3>কলের অডিও আনলক</h3>
+            <div class="sub">১. প্ল্যান বাছুন</div>
+            <div class="radio on"><i></i>১ মাস — ৫০ টাকা</div>
+            <div class="radio"><i></i>২ মাস — ৯৫ টাকা</div>
+            <div class="radio"><i></i>৩ মাস — ১৪০ টাকা</div>
+            <div class="radio"><i></i>৬ মাস — ২৫০ টাকা</div>
+            <div class="radio"><i></i>লাইফটাইম — ৪৯৯ টাকা</div>
+            <div class="sub">২. টাকা পাঠান</div>
+            <div class="radio on"><i></i>bKash (পার্সোনাল) · Send Money</div>
+            <div class="radio"><i></i>bKash (মার্চেন্ট) · Payment</div>
+            <div class="radio"><i></i>Nagad (পার্সোনাল) · Send Money</div>
+            <div class="paybox hl">
+              <span class="small">bKash (পার্সোনাল) অ্যাপ থেকে এই নম্বরে Send Money করুন (কপি করতে চাপ দিন):</span>
+              <span class="number">01869368065</span>
+              <b class="small">পরিমাণ: ৫০ টাকা</b>
+              <span class="dim2" style="font-size:10.5px">টাকা একবারই পাঠান। কোড আসতে দেরি হলে আবার টাকা পাঠাবেন না।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="text">
+        <span class="num">৩</span>
+        <h2>বিকাশ বা নগদ অ্যাপে টাকা পাঠান</h2>
+        <p>নিজের বিকাশ বা নগদ অ্যাপ থেকে স্বাভাবিক নিয়মে টাকা পাঠান:</p>
+        <p><b>bKash পার্সোনাল:</b> 01869368065-এ Send Money<br>
+           <b>bKash মার্চেন্ট:</b> 01625251930-এ Payment<br>
+           <b>Nagad:</b> 01625251930-এ Send Money</p>
+        <p class="tip">টাকা পাঠানোর পর একটা SMS আসবে। তাতে থাকা <b>TrxID</b> (ট্রানজেকশন আইডি) পরের ধাপে লাগবে।</p>
+      </div>
+      <div class="phone" role="img" aria-label="ওয়ালেট অ্যাপে টাকা পাঠানো আর TrxID সহ SMS">
+        <div class="screen">
+          <div class="status"><span>10:44</span><span>81%</span></div>
+          <div class="appbar">আপনার বিকাশ / নগদ অ্যাপ</div>
+          <div class="content">
+            <div class="wallet">
+              <div class="dim2 small">Send Money</div>
+              <div class="kv"><span>প্রাপক</span><b>01869368065</b></div>
+              <div class="kv"><span>পরিমাণ</span><b>৳ 50.00</b></div>
+              <span class="btn ghost" style="margin-top:4px">PIN দিয়ে নিশ্চিত করুন</span>
+            </div>
+            <div class="dim2 small" style="margin-top:8px">মেসেজ · এইমাত্র</div>
+            <div class="sms hl">Send Money Tk 50.00 to 01869368065 successful. Fee Tk 0.00. Balance Tk 1,240.50. <mark>TrxID BKA7M2Q9XZ</mark> at 12/11/2026 10:44</div>
+            <div class="dim2 center" style="font-size:10.5px;margin-top:auto">উদাহরণ। আপনার অ্যাপ আর মেসেজ দেখতে একটু আলাদা হতে পারে।</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="text">
+        <span class="num">৪</span>
+        <h2>নম্বর আর TrxID দিয়ে যাচাই করুন</h2>
+        <p>আমাদের অ্যাপে ফিরে আসুন। <b>যে নম্বর থেকে টাকা পাঠিয়েছেন</b> সেটা আর <b>TrxID</b> লিখুন, তারপর <b>"যাচাই করে আনলক করুন"</b> চাপুন।</p>
+        <p>টাকা পৌঁছাতে সাধারণত ১-২ মিনিট লাগে। এই সময়ে অ্যাপ নিজে থেকেই বারবার মিলিয়ে দেখবে।</p>
+        <p class="tip">অ্যাপ বন্ধ করে ফেললেও সমস্যা নেই। আবার খুললে একই TrxID দিয়ে নিজে থেকেই আবার চেষ্টা করবে।</p>
+      </div>
+      <div class="phone" role="img" aria-label="নম্বর আর TrxID লিখে যাচাই করার স্ক্রিন">
+        <div class="screen" style="background:rgba(5,7,13,.92);justify-content:center">
+          <div class="dialog">
+            <h3>কলের অডিও আনলক</h3>
+            <div class="sub">৩. পেমেন্টের তথ্য দিন</div>
+            <div class="field"><label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label><span>01712345678</span></div>
+            <div class="field hl"><label>ট্রানজেকশন আইডি (TrxID)</label><span>BKA7M2Q9XZ</span></div>
+            <div class="dim2" style="font-size:10.5px">টাকা পাঠানোর পর আসা SMS-এ থাকে</div>
+            <span class="btn"><span class="spin"></span>পেমেন্ট মিলিয়ে দেখা হচ্ছে…</span>
+            <div class="dim2 small">টাকা পৌঁছানোর অপেক্ষা চলছে। দয়া করে আবার টাকা পাঠাবেন না; এই একই TrxID দিয়েই আনলক হবে।</div>
+            <div class="row" style="justify-content:space-between;margin-top:4px">
+              <span class="price">কোড আছে?</span>
+              <span class="dim2 small" style="font-family:var(--mono)">7K4M-92XB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="text">
+        <span class="num">৫</span>
+        <h2>আনলক হয়ে গেছে</h2>
+        <p>এখন থেকে কলের পুরো অডিও রেকর্ড হবে। <b>সেটিংস → অডিও</b>-তে লেখা থাকবে কোন তারিখ পর্যন্ত চালু আছে।</p>
+        <p>মেয়াদ শেষের ৫ দিন আগে হোম স্ক্রিনে <b>"নবায়ন করুন"</b> দেখাবে। আগেভাগে নবায়ন করলে নতুন মেয়াদ আগের মেয়াদের শেষ থেকে যোগ হবে, একদিনও নষ্ট হবে না।</p>
+      </div>
+      <div class="phone" role="img" aria-label="আনলক হওয়ার পর সেটিংস স্ক্রিন">
+        <div class="screen">
+          <div class="status"><span>10:46</span><span>81%</span></div>
+          <div class="appbar">সেটিংস</div>
+          <div class="content">
+            <div class="price" style="padding:0 4px;font-weight:700">অডিও</div>
+            <div class="setting"><svg viewBox="0 0 24 24"><path d="M4 12h2l2-6 4 12 3-9 2 3h3"/></svg><div><div>অডিও সোর্স</div><div class="dim2 small">মাইক্রোফোন</div></div></div>
+            <div class="setting"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div style="flex:1"><div>কলের অডিও</div><div class="dim2 small">চালু</div></div><span style="width:34px;height:18px;border-radius:9px;background:var(--a-gold);display:inline-block"></span></div>
+            <div class="setting hl" style="border-radius:12px"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><div><div>কলের অডিও আনলক করা</div><div class="dim2 small">১১ ডিসে, ২০২৬ পর্যন্ত। মেয়াদ বাড়াতে চাপ দিন</div></div></div>
+            <div class="setting faded"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11a4 4 0 0 0 8 0"/></svg><div><div>মাইক্রোফোনের ভলিউম</div><div class="dim2 small">১০০%</div></div></div>
+          </div>
+          <div class="toast">ধন্যবাদ! 11/12/2026 পর্যন্ত আনলক থাকবে।</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="box">
+    <h2>প্রশ্ন ও উত্তর</h2>
+    <div class="faq">
+      <div><b>অ্যাপ ছাড়া ওয়েবসাইট থেকে কেনা যায়?</b>
+        <span>যায়। <a href="./">কেনার পেজে</a> একই তিনটা ধাপ আছে। সেখানে আপনার <b>ডিভাইস আইডি</b> দিতে হবে, যেটা অ্যাপের কেনার স্ক্রিনের নিচে দেখায় (যেমন 7K4M-92XB)। কোড পাওয়ার পর অ্যাপে "কোড আছে?" চেপে বসিয়ে দিন।</span></div>
+      <div><b>ভুল করে দুবার টাকা পাঠিয়ে ফেলেছি।</b>
+        <span>অ্যাপ নিজেই সেটা ধরে আপনাকে জানাবে। দুটো TrxID সহ WhatsApp-এ জানান। বাড়তি টাকা ফেরত দেওয়া হবে, অথবা চাইলে মেয়াদের সাথে যোগ করে দেওয়া হবে।</span></div>
+      <div><b>অনেকক্ষণ হয়ে গেল, তবু কোড আসছে না।</b>
+        <span>TrxID আর যে নম্বর থেকে পাঠিয়েছেন তা আবার মিলিয়ে দেখুন। ঠিক থাকলে TrxID-টা WhatsApp-এ পাঠান, আমরা হাতে কোড দিয়ে দেব।</span></div>
+      <div><b>ফোন রিসেট করেছি বা নতুন ফোন নিয়েছি।</b>
+        <span>একটা কোড শুধু এক ফোনেই চলে। আগের TrxID আর নতুন ফোনের ডিভাইস আইডি WhatsApp-এ পাঠান, বাকি মেয়াদের জন্য নতুন কোড পেয়ে যাবেন।</span></div>
+      <div><b>না কিনলে কী হবে?</b>
+        <span>স্ক্রিন রেকর্ডিং, শব্দ, ফেসক্যাম, লাইভ, সবকিছু আগের মতোই সীমাহীন চলবে। শুধু কল চলাকালীন প্রতি রেকর্ডিংয়ে কলের অডিও ২ মিনিট পর্যন্ত রেকর্ড হবে।</span></div>
+    </div>
+    <a class="go" href="./">ওয়েবসাইট থেকে কিনুন</a>
+    <p class="note">সমস্যায়: WhatsApp <a href="https://wa.me/8801625251930">+880 1625-251930</a></p>
+  </div>
+
+  <footer>© OsmanIT · <a href="/">www.osmanit.online</a></footer>
+</main>
+</body>
+</html>

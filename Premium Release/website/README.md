@@ -118,8 +118,9 @@ codes issued by hand (note starts with "অটো").
 ### Setting it up
 
 1. Upload `buy/` (with `.htaccess`) to `public_html/screenrecorder/buy/`.
-2. On the server, copy `config.example.php` to `config.php` and put a long random value in `SMS_KEY`.
-   `public_html/licence/secret.php` must exist, since config.php reads the secret from there.
+2. On the server, copy `config.example.php` to `config.php`, paste the licence secret into `LICENCE_SECRET`
+   and a long random value into `SMS_KEY`. (Earlier versions read the secret from `licence/secret.php`; when
+   that folder wasn't on the server every page in `buy/` failed with error 500.)
 3. On the phone with the bKash and Nagad SIMs, install our own **OsmanIT SMS Relay** (`tools/sms-relay/`,
    see its README). It sends only bKash and Nagad SMS, to `sms.php?key=<SMS_KEY>`, and catches up on anything
    missed. Keep the phone charged and on data or Wi-Fi.
