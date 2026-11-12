@@ -18,4 +18,7 @@ object Edition {
 
     /** Says on the home screen that this version records no call audio. */
     val homeNotice: (@Composable () -> Unit)? = { CallAudioNotice() }
+
+    /** Nothing to sell here: a paid unlock in a Play app would have to go through Play's billing. */
+    val homeOffer: (@Composable () -> Unit)? = null
 }

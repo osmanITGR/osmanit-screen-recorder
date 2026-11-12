@@ -127,8 +127,8 @@ fun LicenceSection() {
 }
 
 /**
- * The home screen's way in: a card that can't be missed while call audio is locked, has run out, or runs out
- * within a few days. Out of the way once there is nothing to buy (lifetime, or a plan with time to spare).
+ * The home screen's way in, a medium card just above the tips. Always there while there is something to buy:
+ * locked, ended, or a plan running (which can be extended). Only a lifetime unlock has nothing left to offer.
  */
 @Composable
 fun LicenceHomeCard() {
@@ -142,67 +142,48 @@ fun LicenceHomeCard() {
         onPauseOrDispose { }
     }
 
-    val today = remember(status) { Math.floorDiv(System.currentTimeMillis(), 24L * 60 * 60 * 1000) }
-    val (title, body, action) = when (val s = status) {
+    val (title, subtitle, action) = when (val s = status) {
         Licence.Status.Lifetime -> return
-        is Licence.Status.Active -> {
-            if (s.lastDay - today > ENDING_SOON_DAYS) return
-            Triple(
-                stringResource(R.string.licence_home_title_ending),
-                stringResource(R.string.licence_home_body_ending, dayText(s.lastDay)),
-                stringResource(R.string.licence_home_action_renew),
-            )
-        }
+        is Licence.Status.Active -> Triple(
+            stringResource(R.string.licence_home_title_active),
+            stringResource(R.string.licence_home_sub_active, dayText(s.lastDay)),
+            stringResource(R.string.licence_home_action_renew),
+        )
         is Licence.Status.Expired -> Triple(
             stringResource(R.string.licence_home_title_expired),
-            stringResource(R.string.licence_home_body_expired, dayText(s.lastDay)),
+            stringResource(R.string.licence_home_sub_expired, dayText(s.lastDay)),
             stringResource(R.string.licence_home_action_renew),
         )
         Licence.Status.Locked -> Triple(
             stringResource(R.string.licence_home_title_locked),
-            stringResource(R.string.licence_home_body_locked, CallAudioTrial.TRIAL_MINUTES),
+            stringResource(R.string.licence_home_sub_locked, CallAudioTrial.TRIAL_MINUTES),
             stringResource(R.string.licence_home_action_buy),
         )
     }
 
     PremiumCard(modifier = Modifier.fillMaxWidth(), onClick = { dialogOpen = true }) {
-        Column(Modifier.padding(18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = CircleShape, color = GoldContainer, modifier = Modifier.size(40.dp)) {
-                    Icon(
-                        imageVector = Icons.Rounded.PhoneInTalk,
-                        contentDescription = null,
-                        tint = Gold,
-                        modifier = Modifier.padding(9.dp),
-                    )
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        stringResource(R.string.licence_home_price),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Gold,
-                    )
-                }
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = CircleShape, color = GoldContainer, modifier = Modifier.size(40.dp)) {
+                Icon(
+                    imageVector = Icons.Rounded.PhoneInTalk,
+                    contentDescription = null,
+                    tint = Gold,
+                    modifier = Modifier.padding(9.dp),
+                )
             }
-            Spacer(Modifier.height(10.dp))
-            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Gold)
+            }
+            Spacer(Modifier.width(10.dp))
             Button(
                 onClick = { dialogOpen = true },
                 colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Color(0xFF2A1E00)),
-                modifier = Modifier.fillMaxWidth(),
+                contentPadding = ButtonDefaults.ContentPadding,
             ) {
                 Text(action, fontWeight = FontWeight.Bold)
             }
-            Text(
-                stringResource(R.string.licence_home_methods),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            )
         }
     }
     Spacer(Modifier.height(16.dp))
@@ -218,9 +199,6 @@ fun LicenceHomeCard() {
         )
     }
 }
-
-/** A running plan starts showing the home card again this many days before it ends. */
-private const val ENDING_SOON_DAYS = 5
 
 @Composable
 private fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked: () -> Unit) {

@@ -206,6 +206,8 @@ fun HomeScreen(onOpenSettings: () -> Unit, onOpenRecordings: () -> Unit) {
         Spacer(Modifier.height(16.dp))
         Edition.homeNotice?.invoke()
         LatestRecordingCard(onOpenRecordings)
+        // Premium only: buying or renewing call audio, just above the tips
+        Edition.homeOffer?.invoke()
         TipsCard()
     }
 

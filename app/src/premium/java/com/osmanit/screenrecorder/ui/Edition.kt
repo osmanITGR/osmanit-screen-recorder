@@ -15,6 +15,9 @@ object Edition {
     /** Where call audio is unlocked. The Play edition is free and unlimited, so it has nothing to unlock. */
     val licenceSection: (@Composable () -> Unit)? = { LicenceSection() }
 
-    /** Here: buying call audio, impossible to miss while it is locked or running out. */
-    val homeNotice: (@Composable () -> Unit)? = { LicenceHomeCard() }
+    /** The Play edition explains here that it records no call audio; this edition does, so it has nothing to say. */
+    val homeNotice: (@Composable () -> Unit)? = null
+
+    /** Buying or renewing call audio, in a card just above the tips. */
+    val homeOffer: (@Composable () -> Unit)? = { LicenceHomeCard() }
 }
