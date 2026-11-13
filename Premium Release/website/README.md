@@ -100,7 +100,7 @@ audio) or from **https://www.osmanit.online/screenrecorder/buy/**. Nobody has to
 
 How it knows a payment is real: the phone holding the SIMs forwards each incoming SMS to `buy/sms.php`. A
 payment SMS from bKash or Nagad is stored by its TrxID. When the customer enters that TrxID and the number they
-paid from, `lib.php` checks it arrived, hasn't been used, and covers a plan, then returns the code. The same
+paid from, `lib.php` checks it arrived, hasn't been used, and is a plan's price (or up to its `extra` above it, for the fee), then returns the code. The same
 TrxID asked for again from the same phone returns the same code; from another phone it is refused.
 
 | File | What it does |

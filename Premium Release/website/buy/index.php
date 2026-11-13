@@ -189,7 +189,7 @@ footer a{color:var(--dim)}
         <p><span id="pay-label"><?= $e($m0['label']) ?></span> অ্যাপ থেকে <b id="pay-action"><?= $e($m0['action']) ?></b> করুন এই নম্বরে:</p>
         <p><span class="number" id="pay-number"><?= $e($m0['number']) ?></span>
            <button type="button" class="copy" data-copy-from="pay-number">কপি</button></p>
-        <p>পরিমাণ: <b class="price" id="pay-amount"></b></p>
+        <p>পরিমাণ: <b class="price" id="pay-amount"></b> — ঠিক এই পরিমাণই পাঠান। অন্য পরিমাণ পাঠালে নিজে থেকে আনলক হবে না।</p>
         <p class="hint">টাকা পাঠানোর পর যে মেসেজ আসে, তাতে <b>TrxID</b> থাকে — সেটি নিচে লাগবে।</p>
       </div>
       <p class="warn">টাকা <b>একবারই</b> পাঠান। কোড আসতে দেরি হলে আবার টাকা পাঠাবেন না — একই TrxID দিয়ে আবার

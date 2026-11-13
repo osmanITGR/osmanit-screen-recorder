@@ -23,13 +23,20 @@ const BUY_SMS_LOG = BUY_DATA . '/sms.log';
  */
 const BUY_ATTEMPTS_PER_HOUR = 20;
 
-/** Days are whole 30-day blocks, so "1 month" means the same to everyone whatever the calendar month. */
+/**
+ * Days are whole 30-day blocks, so "1 month" means the same to everyone whatever the calendar month.
+ *
+ * A payment only buys a plan when it is that plan's price, or above it by no more than "extra": room for a
+ * customer who adds the charge on top (50-55, 95-100, 140-150, 250-260, 499-510). Anything else - 300, 1000,
+ * money sent for some other reason - unlocks nothing and waits on licence/payments.php for you to sort out.
+ * Keep the ranges from overlapping.
+ */
 const PLANS = [
-    ['id' => 'm1',   'label' => '১ মাস',    'price' => 50,  'days' => 30],
-    ['id' => 'm2',   'label' => '২ মাস',    'price' => 95,  'days' => 60],
-    ['id' => 'm3',   'label' => '৩ মাস',    'price' => 140, 'days' => 90],
-    ['id' => 'm6',   'label' => '৬ মাস',    'price' => 250, 'days' => 180],
-    ['id' => 'life', 'label' => 'লাইফটাইম', 'price' => 499, 'days' => null],
+    ['id' => 'm1',   'label' => '১ মাস',    'price' => 50,  'extra' => 5,  'days' => 30],
+    ['id' => 'm2',   'label' => '২ মাস',    'price' => 95,  'extra' => 5,  'days' => 60],
+    ['id' => 'm3',   'label' => '৩ মাস',    'price' => 140, 'extra' => 10, 'days' => 90],
+    ['id' => 'm6',   'label' => '৬ মাস',    'price' => 250, 'extra' => 10, 'days' => 180],
+    ['id' => 'life', 'label' => 'লাইফটাইম', 'price' => 499, 'extra' => 11, 'days' => null],
 ];
 
 /** Where people pay. "action" is the menu item they pick in the bKash or Nagad app. */
@@ -167,13 +174,12 @@ function buy_parse_sms(string $from, string $text): ?array {
 
 // ---- the sale -----------------------------------------------------------------------------------------------
 
-/** The longest plan the amount pays for, or null if it covers none. */
+/** The plan this amount is the price of (allowing that plan's "extra" on top), or null if it matches none. */
 function buy_plan_for(float $amount): ?array {
-    $best = null;
     foreach (PLANS as $plan) {
-        if ($amount + 0.001 >= $plan['price'] && ($best === null || $plan['price'] > $best['price'])) $best = $plan;
+        if ($amount + 0.001 >= $plan['price'] && $amount - 0.001 <= $plan['price'] + $plan['extra']) return $plan;
     }
-    return $best;
+    return null;
 }
 
 function buy_method(string $id): ?array {
@@ -243,7 +249,8 @@ function buy_claim(array $in, string $ip): array {
 
         $plan = buy_plan_for((float) $payment['amount']);
         if ($plan === null) {
-            return $fail(buy_error('পাঠানো টাকা (' . $payment['amount'] . ' টাকা) সবচেয়ে ছোট প্ল্যানের চেয়ে কম। WhatsApp-এ যোগাযোগ করুন।'));
+            return $fail(buy_error('পাঠানো টাকা (' . $payment['amount'] . ' টাকা) কোনো প্ল্যানের দামের সাথে মিলছে না, '
+                . 'তাই নিজে থেকে আনলক হয়নি। TrxID ' . $trx . ' দিয়ে WhatsApp-এ যোগাযোগ করুন, আমরা দেখে দেব।'));
         }
 
         // A phone that already has lifetime has nothing left to buy. The payment is left unused and flagged for a
