@@ -10,6 +10,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/secret.php';   // defines LICENCE_SECRET
+require __DIR__ . '/layout.php';   // the shared head, top bar and footer
 
 const ALPHABET    = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const LEDGER      = __DIR__ . '/customers.csv';
@@ -124,79 +125,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    'saved' => ($_POST['action'] ?? '') === 'save'];
     }
 }
-?><!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Issue a code — Screen Recorder Premium</title>
-<meta name="robots" content="noindex, nofollow">
 
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<style>
-  :root{--ink:#0a0604;--panel:#150e0a;--panel2:#1c1410;--text:#f5eee7;--dim:#85766a;
-        --line:rgba(255,184,120,.16);--ember:#ff6a13;--amber:#ffb52e;--bad:#ff6b6b;--good:#3ddc97}
-  *{box-sizing:border-box}
-  body{margin:0;padding:24px 16px 64px;background:var(--ink);color:var(--text);
-       font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:520px;margin:0 auto}
-  h1{font-size:1.25rem;margin:0 0 2px}
-  .sub{color:var(--dim);font-size:.9rem;margin:0}
-  .head{display:flex;align-items:center;gap:11px;margin-bottom:22px;flex-wrap:wrap}
-  .head img{width:32px;height:32px;border-radius:9px}
-  .head a.link{margin-inline-start:auto;color:var(--amber);text-decoration:none;font-size:.9rem;
-               border:1px solid var(--line);border-radius:9px;padding:7px 13px;white-space:nowrap}
-  .head a.link:hover{border-color:var(--amber)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-  label{display:block;font-size:.85rem;color:var(--dim);margin:12px 0 5px}
+licence_head('Issue a code', <<<'CSS'
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--dim);margin:14px 0 6px}
   label:first-child{margin-top:0}
-  input,select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);
+  .row label:first-child{margin-top:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:480px){.row{grid-template-columns:1fr}}
+  input,select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
         background:var(--panel2);color:var(--text);font:inherit}
-  input:focus{outline:2px solid var(--amber);outline-offset:1px}
-  button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;cursor:pointer;
-         background:linear-gradient(135deg,var(--ember),var(--amber));color:#2a1300;font:inherit;font-weight:700}
-  .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;letter-spacing:.06em;
-        text-align:center;color:var(--amber);margin:6px 0 2px;word-break:break-all}
-  .meta{text-align:center;color:var(--dim);font-size:.82rem;margin:0}
-  .warn{color:var(--amber);font-size:.9rem;margin:0 0 12px}
-  .bad{color:var(--bad);font-size:.9rem;margin:0 0 12px}
-  .good{color:var(--good);font-size:.9rem;margin:10px 0 0;text-align:center}
-</style>
-</head>
-<body>
-<main>
-  <div class="head">
-    <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32">
-    <div>
-      <h1>Screen Recorder Premium</h1>
-      <p class="sub">Issue an unlock code for one phone.</p>
-    </div>
-    <a class="link" href="customers.php">Customers &rarr;</a>
-  </div>
+  input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  #device_id{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .actions .btn{flex:1;justify-content:center;padding:12px 16px;font-size:.95rem}
+  .result{text-align:center;border-color:var(--line2)}
+  .code{font-family:var(--mono);font-size:1.75rem;font-weight:700;letter-spacing:.08em;color:var(--amber);
+        margin:4px 0 6px;word-break:break-all;cursor:pointer;background:none;border:0;padding:0}
+  .code:hover{text-decoration:underline dotted}
+  .meta{color:var(--dim);font-size:.85rem;margin:0}
+  .saved{color:var(--good);font-size:.88rem;margin:10px 0 0;font-weight:600}
+CSS);
+licence_top('Issue a code', 'Make an unlock code for one phone, by hand.', '', true);
+?>
 
   <?php if (!$healthy): ?>
-    <p class="bad"><strong>Do not issue codes from this page.</strong> This server produces different codes
+    <p class="note bad"><strong>Do not issue codes from this page.</strong> This server produces different codes
     from the app, so anything issued here will not unlock. Use Make-Code.ps1 on the computer instead.</p>
   <?php endif; ?>
 
-  <?php if ($error): ?><p class="bad"><?= htmlspecialchars($error) ?></p><?php endif; ?>
+  <?php if ($error): ?><p class="note bad"><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
   <?php if ($issued): ?>
-    <div class="card">
-      <p class="code"><?= htmlspecialchars($issued['code']) ?></p>
-      <p class="meta">for device <?= htmlspecialchars($issued['deviceId']) ?> ·
+    <div class="card result">
+      <button type="button" class="code" id="code" title="Click to copy"><?= htmlspecialchars($issued['code']) ?></button>
+      <p class="meta">for device <span class="mono"><?= htmlspecialchars($issued['deviceId']) ?></span> ·
         <?= $issued['until'] ? 'valid until ' . htmlspecialchars($issued['until']) : 'lifetime' ?></p>
       <?php if ($issued['saved']): ?>
-        <p class="good">Saved to customers.csv</p>
+        <p class="saved">✓ Saved to the customer list</p>
       <?php endif; ?>
     </div>
   <?php endif; ?>
 
   <?php if ($repeat && !($issued['saved'] ?? false)): ?>
-    <p class="warn">Already issued to <?= htmlspecialchars($repeat[1]) ?> on <?= htmlspecialchars($repeat[0]) ?>.</p>
+    <p class="note warn">Already issued to <?= htmlspecialchars($repeat[1]) ?> on <?= htmlspecialchars($repeat[0]) ?>.</p>
   <?php endif; ?>
 
   <form method="post" class="card">
@@ -213,24 +184,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?php endforeach; ?>
     </select>
 
-    <label for="name">Customer name</label>
-    <input id="name" name="name" autocomplete="off" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
+    <div class="row">
+      <div>
+        <label for="name">Customer name</label>
+        <input id="name" name="name" autocomplete="off" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
+      </div>
+      <div>
+        <label for="phone">WhatsApp / phone</label>
+        <input id="phone" name="phone" autocomplete="off" inputmode="tel" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
+      </div>
+    </div>
 
-    <label for="phone">WhatsApp / phone</label>
-    <input id="phone" name="phone" autocomplete="off" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
+    <div class="row">
+      <div>
+        <label for="paid">Amount paid</label>
+        <input id="paid" name="paid" autocomplete="off" inputmode="decimal" value="<?= htmlspecialchars($_POST['paid'] ?? '') ?>">
+      </div>
+      <div>
+        <label for="note">Note</label>
+        <input id="note" name="note" autocomplete="off" value="<?= htmlspecialchars($_POST['note'] ?? '') ?>">
+      </div>
+    </div>
 
-    <label for="paid">Amount paid</label>
-    <input id="paid" name="paid" autocomplete="off" value="<?= htmlspecialchars($_POST['paid'] ?? '') ?>">
-
-    <label for="note">Note</label>
-    <input id="note" name="note" autocomplete="off" value="<?= htmlspecialchars($_POST['note'] ?? '') ?>">
-
-    <button type="submit" name="action" value="save">Make code &amp; save customer</button>
-    <button type="submit" name="action" value="preview"
-            style="background:none;border:1px solid var(--line);color:var(--dim);font-weight:400;margin-top:10px">
-      Just show the code
-    </button>
+    <div class="actions">
+      <button type="submit" name="action" value="save" class="btn primary">Make code &amp; save customer</button>
+      <button type="submit" name="action" value="preview" class="btn">Just show the code</button>
+    </div>
   </form>
-</main>
-</body>
-</html>
+<?php licence_foot(<<<'JS'
+<script>
+  // One click puts the code on the clipboard, ready for a WhatsApp reply
+  const code = document.getElementById('code');
+  if (code) code.addEventListener('click', () => {
+    navigator.clipboard?.writeText(code.textContent.trim()).then(() => {
+      const was = code.textContent;
+      code.textContent = 'Copied';
+      setTimeout(() => { code.textContent = was; }, 900);
+    });
+  });
+</script>
+JS);

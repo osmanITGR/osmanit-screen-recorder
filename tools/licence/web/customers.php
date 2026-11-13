@@ -8,6 +8,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/layout.php';   // the shared head, top bar and footer
+
 const LEDGER = __DIR__ . '/customers.csv';
 const COLUMNS = ['Date', 'Name', 'Phone', 'DeviceId', 'Code', 'Paid', 'Note'];
 
@@ -130,110 +132,51 @@ foreach ($rows as $row) {
     if (str_starts_with($row['Date'], date('Y-m'))) $thisMonth++;
     $earnings += (float)preg_replace('/[^0-9.]/', '', $row['Paid']);
 }
-?><!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customers — Screen Recorder Premium</title>
-<meta name="robots" content="noindex, nofollow">
 
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-
-<style>
-  :root{--ink:#0a0604;--ink2:#100a07;--panel:#150e0a;--panel2:#1c1410;--text:#f5eee7;--dim:#85766a;
-        --line:rgba(255,184,120,.16);--line2:rgba(255,184,120,.3);--ember:#ff6a13;--amber:#ffb52e;--good:#3ddc97}
-  @media (prefers-color-scheme: light){
-    :root{--ink:#faf6f1;--ink2:#f3ece4;--panel:#fff;--panel2:#f6efe8;--text:#21150d;--dim:#80736a;
-          --line:rgba(110,60,10,.14);--line2:rgba(110,60,10,.28);--ember:#e5560a;--amber:#b86500}
-  }
-  *{box-sizing:border-box}
-  html{font-size:17px}
-  body{margin:0;padding:22px 16px 70px;background:var(--ink);color:var(--text);
-       font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
-  main{max-width:1000px;margin:0 auto}
-
-  header{display:flex;align-items:center;gap:11px;margin-bottom:20px;flex-wrap:wrap}
-  header img{width:32px;height:32px;border-radius:9px}
-  h1{font-size:1.15rem;margin:0;font-weight:700}
-  header .spacer{flex:1}
-  .link{color:var(--amber);text-decoration:none;font-size:.9rem;border:1px solid var(--line2);
-        border-radius:9px;padding:7px 13px;white-space:nowrap}
-  .link:hover{border-color:var(--amber)}
-
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-  @media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
-  .stat b{display:block;font-size:1.5rem;line-height:1.25;color:var(--amber)}
-  .stat span{color:var(--dim);font-size:.82rem}
-
-  .note{background:var(--panel2);border:1px solid var(--line2);border-radius:11px;
-        padding:11px 14px;margin-bottom:16px;color:var(--good);font-size:.92rem}
-
-  #q{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
-     background:var(--panel);color:var(--text);font:inherit;margin-bottom:6px}
-  #q:focus{outline:2px solid var(--amber);outline-offset:1px}
-  .count{color:var(--dim);font-size:.82rem;margin:0 0 14px;min-height:1.2em}
-
-  .wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:.92rem}
-  th{position:sticky;top:0;background:var(--panel2);text-align:start;font-size:.74rem;letter-spacing:.07em;
-     text-transform:uppercase;color:var(--dim);padding:11px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}
-  td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
-  tr:last-child td{border-bottom:0}
-  tr:hover td{background:var(--panel2)}
-  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;white-space:nowrap}
+licence_head('Customers', <<<'CSS'
+  .search{position:relative;margin-bottom:6px}
+  .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--dim)}
+  #q{width:100%;padding:12px 15px 12px 42px;border-radius:12px;border:1px solid var(--line2);
+     background:var(--panel);color:var(--text);font:inherit}
+  #q:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  .count{color:var(--dim);font-size:.82rem;margin:0 0 12px;min-height:1.2em}
   .code{color:var(--amber);cursor:pointer}
-  .code:hover{text-decoration:underline}
+  .code:hover{text-decoration:underline dotted}
   .name{font-weight:600}
   td a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line2)}
   td a:hover{color:var(--amber)}
-  .dim{color:var(--dim)}
-  .empty{padding:44px 20px;text-align:center;color:var(--dim)}
-  .note.bad{color:var(--ember)}
+  .paid{font-variant-numeric:tabular-nums}
   /* A record is removed rarely and never by accident, so the control stays quiet until the row is hovered */
   .del{margin:0}
   .del button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:1.15rem;line-height:1;
               padding:2px 7px;border-radius:7px;opacity:.35}
-  tr:hover .del button{opacity:1}
-  .del button:hover{color:var(--ember);background:var(--ink2)}
-
+  tr:hover .del button,.del button:focus{opacity:1}
+  .del button:hover{color:var(--bad);background:var(--ink2)}
   details{margin-top:18px}
   summary{cursor:pointer;color:var(--dim);font-size:.88rem;padding:6px 0}
   summary:hover{color:var(--amber)}
-  .merge{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:8px}
   .merge p{margin:0 0 12px;color:var(--dim);font-size:.9rem}
-  input[type=file]{color:var(--dim);font:inherit;font-size:.9rem;width:100%}
-  button{margin-top:12px;padding:11px 18px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;
-         background:linear-gradient(135deg,var(--ember),var(--amber));color:#2a1300}
-</style>
-</head>
-<body>
-<main>
-
-  <header>
-    <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32">
-    <h1>Premium customers</h1>
-    <span class="spacer"></span>
-    <a class="link" href="index.php">Issue a code</a>
-    <a class="link" href="payments.php">Payments</a>
-    <?php if ($total): ?><a class="link" href="?download=1">Download CSV</a><?php endif; ?>
-  </header>
+  input[type=file]{color:var(--dim);font:inherit;font-size:.9rem;width:100%;margin-bottom:12px}
+CSS);
+licence_top('Customers', 'Everyone who has been given an unlock code, newest first.',
+    $total ? '<a class="btn" href="?download=1">&#8595; Download CSV</a>' : '');
+?>
 
   <?php if ($message): ?><p class="note"><?= htmlspecialchars($message) ?></p><?php endif; ?>
   <?php if ($warning): ?><p class="note bad"><?= htmlspecialchars($warning) ?></p><?php endif; ?>
 
   <div class="stats">
-    <div class="stat"><b><?= $total ?></b><span>customers</span></div>
-    <div class="stat"><b><?= $thisMonth ?></b><span>this month</span></div>
-    <div class="stat"><b><?= $earnings > 0 ? number_format($earnings) : '—' ?></b><span>total paid</span></div>
+    <div class="stat"><b><?= number_format($total) ?></b><span>Customers</span></div>
+    <div class="stat"><b><?= number_format($thisMonth) ?></b><span>This month</span></div>
+    <div class="stat"><b><?= $earnings > 0 ? '৳' . number_format($earnings) : '—' ?></b><span>Total paid</span></div>
   </div>
 
-  <input id="q" type="search" placeholder="Search name, phone, device ID, code, note…" autocomplete="off"
-         <?= $total ? '' : 'disabled' ?>>
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search name, phone, device ID, code, note…" autocomplete="off"
+           aria-label="Search customers" <?= $total ? '' : 'disabled' ?>>
+  </div>
   <p class="count" id="count"></p>
 
   <div class="wrap">
@@ -260,13 +203,13 @@ foreach ($rows as $row) {
             </td>
             <td class="mono"><?= htmlspecialchars($row['DeviceId']) ?></td>
             <td class="mono code" title="Click to copy"><?= htmlspecialchars($row['Code']) ?></td>
-            <td class="mono"><?= htmlspecialchars($row['Paid']) ?></td>
+            <td class="mono paid"><?= htmlspecialchars($row['Paid']) ?></td>
             <td class="dim"><?= htmlspecialchars($row['Note']) ?></td>
             <td>
               <form method="post" class="del" onsubmit="return confirm('Remove this record from the list?\n\nThe phone stays unlocked — a code cannot be taken back.');">
                 <input type="hidden" name="date" value="<?= htmlspecialchars($row['Date']) ?>">
                 <input type="hidden" name="device" value="<?= htmlspecialchars($row['DeviceId']) ?>">
-                <button type="submit" name="action" value="delete" title="Remove this record">&times;</button>
+                <button type="submit" name="action" value="delete" title="Remove this record" aria-label="Remove this record">&times;</button>
               </form>
             </td>
           </tr>
@@ -278,16 +221,14 @@ foreach ($rows as $row) {
 
   <details>
     <summary>Merge the list from the computer</summary>
-    <form class="merge" method="post" enctype="multipart/form-data">
+    <form class="card merge" method="post" enctype="multipart/form-data" style="margin-top:8px">
       <p>The desktop tool keeps its own <code>customers.csv</code>. Upload it here and the sales it holds are
          added to this list; anything already here is skipped, so uploading twice does no harm.</p>
       <input type="file" name="csv" accept=".csv,text/csv" required>
-      <button type="submit" name="action" value="merge">Merge</button>
+      <button type="submit" name="action" value="merge" class="btn primary">Merge</button>
     </form>
   </details>
-
-</main>
-
+<?php licence_foot(<<<'JS'
 <script>
   // Filtering happens in the browser: the whole list is already on the page, so searching is instant and
   // never asks the server for anything.
@@ -318,5 +259,4 @@ foreach ($rows as $row) {
     });
   }
 </script>
-</body>
-</html>
+JS);
