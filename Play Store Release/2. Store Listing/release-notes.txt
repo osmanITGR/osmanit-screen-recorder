@@ -1,14 +1,10 @@
 <en-US>
-• New in Settings: change or withdraw your ad consent at any time (shown where privacy law requires it)
-• Fixed: the app closed right after opening on version 1.2.0. Sorry about that!
-• New first-run setup screen explains each permission and helps you allow it
-• The screen now stays on while recording, so videos no longer go black when the display times out
-• A note on the home screen explains why call audio can't be recorded
+• If Android blocks "Display over other apps", the app now shows the exact steps and opens the right screen for you
+• The call-audio note on the home screen now tells you where to learn more
+• Stability and performance improvements
 </en-US>
 <bn-BD>
-• সেটিংসে নতুন: বিজ্ঞাপনের সম্মতি যেকোনো সময় বদলানো বা তুলে নেওয়া যায় (যেখানে আইনে প্রয়োজন সেখানে দেখায়)
-• ঠিক করা হয়েছে: 1.2.0 সংস্করণে অ্যাপ খোলার সাথে সাথে বন্ধ হয়ে যাচ্ছিল। অসুবিধার জন্য দুঃখিত!
-• প্রথমবার খুললে নতুন সেটআপ স্ক্রিন প্রতিটি অনুমতি কেন লাগে তা বুঝিয়ে দেয় ও চালু করতে সাহায্য করে
-• রেকর্ডিং চলাকালীন স্ক্রিন এখন নিজে থেকেই চালু থাকে, তাই ডিসপ্লে বন্ধ হয়ে ভিডিও কালো হয়ে যায় না
-• কলের অডিও কেন রেকর্ড করা যায় না, হোম স্ক্রিনে তা জানিয়ে দেওয়া হয়েছে
+• Android "অন্য অ্যাপের উপরে দেখানো" অনুমতি আটকে দিলে অ্যাপ এখন ঠিক কী করতে হবে তা ধাপে ধাপে দেখায় এবং সঠিক স্ক্রিন খুলে দেয়
+• হোম স্ক্রিনের কলের অডিওর নোটে এখন জানানো হয় বিস্তারিত কোথায় পাবেন
+• স্থিতিশীলতা ও পারফরম্যান্সের উন্নতি
 </bn-BD>
