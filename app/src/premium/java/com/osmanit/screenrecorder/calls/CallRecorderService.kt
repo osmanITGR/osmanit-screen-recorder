@@ -26,6 +26,7 @@ import com.osmanit.screenrecorder.calls.shizuku.ShizukuCallRecordingEngine
 import com.osmanit.screenrecorder.calls.shizuku.ShizukuState
 import com.osmanit.screenrecorder.settings.CallRecordRule
 import com.osmanit.screenrecorder.settings.SettingsRepository
+import com.osmanit.screenrecorder.ui.AppAccess
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.util.concurrent.Executors
@@ -131,6 +132,8 @@ class CallRecorderService : Service() {
 
     private fun startRecording() {
         if (session != null || starting) return
+        // A plan can end while the watcher is running; from then on calls go unrecorded until it is renewed
+        if (!AppAccess.isOpen(this)) return
         starting = true
         stopAfterStart = false
         val label = currentNumber
@@ -271,6 +274,8 @@ class CallRecorderService : Service() {
         private const val NOTIFICATION_ID = 101
 
         fun start(context: Context) {
+            // Nothing is recorded in an unpaid copy, so there is nothing to watch for either
+            if (!AppAccess.isOpen(context)) return
             val intent = Intent(context, CallRecorderService::class.java)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent)

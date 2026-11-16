@@ -30,9 +30,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Ads. Each edition has its own AdMob app and banner unit (see social.properties), and shows nothing until
+ * Ads. Each edition has its own AdMob app and ad units (see social.properties), and shows nothing until
  * they are set. Only the Play edition sets them: the premium edition isn't on a store, which keeps it on AdMob's
- * limited ad serving, so it ships ad-free and everything here stays inert in that build.
+ * limited ad serving, so it ships ad-free and everything here stays inert in that build. The banner lives here;
+ * the app open and interstitial ads live in [FullScreenAds] and keep the same two rules.
  *
  * Two rules shape where they are allowed to appear, and both come from this app in particular:
  *
@@ -59,16 +60,22 @@ object Ads {
      */
     val privacyOptionsRequired: StateFlow<Boolean> = _privacyOptionsRequired.asStateFlow()
 
-    /** True once an ad unit is configured. An unconfigured build carries the SDK but shows nothing. */
+    /** Empty when the edition has no banner unit. An unconfigured build carries the SDK but shows nothing. */
     private fun unitId(context: Context): String = context.getString(R.string.admob_banner_unit_id).trim()
+    private fun appOpenUnitId(context: Context) = context.getString(R.string.admob_app_open_unit_id).trim()
+    private fun interstitialUnitId(context: Context) = context.getString(R.string.admob_interstitial_unit_id).trim()
 
     /**
      * Asks for consent where the law requires it, then starts the SDK. Safe to call more than once; only
      * the first call does anything. Everything here fails quietly: an ad that cannot load is a blank space,
-     * never an error in the user's way.
+     * never an error in the user's way. [activity] is the main screen, the only one full-screen ads may cover;
+     * call this from its onCreate, before it starts.
      */
     fun start(activity: Activity) {
-        if (unitId(activity).isEmpty()) return
+        val appOpen = appOpenUnitId(activity)
+        val interstitial = interstitialUnitId(activity)
+        if (unitId(activity).isEmpty() && appOpen.isEmpty() && interstitial.isEmpty()) return
+        FullScreenAds.install(activity, appOpen, interstitial)
         val consent = UserMessagingPlatform.getConsentInformation(activity)
         val params = ConsentRequestParameters.Builder()
             .setConsentDebugSettings(ConsentDebugSettings.Builder(activity).build())
@@ -113,7 +120,7 @@ object Ads {
         // canRequestAds() is false while a required consent form is still unanswered
         if (!consent.canRequestAds()) return
         if (!started.compareAndSet(false, true)) return
-        runCatching { MobileAds.initialize(context) }
+        runCatching { MobileAds.initialize(context) { FullScreenAds.onSdkReady() } }
             .onFailure { Log.w(TAG, "Ads SDK would not start", it) }
     }
 

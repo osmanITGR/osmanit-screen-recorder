@@ -23,6 +23,7 @@ import com.osmanit.screenrecorder.recording.RecorderStateHolder
 import com.osmanit.screenrecorder.settings.AudioSource
 import com.osmanit.screenrecorder.settings.RecordingSettings
 import com.osmanit.screenrecorder.settings.SettingsRepository
+import com.osmanit.screenrecorder.ui.AppAccess
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -82,6 +83,14 @@ class CaptureActivity : ComponentActivity() {
             return
         }
         if (flowLaunched) return // recreated while a system dialog is open; its result is still delivered
+
+        // Premium not paid for (or too old to run): the tiles and shortcuts land here, so send them to the main
+        // screen, which says what is needed. The Play edition is always open.
+        if (!AppAccess.isOpen(this)) {
+            startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+            return
+        }
 
         val state = RecorderStateHolder.state.value
         if (isScreenshot && state is RecorderState.Recording) {

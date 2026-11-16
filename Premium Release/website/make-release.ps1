@@ -11,8 +11,14 @@
 # SAVE THIS FILE AS UTF-8 **WITH BOM**. Windows PowerShell 5.1 reads a .ps1 without a BOM as ANSI, which
 # mangles the Bengali text below and breaks the script with parse errors.
 
+#
+# Add -Mandatory to make this build compulsory: every copy older than it is stopped at an "update required"
+# page until it updates. Without it, the floor already in update.json is carried over unchanged. Only copies
+# from 1.3.0 on know about the floor; older ones never read it.
+
 param(
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [switch]$Mandatory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -89,12 +95,23 @@ $notes = if (Test-Path $notesFile) {
     'নতুন সংস্করণ এসেছে।'
 }
 
+# The oldest version still allowed to run. Raised only on purpose (-Mandatory), never by accident.
+$manifestPath = Join-Path $here 'update.json'
+$minVersionCode = 0
+if (Test-Path $manifestPath) {
+    $previous = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($previous.minVersionCode) { $minVersionCode = [int]$previous.minVersionCode }
+}
+if ($Mandatory) { $minVersionCode = [int]$versionCode }
+Write-Host "Oldest version allowed to run: code $minVersionCode" -ForegroundColor Cyan
+
 $manifest = [ordered]@{
-    versionCode = [int]$versionCode
-    versionName = $versionName
-    apkUrl      = "https://www.osmanit.online/screenrecorder/$apkName"
-    sha256      = $hash
-    notes       = $notes
+    versionCode    = [int]$versionCode
+    versionName    = $versionName
+    minVersionCode = $minVersionCode
+    apkUrl         = "https://www.osmanit.online/screenrecorder/$apkName"
+    sha256         = $hash
+    notes          = $notes
 }
 $json = ($manifest | ConvertTo-Json -Depth 3) + "`n"
 # The app reads this over the wire; keep it plain UTF-8 with no byte-order mark

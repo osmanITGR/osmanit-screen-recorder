@@ -10,14 +10,14 @@
     <string name="toast_call_audio_trial_ended">Trial: %1$d minutes of call audio recorded; the video carries on. To record it all: Settings → Audio → Unlock call audio.</string>
     <string name="licence_locked_title">Unlock call audio</string>
     <string name="licence_locked_hint">Trial: %1$d minutes of call audio per recording. Tap to unlock</string>
-    <string name="licence_unlocked_title">Call audio unlocked</string>
-    <string name="licence_unlocked_hint">Thank you. This phone records calls without a limit</string>
-    <string name="licence_active_title">Call audio unlocked</string>
+    <string name="licence_unlocked_title">Premium unlocked</string>
+    <string name="licence_unlocked_hint">Thank you. Everything in this edition is open on this phone for life</string>
+    <string name="licence_active_title">Premium active</string>
     <string name="licence_active_hint">Until %1$s. Tap to extend</string>
-    <string name="licence_expired_title">Call audio plan ended</string>
+    <string name="licence_expired_title">Premium plan ended</string>
     <string name="licence_expired_hint">Ended on %1$s. Tap to renew</string>
-    <string name="licence_buy_title">Unlock call audio</string>
-    <string name="licence_buy_body">Without a plan, this phone records %1$d minutes of call audio per recording. Everything else — screen, sound, length — is unlimited either way.</string>
+    <string name="licence_buy_title">Unlock premium</string>
+    <string name="licence_buy_body">This edition works only with a plan: screen recording, call audio, call recording, facecam and live streaming all come with it.</string>
     <string name="licence_step_plan">1. Choose a plan</string>
     <string name="licence_step_pay">2. Send the money</string>
     <string name="licence_step_details">3. Enter the payment details</string>
@@ -42,8 +42,8 @@
     <string name="licence_code_expired">That code\'s plan has already ended.</string>
     <string name="licence_close">Close</string>
     <string name="licence_home_title_locked">Record whole calls with sound</string>
-    <string name="licence_home_title_active">Call audio unlocked</string>
-    <string name="licence_home_title_expired">Call audio plan ended</string>
+    <string name="licence_home_title_active">Premium active</string>
+    <string name="licence_home_title_expired">Premium plan ended</string>
     <string name="licence_home_sub_locked">From 50 Tk a month · %1$d min per recording now</string>
     <string name="licence_home_sub_active">Active until %1$s</string>
     <string name="licence_home_sub_expired">Ended on %1$s</string>
@@ -55,7 +55,7 @@
     <string name="licence_code_wrong">That code isn\'t for this phone. Check it, or ask for a new one.</string>
     <string name="licence_unlock_action">Unlock</string>
     <string name="licence_ask_action">Ask for a code</string>
-    <string name="licence_unlocked_toast">Unlocked. Call audio now records in full.</string>
+    <string name="licence_unlocked_toast">Unlocked. Everything in the app is now open.</string>
     <string name="update_check_title">Check for updates</string>
     <string name="update_check_hint">This version updates itself from the developer\'s site</string>
     <string name="update_checking">Checking…</string>
@@ -71,4 +71,17 @@
     <string name="update_error_corrupt">The download didn\'t match its checksum, so it was discarded</string>
     <string name="update_error_signature">That file isn\'t a genuine update of this app, so it was discarded</string>
     <string name="update_error_install">The update couldn\'t be installed</string>
+    <!-- The gate in front of the whole app (ui/AccessGate.kt) -->
+    <string name="gate_locked_title">Activate Screen Recorder Premium</string>
+    <string name="gate_expired_title">Your premium plan has ended</string>
+    <string name="gate_locked_body">This edition works only with a paid plan: screen recording, call audio, call recording, facecam and live streaming. Don\'t want to pay? The Play Store edition is free.</string>
+    <string name="gate_plans">From 50 Tk a month · Lifetime 499 Tk</string>
+    <string name="gate_buy_action">Buy a plan or enter a code</string>
+    <string name="gate_play_action">Free edition on Google Play</string>
+    <string name="gate_play_hint">Screen recording without call audio, with ads</string>
+    <string name="gate_help_action">Help on WhatsApp</string>
+    <string name="gate_device_id_hint">Your device ID — give this when you ask for help</string>
+    <string name="gate_update_title">Update required</string>
+    <string name="gate_update_body">This version is no longer supported. Update to keep using the app; your plan and recordings stay as they are.</string>
+    <string name="gate_update_action">Update now</string>
 </resources>

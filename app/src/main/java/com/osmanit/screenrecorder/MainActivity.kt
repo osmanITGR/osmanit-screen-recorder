@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
+import com.osmanit.screenrecorder.ui.AccessGate
 import com.osmanit.screenrecorder.ui.MainAppNavigation
 import com.osmanit.screenrecorder.usage.UsagePing
 
@@ -21,11 +22,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ScreenRecorderTheme {
-                MainAppNavigation()
+                // Premium: shows the pay or update page instead of the app until both are settled. Play: nothing.
+                AccessGate {
+                    MainAppNavigation()
+                }
             }
         }
-        // Asks for consent where it is required, then starts the ads SDK. Does nothing in an edition whose
-        // banner unit isn't configured.
+        // Asks for consent where it is required, then starts the ads SDK. Does nothing in an edition with no
+        // ad units configured. Called before onStart on purpose: arriving here counts as opening the app.
         Ads.start(this)
         // Play edition only: offers a new version from inside the app instead of leaving it to arrive silently
         StoreUpdates.attach(this)

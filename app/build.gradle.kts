@@ -32,6 +32,8 @@ val premiumLicenceSecret = socialProperties.getProperty("premium.licenceSecret")
 // that isn't on a supported store stays on AdMob's "limited ad serving", so its banners earned next to nothing.
 val admobBannerUnitId = socialProperties.getProperty("admob.bannerUnitId").orEmpty().trim()
 val premiumAdmobBannerUnitId = socialProperties.getProperty("premium.admob.bannerUnitId").orEmpty().trim()
+// The full-screen formats (see ads/FullScreenAds.kt). Each is off while its unit is empty.
+fun socialProperty(key: String) = socialProperties.getProperty(key).orEmpty().trim()
 // The SDK refuses to start without an application id in the manifest, so an unconfigured build gets
 // Google's public test id. It never serves a real ad; the empty banner unit is what keeps ads off.
 fun admobManifestAppId(key: String) =
@@ -49,8 +51,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.2.3"
+        versionCode = 13
+        versionName = "1.3.0"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -69,6 +71,8 @@ android {
             dimension = "edition"
             manifestPlaceholders["admobAppId"] = admobManifestAppId("admob.appId")
             resValue("string", "admob_banner_unit_id", admobBannerUnitId)
+            resValue("string", "admob_app_open_unit_id", socialProperty("admob.appOpenUnitId"))
+            resValue("string", "admob_interstitial_unit_id", socialProperty("admob.interstitialUnitId"))
         }
         create("premium") {
             dimension = "edition"
@@ -76,6 +80,8 @@ android {
             versionNameSuffix = "-premium"
             manifestPlaceholders["admobAppId"] = admobManifestAppId("premium.admob.appId")
             resValue("string", "admob_banner_unit_id", premiumAdmobBannerUnitId)
+            resValue("string", "admob_app_open_unit_id", socialProperty("premium.admob.appOpenUnitId"))
+            resValue("string", "admob_interstitial_unit_id", socialProperty("premium.admob.interstitialUnitId"))
             // Empty when social.properties has no premium.updateUrl; the updater then hides itself
             resValue("string", "premium_update_url", premiumUpdateUrl)
             // Empty when no secret is configured, which leaves the edition unlimited and hides the unlock screen
@@ -123,6 +129,36 @@ android {
       resources {
         excludes += "/META-INF/{AL2.0,LGPL2.1}"
       }
+    }
+}
+
+// A debug build never asks for a real ad. Real ads on the developer's own phone count as invalid traffic and can
+// get the AdMob account suspended, so every configured unit is swapped for Google's matching test unit. An edition
+// with no ads (an empty unit) stays without them.
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        val testUnits = mapOf(
+            "admob_banner_unit_id" to "ca-app-pub-3940256099942544/9214589741",
+            "admob_app_open_unit_id" to "ca-app-pub-3940256099942544/9257395921",
+            "admob_interstitial_unit_id" to "ca-app-pub-3940256099942544/1033173712",
+        )
+        val prefix = if (variant.flavorName == "premium") "premium." else ""
+        val configured = mapOf(
+            "admob_banner_unit_id" to socialProperty("${prefix}admob.bannerUnitId"),
+            "admob_app_open_unit_id" to socialProperty("${prefix}admob.appOpenUnitId"),
+            "admob_interstitial_unit_id" to socialProperty("${prefix}admob.interstitialUnitId"),
+        )
+        testUnits.forEach { (name, testId) ->
+            if (configured[name].orEmpty().isNotEmpty()) {
+                variant.resValues.put(
+                    variant.makeResValueKey("string", name),
+                    com.android.build.api.variant.ResValue(testId, "Google test unit: debug builds never show real ads"),
+                )
+            }
+        }
+        if (configured.values.any { it.isNotEmpty() }) {
+            variant.manifestPlaceholders.put("admobAppId", "ca-app-pub-3940256099942544~3347511713")
+        }
     }
 }
 

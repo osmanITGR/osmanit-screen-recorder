@@ -201,7 +201,7 @@ fun LicenceHomeCard() {
 }
 
 @Composable
-private fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked: () -> Unit) {
+internal fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val deviceId = remember { Licence.deviceId(context) }
@@ -285,7 +285,7 @@ private fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked:
         title = { Text(stringResource(R.string.licence_buy_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.licence_buy_body, CallAudioTrial.TRIAL_MINUTES))
+                Text(stringResource(R.string.licence_buy_body))
 
                 // Anything that suggests this would be a second payment, said before the numbers are shown
                 val warning = when {

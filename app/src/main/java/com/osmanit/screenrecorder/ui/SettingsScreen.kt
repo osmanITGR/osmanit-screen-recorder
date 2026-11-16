@@ -209,6 +209,9 @@ fun SettingsScreen() {
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
         }
+        // Under the title, where it is on screen as soon as the tab opens (at the bottom almost nobody scrolled
+        // to it). The gap above and below keeps it clear of the settings so nothing is tapped by mistake - see Ads
+        Ads.Banner(Modifier.padding(vertical = 12.dp))
 
         SectionTitle(R.string.settings_section_video)
         SwitchSetting(
@@ -618,8 +621,6 @@ fun SettingsScreen() {
             supportingContent = { Text(stringResource(R.string.about_developer)) },
             leadingContent = { Icon(Icons.Rounded.Info, contentDescription = null) },
         )
-        // At the very bottom where nothing can be tapped by mistake - see Ads
-        Ads.Banner(Modifier.padding(top = 8.dp))
     }
 
     if (inCallAudioDialogOpen) {

@@ -35,6 +35,8 @@ object PremiumUpdater {
         val apkUrl: String,
         val sha256: String,
         val notes: String,
+        /** Any installed version below this must update before the app can be used. 0 = no such floor. */
+        val minVersionCode: Long = 0,
     )
 
     sealed interface Outcome {
@@ -75,6 +77,8 @@ object PremiumUpdater {
             return Outcome.Failed(R.string.update_error_network)
         }
         val release = parse(body) ?: return Outcome.Failed(R.string.update_error_manifest)
+        // Told on every successful check, so a floor raised on the site is remembered even when offline later
+        UpdateGate.record(context, release.minVersionCode)
         return if (release.versionCode > installedVersionCode(context)) Outcome.Available(release) else Outcome.UpToDate
     }
 
@@ -110,11 +114,12 @@ object PremiumUpdater {
             apkUrl = json.getString("apkUrl"),
             sha256 = json.getString("sha256"),
             notes = json.optString("notes"),
+            minVersionCode = json.optLong("minVersionCode", 0L),
         )
         if (release.versionName.isBlank() || release.apkUrl.isBlank() || release.sha256.length != 64) null else release
     }.getOrNull()
 
-    private fun installedVersionCode(context: Context): Long {
+    fun installedVersionCode(context: Context): Long {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
         @Suppress("DEPRECATION")
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()

@@ -39,7 +39,15 @@ premium.licenceSecret=
 #   admob.bannerUnitId=ca-app-pub-3940256099942544/6300978111
 admob.appId=
 admob.bannerUnitId=
+# Full-screen ads: an app open ad as the app comes to the front, an interstitial after a recording is saved
+# (rules in ads/FullScreenAds.kt). Each is its own ad unit in AdMob. Empty = that format is off. Test ids:
+#   admob.appOpenUnitId=ca-app-pub-3940256099942544/9257395921
+#   admob.interstitialUnitId=ca-app-pub-3940256099942544/1033173712
+admob.appOpenUnitId=
+admob.interstitialUnitId=
 # AdMob for the premium (website) edition. It has its own package name, so it is its own app in AdMob
 # (added there as "not listed on an app store"). Both empty = no ads in that edition.
 premium.admob.appId=
 premium.admob.bannerUnitId=
+premium.admob.appOpenUnitId=
+premium.admob.interstitialUnitId=
