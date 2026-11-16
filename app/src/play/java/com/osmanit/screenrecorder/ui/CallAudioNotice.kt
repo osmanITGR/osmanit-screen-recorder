@@ -56,6 +56,12 @@ fun CallAudioNotice() {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = if (bangla) MORE_BN else MORE_EN,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Gold,
+            )
             TextButton(
                 onClick = {
                     prefs.edit { putBoolean(KEY_DISMISSED, true) }
@@ -95,3 +101,7 @@ private const val OK_BN = "বুঝেছি"
 private const val TITLE_EN = "Video-call audio"
 private const val BODY_EN = "Because of Android and Google Play rules, this version can't record the audio of video calls or phone calls. If you record during a call, the screen is captured but the call's sound isn't."
 private const val OK_EN = "Got it"
+// Plain words, on purpose: no address, no link, no mention of another edition or a purchase (see above). The
+// website itself is one tap away in Settings › About, like in any app.
+private const val MORE_BN = "বিস্তারিত জানতে আমাদের ওয়েবসাইটে ভিজিট করুন।"
+private const val MORE_EN = "For more details, visit our website."
