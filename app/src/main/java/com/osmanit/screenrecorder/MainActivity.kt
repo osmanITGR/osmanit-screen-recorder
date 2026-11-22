@@ -7,6 +7,9 @@ import androidx.activity.compose.setContent
 import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
@@ -22,9 +25,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ScreenRecorderTheme {
-                // Premium: shows the pay or update page instead of the app until both are settled. Play: nothing.
-                AccessGate {
-                    MainAppNavigation()
+                Box(Modifier.fillMaxSize()) {
+                    // Premium: shows the pay or update page instead of the app until both are settled. Play: nothing.
+                    AccessGate {
+                        MainAppNavigation()
+                    }
+                    // Play: a cold start waits here a few seconds for its app open ad. Premium: never shown.
+                    Ads.OpeningCover()
                 }
             }
         }

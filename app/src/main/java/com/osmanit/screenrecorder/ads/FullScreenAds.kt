@@ -19,7 +19,12 @@ import com.osmanit.screenrecorder.recording.RecorderState
 import com.osmanit.screenrecorder.recording.RecorderStateHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
@@ -38,6 +43,10 @@ import java.lang.ref.WeakReference
  *  - Only within a few seconds of the moment that earns them (opening the app, a recording being saved, or
  *    coming back to the app after one was). An ad that loads late is kept for next time instead of jumping
  *    out at someone already using the app.
+ *  - A cold start has nothing loaded yet, and asking for consent, starting the SDK and fetching the ad take
+ *    longer than those few seconds, so the app open ad almost never made it. So a cold start covers the app
+ *    with a loading screen ([waiting], drawn by [Ads.OpeningCover]) for up to [COLD_START_WAIT_MS]: the ad
+ *    takes its place the moment it arrives, and if it doesn't, the cover lifts and the ad is kept for next time.
  *  - At most one full-screen ad every few minutes, whichever kind.
  *  - Neither on the very first launch nor after the very first recording: the first impression stays clean.
  *
@@ -56,6 +65,9 @@ internal object FullScreenAds {
 
     /** How long after the moment that earns an ad it may still appear. Past this the user is busy. */
     private const val SHOW_WINDOW_MS = 3_000L
+
+    /** How long a cold start waits behind the loading screen for its app open ad. */
+    private const val COLD_START_WAIT_MS = 5_000L
 
     /** How long after a recording is saved coming back to the app still counts as the break after it. */
     private const val SAVED_WINDOW_MS = 10 * 60_000L
@@ -89,6 +101,7 @@ internal object FullScreenAds {
 
     // What has been earned
     private var openedAt: Long? = null
+    private var openWindowMs = SHOW_WINDOW_MS
     private var savedAt: Long? = null
     private var showing = false
 
@@ -100,7 +113,30 @@ internal object FullScreenAds {
     private var interstitialLoadedAt = 0L
     private var interstitialLoading = false
 
+    private val _waiting = MutableStateFlow(false)
+    private var waitTimeout: Job? = null
+
+    /** True while a cold start is holding the loading screen up for its app open ad. */
+    val waiting: StateFlow<Boolean> = _waiting.asStateFlow()
+
     private fun now() = SystemClock.elapsedRealtime()
+
+    private fun gapAllows() = System.currentTimeMillis() - prefs.getLong(KEY_LAST_SHOWN, 0L) >= MIN_GAP_MS
+
+    private fun startWaiting() {
+        _waiting.value = true
+        waitTimeout?.cancel()
+        waitTimeout = scope.launch {
+            delay(COLD_START_WAIT_MS)
+            stopWaiting()
+        }
+    }
+
+    private fun stopWaiting() {
+        waitTimeout?.cancel()
+        waitTimeout = null
+        _waiting.value = false
+    }
 
     /**
      * Starts watching for the moments above. [activity] is the app's main screen, the only place these ads
@@ -126,8 +162,13 @@ internal object FullScreenAds {
         }
         // The service says "saved" a moment before it says "idle"; the ad waits for the second
         scope.launch {
-            RecorderStateHolder.state.collect { if (it == RecorderState.Idle) maybeShow() }
+            RecorderStateHolder.state.collect { if (it == RecorderState.Idle) maybeShow() else stopWaiting() }
         }
+    }
+
+    /** Ads can't be requested this session (consent declined, or the SDK would not start): lift the cover. */
+    fun onSdkUnavailable() {
+        if (!sdkReady) stopWaiting()
     }
 
     /** The SDK has started (consent permitting). Loads both formats so they are ready when needed. */
@@ -154,13 +195,22 @@ internal object FullScreenAds {
     private fun onComingToFront() {
         val t = now()
         savedAt?.let { if (t - it > SAVED_WINDOW_MS) savedAt = null }
-        val earned = !everInFront || t - awaySince >= MIN_AWAY_MS
+        val coldStart = !everInFront
+        val earned = coldStart || t - awaySince >= MIN_AWAY_MS
         everInFront = true
         if (firstLaunch) {
             firstLaunch = false
             return
         }
-        if (earned && savedAt == null) openedAt = t
+        if (earned && savedAt == null) {
+            openedAt = t
+            // A warm return usually finds the ad already loaded; a cold start has to fetch it first
+            openWindowMs = if (coldStart) COLD_START_WAIT_MS else SHOW_WINDOW_MS
+            val ready = appOpen != null && t - appOpenLoadedAt < APP_OPEN_TTL_MS
+            if (coldStart && !ready && appOpenUnit.isNotEmpty() && gapAllows() &&
+                RecorderStateHolder.state.value == RecorderState.Idle
+            ) startWaiting()
+        }
         // Refill whatever has gone stale while the app was away
         loadAppOpen()
         loadInterstitial()
@@ -174,11 +224,11 @@ internal object FullScreenAds {
 
         val t = now()
         savedAt?.let { if (t - it > SAVED_WINDOW_MS) savedAt = null }
-        openedAt?.let { if (t - it > SHOW_WINDOW_MS) openedAt = null }
+        openedAt?.let { if (t - it > openWindowMs) openedAt = null }
         val saved = savedAt
         val opened = openedAt
         if (saved == null && opened == null) return
-        if (System.currentTimeMillis() - prefs.getLong(KEY_LAST_SHOWN, 0L) < MIN_GAP_MS) return
+        if (!gapAllows()) return
 
         if (saved != null) {
             // Right after the save if the user is here, or right as they come back to the app after it
@@ -203,22 +253,27 @@ internal object FullScreenAds {
         runCatching { present(activity) }.onFailure {
             Log.w(TAG, "Could not show", it)
             showing = false
+            stopWaiting()
         }
     }
 
     private class ShowCallback(private val reload: () -> Unit) : FullScreenContentCallback() {
         override fun onAdShowedFullScreenContent() {
             prefs.edit().putLong(KEY_LAST_SHOWN, System.currentTimeMillis()).apply()
+            // The ad covers the app now, so the loading screen under it can go
+            stopWaiting()
         }
 
         override fun onAdDismissedFullScreenContent() {
             showing = false
+            stopWaiting()
             reload()
         }
 
         override fun onAdFailedToShowFullScreenContent(error: AdError) {
             Log.w(TAG, "Failed to show: ${error.message}")
             showing = false
+            stopWaiting()
             reload()
         }
     }
@@ -239,10 +294,13 @@ internal object FullScreenAds {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     appOpenLoading = false
                     Log.w(TAG, "App open ad did not load: ${error.message}")
+                    // No fill or no network: nothing is coming, so don't keep the user waiting for it
+                    stopWaiting()
                 }
             })
         }.onFailure {
             appOpenLoading = false
+            stopWaiting()
             Log.w(TAG, "App open ad would not load", it)
         }
     }
@@ -293,6 +351,8 @@ internal object FullScreenAds {
 
         override fun onActivityPaused(activity: Activity) {
             if (hostResumed?.get() === activity) hostResumed = null
+            // Leaving for anything but the ad itself (a shortcut's capture screen, another app) ends the wait
+            if (activity.javaClass == host && !showing) stopWaiting()
         }
 
         override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
