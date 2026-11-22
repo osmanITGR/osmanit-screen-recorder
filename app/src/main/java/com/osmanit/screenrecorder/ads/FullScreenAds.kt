@@ -33,7 +33,8 @@ import java.lang.ref.WeakReference
  * The two full-screen formats, which earn many times what a banner does:
  *
  *  - **App open**, as the app comes to the front: on launch, or on returning after being away a while.
- *  - **Interstitial**, after a recording has been saved: the natural break between one task and the next.
+ *  - **Interstitial**, after a recording has been saved, and on switching tabs in the bottom bar: the natural
+ *    breaks between one task and the next.
  *
  * They keep the same two rules as the banner (see [Ads]), plus a few of their own so they never feel like an
  * ambush:
@@ -47,8 +48,7 @@ import java.lang.ref.WeakReference
  *    longer than those few seconds, so the app open ad almost never made it. So a cold start covers the app
  *    with a loading screen ([waiting], drawn by [Ads.OpeningCover]) for up to [COLD_START_WAIT_MS]: the ad
  *    takes its place the moment it arrives, and if it doesn't, the cover lifts and the ad is kept for next time.
- *  - At most one full-screen ad every few minutes, whichever kind.
- *  - Neither on the very first launch nor after the very first recording: the first impression stays clean.
+ *  - At most one full-screen ad a minute, whichever kind.
  *
  * Everything runs on the main thread: lifecycle callbacks, the ads SDK's callbacks and [scope] all do.
  */
@@ -57,7 +57,7 @@ internal object FullScreenAds {
     private const val TAG = "FullScreenAds"
 
     /** No full-screen ad sooner than this after the last one, of either kind. Survives restarts. */
-    private const val MIN_GAP_MS = 3 * 60_000L
+    private const val MIN_GAP_MS = 60_000L
 
     /** Coming back counts as "opening the app" only after being away at least this long, so returning from
      *  a permission screen, the share sheet or a video player doesn't earn an ad. */
@@ -66,8 +66,9 @@ internal object FullScreenAds {
     /** How long after the moment that earns an ad it may still appear. Past this the user is busy. */
     private const val SHOW_WINDOW_MS = 3_000L
 
-    /** How long a cold start waits behind the loading screen for its app open ad. */
-    private const val COLD_START_WAIT_MS = 5_000L
+    /** How long a cold start waits behind the loading screen for its app open ad. Measured on a phone: about
+     *  1.5 s to start the SDK and up to 5 s more to fetch the ad, so 5 s missed it by a hair. */
+    private const val COLD_START_WAIT_MS = 8_000L
 
     /** How long after a recording is saved coming back to the app still counts as the break after it. */
     private const val SAVED_WINDOW_MS = 10 * 60_000L
@@ -77,8 +78,6 @@ internal object FullScreenAds {
     private const val INTERSTITIAL_TTL_MS = 3_600_000L
 
     private const val PREFS = "full_screen_ads"
-    private const val KEY_LAUNCHES = "launches"
-    private const val KEY_SAVES = "saves"
     private const val KEY_LAST_SHOWN = "last_shown_wall_ms"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -97,7 +96,6 @@ internal object FullScreenAds {
     private var startedActivities = 0
     private var everInFront = false
     private var awaySince = 0L
-    private var firstLaunch = false
 
     // What has been earned
     private var openedAt: Long? = null
@@ -152,9 +150,6 @@ internal object FullScreenAds {
         this.interstitialUnit = interstitialUnit
 
         prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val launches = prefs.getInt(KEY_LAUNCHES, 0)
-        prefs.edit().putInt(KEY_LAUNCHES, launches + 1).apply()
-        firstLaunch = launches == 0
 
         app.registerActivityLifecycleCallbacks(lifecycle)
         scope.launch {
@@ -182,14 +177,30 @@ internal object FullScreenAds {
 
     private fun onRecordingSaved() {
         if (interstitialUnit.isEmpty()) return
-        val saves = prefs.getInt(KEY_SAVES, 0) + 1
-        prefs.edit().putInt(KEY_SAVES, saves).apply()
-        if (saves < 2) return
         savedAt = now()
         // The break after a recording takes the place of an app open ad, never adds to it
         openedAt = null
         loadInterstitial()
         maybeShow()
+    }
+
+    /**
+     * The user switched tabs: a break between tasks. Shows an interstitial if one is ready and the last
+     * full-screen ad was at least [MIN_GAP_MS] ago; otherwise only makes sure one is on its way for next time.
+     */
+    fun onTabChanged() {
+        if (!installed || !sdkReady || showing || interstitialUnit.isEmpty()) return
+        val activity = hostResumed?.get() ?: return
+        if (activity.isFinishing || activity.isDestroyed) return
+        if (RecorderStateHolder.state.value != RecorderState.Idle || !gapAllows()) return
+        val ad = interstitial?.takeIf { now() - interstitialLoadedAt < INTERSTITIAL_TTL_MS }
+        if (ad == null) {
+            loadInterstitial()
+            return
+        }
+        interstitial = null
+        ad.fullScreenContentCallback = ShowCallback { loadInterstitial() }
+        show(activity) { ad.show(it) }
     }
 
     private fun onComingToFront() {
@@ -198,10 +209,6 @@ internal object FullScreenAds {
         val coldStart = !everInFront
         val earned = coldStart || t - awaySince >= MIN_AWAY_MS
         everInFront = true
-        if (firstLaunch) {
-            firstLaunch = false
-            return
-        }
         if (earned && savedAt == null) {
             openedAt = t
             // A warm return usually finds the ad already loaded; a cold start has to fetch it first

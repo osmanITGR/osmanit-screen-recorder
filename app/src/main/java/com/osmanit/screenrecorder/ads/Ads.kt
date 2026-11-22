@@ -160,6 +160,9 @@ object Ads {
         }
     }
 
+    /** The user moved to another tab in the bottom bar. May show an interstitial; see [FullScreenAds]. */
+    fun onTabChanged() = FullScreenAds.onTabChanged()
+
     private fun refreshPrivacyOptions(consent: ConsentInformation) {
         _privacyOptionsRequired.value =
             consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED

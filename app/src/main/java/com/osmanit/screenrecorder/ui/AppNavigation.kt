@@ -47,6 +47,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.osmanit.screenrecorder.R
+import com.osmanit.screenrecorder.ads.Ads
 import com.osmanit.screenrecorder.recording.CaptureAssist
 import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.recording.MediaKind
@@ -182,7 +183,11 @@ fun MainAppNavigation() {
                 Destination.entries.filter { it != Destination.CALLS || Edition.callsScreen != null }.forEach { destination ->
                     NavigationBarItem(
                         selected = currentRoute == destination.route,
-                        onClick = { navController.navigateTo(destination.route) },
+                        onClick = {
+                            // A tab switch is a break between tasks; an interstitial may take it (see FullScreenAds)
+                            if (currentRoute != destination.route) Ads.onTabChanged()
+                            navController.navigateTo(destination.route)
+                        },
                         icon = { Icon(destination.icon, contentDescription = null) },
                         label = { Text(stringResource(destination.label)) },
                         colors = NavigationBarItemDefaults.colors(

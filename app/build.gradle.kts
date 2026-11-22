@@ -51,8 +51,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.3.1"
+        versionCode = 15
+        versionName = "1.3.2"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)

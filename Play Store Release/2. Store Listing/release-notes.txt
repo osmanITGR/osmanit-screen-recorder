@@ -1,8 +1,10 @@
 <en-US>
 • The app gets everything ready as it opens, so the Recordings and Settings screens come up complete
+• The note about video-call audio now stays on the home screen
 • Stability and performance improvements
 </en-US>
 <bn-BD>
 • অ্যাপ খোলার সময়েই সব প্রস্তুত করে রাখে, তাই Recordings আর Settings স্ক্রিন পুরোপুরি তৈরি অবস্থায় খোলে
+• ভিডিও কলের অডিওর নোট এখন সব সময় হোম স্ক্রিনে থাকে
 • স্থিতিশীলতা ও পারফরম্যান্সের উন্নতি
 </bn-BD>
