@@ -6,7 +6,7 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 
 | ফোল্ডার | ভেতরে কী আছে |
 |---|---|
-| `1. Upload/` | `ScreenRecorder-1.4.0-play.aab`: Play-তে আপলোড করার ফাইল (আপলোড কী দিয়ে সাইন করা)। `mapping-1.4.0.txt`: এই বিল্ডের ক্র্যাশ রিপোর্ট পড়ার ফাইল। এটা AAB-এর ভেতরেও আছে, আলাদা আপলোড লাগবে না, শুধু ব্যাকআপ হিসেবে রাখুন। আগের সংস্করণগুলোর mapping ফাইলও রাখা আছে। |
+| `1. Upload/` | নতুন বিল্ডের AAB এখানে রাখুন (`ScreenRecorder-<versionName>-play.aab`)। Play-তে প্রকাশ হয়ে গেলে এটা মুছে দেওয়া যায়, কারণ Play Console-এর App bundle explorer থেকে আবার নামানো যায়। Play বিল্ডের mapping AAB-এর ভেতরেই থাকে, Play নিজে সেটা পড়ে নেয়, তাই আলাদা করে রাখার দরকার নেই। `mapping-premium-1.3.0.zip`: Premium 1.3.0-এর ক্র্যাশ রিপোর্ট পড়ার ফাইল। Premium Play-তে নেই, তাই এটা রেখে দিন। |
 | `2. Store Listing/` | অ্যাপের নাম, সংক্ষিপ্ত ও পূর্ণ বিবরণ (ইংরেজি ও বাংলা), রিলিজ নোট |
 | `3. Graphics/` | ৫১২×৫১২ আইকন, ১০২৪×৫০০ feature graphic, আর ৮টা ফোন স্ক্রিনশট (ক্যাপশনসহ, এবং `raw/`-এ ক্যাপশন ছাড়া) |
 | `4. Policy/` | প্রাইভেসি পলিসি (HTML), Data safety-র উত্তর, Foreground service declaration, App content-এর বাকি উত্তর |
@@ -41,7 +41,7 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 1. **২০২৩ সালের নভেম্বরের পরে খোলা ব্যক্তিগত (personal) অ্যাকাউন্ট হলে:** Production-এ যাওয়ার আগে **Closed testing**-এ অন্তত **১২ জন টেস্টারকে টানা ১৪ দিন** অ্যাপ ইনস্টল রাখতে হয়। তার পরেই "Apply for production" করা যায়। প্রতিষ্ঠানের (organization) অ্যাকাউন্টে এই শর্ত নেই।
 2. Testing → Closed testing (বা সরাসরি Production) → **Create new release** করুন।
 3. **Play App Signing** চালু রাখুন (ডিফল্ট)।
-4. `1. Upload/ScreenRecorder-1.4.0-play.aab` আপলোড করুন।
+4. `1. Upload/ScreenRecorder-<versionName>-play.aab` আপলোড করুন।
 5. `release-notes.txt` থেকে রিলিজ নোট পেস্ট করে **Review release → Start rollout** চাপুন।
 6. রিভিউ সাধারণত কয়েক ঘণ্টা থেকে কয়েক দিন লাগে।
 
@@ -67,4 +67,4 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
    ```
    JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew.bat :app:bundlePlayRelease
    ```
-3. নতুন ফাইল পাবেন এখানে: `app/build/outputs/bundle/playRelease/app-play-release.aab`। এটা `1. Upload/ScreenRecorder-<versionName>-play.aab` নামে কপি করুন, আর `app/build/outputs/mapping/playRelease/mapping.txt` কপি করুন `1. Upload/mapping-<versionName>.txt` নামে।
+3. নতুন ফাইল পাবেন এখানে: `app/build/outputs/bundle/playRelease/app-play-release.aab`। এটা `1. Upload/ScreenRecorder-<versionName>-play.aab` নামে কপি করুন। mapping আলাদা করে কপি করার দরকার নেই, ওটা AAB-এর ভেতরেই থাকে। আপলোড শেষ হলে `app/build/` ফোল্ডার মুছে দিতে পারেন।
