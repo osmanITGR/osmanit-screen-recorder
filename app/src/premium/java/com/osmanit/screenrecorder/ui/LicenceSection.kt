@@ -240,13 +240,16 @@ internal fun BuyDialog(status: Licence.Status, onDismiss: () -> Unit, onUnlocked
                 when (val result = withContext(Dispatchers.IO) { LicencePurchase.claim(context, method, sender, trx) }) {
                     is LicencePurchase.Result.Unlocked -> {
                         busy = false
-                        if (Licence.unlock(context, result.code) == Licence.UnlockResult.UNLOCKED) {
-                            LicencePurchase.forgetPending(context)
-                            // The server's words matter here: they say if this looked like a second payment
-                            if (result.message.isNotBlank()) Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
-                            finish()
-                        } else {
-                            note = context.getString(R.string.licence_code_wrong) to true
+                        when (Licence.unlock(context, result.code)) {
+                            Licence.UnlockResult.UNLOCKED -> {
+                                LicencePurchase.forgetPending(context)
+                                // The server's words matter here: they say if this looked like a second payment
+                                if (result.message.isNotBlank()) Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
+                                finish()
+                            }
+                            // Saying "wrong code" to someone who has just paid would send them hunting for a typo
+                            Licence.UnlockResult.EXPIRED -> note = context.getString(R.string.licence_code_expired) to true
+                            Licence.UnlockResult.WRONG -> note = context.getString(R.string.licence_code_wrong) to true
                         }
                         return@launch
                     }

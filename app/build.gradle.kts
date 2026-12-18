@@ -51,8 +51,8 @@ android {
         // CameraX and Media3 only need 23, but dev.rikka.shizuku:api (Calls tab) requires 24 - raised for that
         minSdk = 24
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.3.2"
+        versionCode = 16
+        versionName = "1.4.0"
 
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -205,6 +205,8 @@ dependencies {
   implementation(libs.user.messaging.platform)
   // Play's own update prompt. Premium updates itself from the website instead, so it has no use for this.
   "playImplementation"(libs.play.app.update.ktx)
+  // Play's in-app rating sheet, asked for after a few saved recordings (store/StoreReview.kt)
+  "playImplementation"(libs.play.review)
   // Live streaming: sign in to YouTube / Facebook and create the live event, so the stream key fills in by itself
   implementation(libs.play.services.auth)
   implementation(libs.facebook.login)

@@ -287,6 +287,15 @@ private fun EditorControls(viewModel: EditorViewModel, info: VideoInfo) {
         Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.editor_export_gif))
     }
+    // The GIF maker stops at 12 s (GifExporter); say so rather than let a longer trim look broken
+    if (viewModel.trimEndMs - viewModel.trimStartMs > 12_000L) {
+        Text(
+            text = stringResource(R.string.editor_gif_limit),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
     if (!viewModel.hasChanges) {
         Text(
             text = stringResource(R.string.editor_no_changes),

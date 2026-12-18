@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.BrandingWatermark
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.BluetoothAudio
@@ -55,6 +56,7 @@ import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.ScreenLockPortrait
 import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TouchApp
@@ -605,6 +607,18 @@ fun SettingsScreen() {
             title = stringResource(R.string.about_website),
             description = OsmanIT.WEBSITE_LABEL,
             onClick = { OsmanIT.openWebsite(context) },
+        )
+        ActionSetting(
+            icon = Icons.Rounded.Share,
+            title = stringResource(R.string.about_share_app),
+            description = stringResource(R.string.about_share_app_hint),
+            onClick = { OsmanIT.shareApp(context) },
+        )
+        ActionSetting(
+            icon = Icons.Rounded.Apps,
+            title = stringResource(R.string.about_more_apps),
+            description = stringResource(R.string.about_more_apps_hint),
+            onClick = { OsmanIT.openMoreApps(context) },
         )
         // Only where a consent law applies; elsewhere there is no choice to revisit
         if (adPrivacyRequired) {

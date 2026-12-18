@@ -13,8 +13,11 @@
     <!-- Calls tab: phone-call recording, only functional via the Magisk priv-app mount or Shizuku -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Only takes effect when this APK is mounted as a priv-app and whitelisted for it; see magisk-module/ -->
-    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    <!-- Only takes effect when this APK is mounted as a priv-app and whitelisted for it; see magisk-module/.
+         Asking for a system-only permission is the point here, so lint's warning about it is silenced. -->
+    <uses-permission
+        android:name="android.permission.CAPTURE_AUDIO_OUTPUT"
+        tools:ignore="ProtectedPermissions" />
     <!-- In-app updates from the developer's own site. Deliberately premium-only: Play's Device and Network Abuse
          policy forbids a Play app from updating itself, and REQUEST_INSTALL_PACKAGES may not be used for it. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />

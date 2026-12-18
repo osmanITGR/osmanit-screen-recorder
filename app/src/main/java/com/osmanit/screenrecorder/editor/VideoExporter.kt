@@ -12,6 +12,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.SpeedParameters
 import androidx.media3.common.audio.SpeedProvider
+import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Crop
 import androidx.media3.effect.Presentation
@@ -30,6 +31,7 @@ import com.osmanit.screenrecorder.recording.OutputFile
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 
 data class ExportRequest(
@@ -53,7 +55,7 @@ fun interface ExportJob {
 }
 
 /** Re-encodes a trimmed/resized copy with Media3 Transformer, then saves it next to the recordings. */
-@OptIn(UnstableApi::class)
+@OptIn(UnstableApi::class, ExperimentalApi::class) // ExperimentalApi: Transformer's setSpeed, for the speed control
 object VideoExporter {
 
     private const val TAG = "VideoExporter"
@@ -67,6 +69,8 @@ object VideoExporter {
         val handler = Handler(Looper.getMainLooper())
         val temp = File(appContext.cacheDir, "export_${System.nanoTime()}.mp4")
         var done = false
+        // Set by cancel(); read on the copy thread, which may still be running when the user cancels at 100%
+        val cancelled = AtomicBoolean(false)
         lateinit var transformer: Transformer
 
         val progressHolder = ProgressHolder()
@@ -84,9 +88,17 @@ object VideoExporter {
                 done = true
                 onProgress(100)
                 copyExecutor.execute {
-                    val uri = copyToGallery(appContext, temp)
+                    val uri = if (cancelled.get()) null else copyToGallery(appContext, temp)
                     temp.delete()
-                    handler.post { onFinished(uri) }
+                    handler.post {
+                        if (cancelled.get()) {
+                            // Cancelled while the finished video was being copied: don't leave the copy behind,
+                            // and don't announce a save the user said no to
+                            uri?.let { runCatching { appContext.contentResolver.delete(it, null, null) } }
+                        } else {
+                            onFinished(uri)
+                        }
+                    }
                 }
             }
 
@@ -163,6 +175,7 @@ object VideoExporter {
         handler.post(pollProgress)
 
         return ExportJob {
+            cancelled.set(true)
             if (!done) {
                 done = true
                 transformer.cancel()

@@ -238,6 +238,16 @@ object PremiumUpdater {
             setAppPackageName(context.packageName)
         }
         val sessionId = installer.createSession(params)
+        try {
+            stageAndCommit(context, installer, sessionId, apk)
+        } catch (e: Exception) {
+            // A half-written session would otherwise sit staged on the phone, holding the space it took
+            runCatching { installer.abandonSession(sessionId) }
+            throw e
+        }
+    }
+
+    private fun stageAndCommit(context: Context, installer: PackageInstaller, sessionId: Int, apk: File) {
         installer.openSession(sessionId).use { session ->
             session.openWrite(APK_NAME, 0, apk.length()).use { output ->
                 apk.inputStream().use { it.copyTo(output) }

@@ -301,6 +301,11 @@ object GifExporter {
         } catch (e: Exception) {
             Log.e(TAG, "GIF creation failed", e)
             null
+        } catch (e: OutOfMemoryError) {
+            // Before Android 8.1 each frame is decoded at full size; on a small heap that can run out. Say
+            // "failed" instead of taking the whole app down.
+            Log.e(TAG, "GIF creation ran out of memory", e)
+            null
         } finally {
             output?.finish(keep = false)
             runCatching { retriever.release() }

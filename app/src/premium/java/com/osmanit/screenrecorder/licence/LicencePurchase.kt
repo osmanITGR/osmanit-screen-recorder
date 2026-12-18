@@ -94,7 +94,9 @@ object LicencePurchase {
         val json = runCatching { JSONObject(request(url, body)) }.getOrElse { return Result.Failed(null) }
         val message = json.optString("message")
         return when (json.optString("status")) {
-            "ok" -> Result.Unlocked(json.getString("code"), message)
+            // A reply that says "ok" but carries no code is a server fault, not a crash
+            "ok" -> json.optString("code").takeIf { it.isNotBlank() }?.let { Result.Unlocked(it, message) }
+                ?: Result.Failed(message.ifBlank { null })
             "pending" -> Result.Pending(message)
             else -> Result.Failed(message.ifBlank { null })
         }

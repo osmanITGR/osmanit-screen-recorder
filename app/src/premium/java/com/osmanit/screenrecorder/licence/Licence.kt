@@ -39,6 +39,8 @@ object Licence {
     private const val TIMED_CODE_LENGTH = DAY_LENGTH + TIMED_SIGNATURE_LENGTH
     private const val MAX_DAY = 32L * 32 * 32 - 1 // what three base-32 characters hold: until the year 2059
     private const val DAY_MS = 24L * 60 * 60 * 1000
+    /** How far a hand-set clock may move the "latest day seen" mark in one go; see [today]. */
+    private const val MANUAL_CLOCK_STEP_DAYS = 3L
 
     private const val PREFS = "licence"
     private const val KEY_CODE = "code"
@@ -119,14 +121,30 @@ object Licence {
     /**
      * Today, as a day number - but never earlier than the latest day this phone has already seen. Winding the
      * clock back would otherwise bring an expired plan back to life.
+     *
+     * Only a clock the user can't set is trusted to move that mark freely. With automatic (network) time on, the
+     * clock is right by definition, so it is taken as it is, and a mark left in the future by a clock that was
+     * once wrong is put back; without that, a phone whose clock had jumped ahead even once would show a paid plan
+     * as ended for good. A hand-set clock can't wind the mark back, and moves it forward only a few days at a
+     * time, so setting the date far ahead by mistake doesn't lock anyone out either.
      */
     private fun today(context: Context): Long {
         val now = Math.floorDiv(System.currentTimeMillis(), DAY_MS)
         val prefs = prefs(context)
         val latest = prefs.getLong(KEY_LATEST_DAY, 0L)
-        if (now > latest) prefs.edit { putLong(KEY_LATEST_DAY, now) }
+        if (networkTime(context)) {
+            if (now != latest) prefs.edit { putLong(KEY_LATEST_DAY, now) }
+            return now
+        }
+        if (now > latest && (latest == 0L || now - latest <= MANUAL_CLOCK_STEP_DAYS)) {
+            prefs.edit { putLong(KEY_LATEST_DAY, now) }
+        }
         return maxOf(now, latest)
     }
+
+    /** True when the phone sets its own clock from the network. Changing the time by hand turns this off. */
+    private fun networkTime(context: Context): Boolean =
+        runCatching { Settings.Global.getInt(context.contentResolver, Settings.Global.AUTO_TIME, 0) == 1 }.getOrDefault(false)
 
     /**
      * The lifetime code for [deviceId] under [secret], with no Android around it - which is what lets a unit test

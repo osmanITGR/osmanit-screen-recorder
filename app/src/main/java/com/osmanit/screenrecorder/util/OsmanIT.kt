@@ -31,6 +31,22 @@ object OsmanIT {
     /** Opens the developer's home page. The ordinary "our website" link an app's About section carries. */
     fun openWebsite(context: Context) = launch(context, Intent(Intent.ACTION_VIEW, Uri.parse(WEBSITE)))
 
+    /**
+     * Sends the Play page to a friend through any app. utm_source=share_app shows up in Play Console's
+     * acquisition report, so installs that came from this button can be counted.
+     */
+    fun shareApp(context: Context) {
+        val link = "https://play.google.com/store/apps/details?id=com.osmanit.screenrecorder" +
+            "&referrer=utm_source%3Dshare_app%26utm_medium%3Din_app"
+        val text = context.getString(R.string.share_app_message, link)
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        launch(context, Intent.createChooser(send, context.getString(R.string.about_share_app)))
+    }
+
+    /** Opens the developer's page on Google Play, with every OsmanIT app. */
+    fun openMoreApps(context: Context) =
+        launch(context, Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/developer?id=OsmanIT")))
+
     fun appVersion(context: Context): String =
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
 

@@ -13,6 +13,7 @@ import java.net.Socket
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentLinkedDeque
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
@@ -129,6 +130,12 @@ class RtmpStreamer(
     )
 
     @Volatile private var socket: Socket? = null
+    /**
+     * The TCP socket under [socket]; the same object unless the stream is RTMPS. Closing a TLS socket first tries
+     * to write a goodbye message, which on a dead network can block as long as the write it is meant to break, so
+     * a connection is cut by closing this one.
+     */
+    @Volatile private var rawSocket: Socket? = null
     @Volatile private var outputStream: DataOutputStream? = null
     @Volatile private var inputStream: DataInputStream? = null
     @Volatile private var executor: ScheduledExecutorService? = null
@@ -270,6 +277,7 @@ class RtmpStreamer(
             // game's packets first and the stream doesn't add to its ping
             runCatching { plain.trafficClass = TRAFFIC_CLASS_BULK }
             socket = plain // visible to disconnect() from here on, so a stop during the handshake can cut it short
+            rawSocket = plain
             plain.connect(InetSocketAddress(parsed.host, parsed.port), CONNECT_TIMEOUT_MS)
             if (parsed.isRtmps) {
                 // Layering over the connected socket sends the server name (SNI); the HTTPS algorithm makes the
@@ -594,6 +602,18 @@ class RtmpStreamer(
         }
     }
 
+    /**
+     * Hands [task] to the writer. Called from the encoder threads, which may race a stop: [disconnect] shuts the
+     * writer down, and a task arriving after that is dropped rather than failing the recording.
+     */
+    private fun onWriter(task: () -> Unit) {
+        try {
+            executor?.execute { task() }
+        } catch (e: RejectedExecutionException) {
+            Log.i(TAG, "Writer already stopped; dropped a late task")
+        }
+    }
+
     fun onVideoFormat(format: MediaFormat) {
         if (format.containsKey(MediaFormat.KEY_WIDTH)) videoWidth = format.getInteger(MediaFormat.KEY_WIDTH)
         if (format.containsKey(MediaFormat.KEY_HEIGHT)) videoHeight = format.getInteger(MediaFormat.KEY_HEIGHT)
@@ -612,7 +632,7 @@ class RtmpStreamer(
             spsBytes = sps
             ppsBytes = pps
             if (isStreaming.get() && !videoConfigSent) {
-                executor?.execute {
+                onWriter {
                     outputStream?.let { out ->
                         try {
                             sendAvcSequenceHeader(out, sps, pps)
@@ -638,7 +658,7 @@ class RtmpStreamer(
             dup.get(bytes)
             audioConfigBytes = bytes
             if (isStreaming.get() && !audioConfigSent) {
-                executor?.execute {
+                onWriter {
                     outputStream?.let { out ->
                         try {
                             sendAacSequenceHeader(out, bytes)
@@ -822,7 +842,8 @@ class RtmpStreamer(
         val stalledNs = System.nanoTime() - lastProgressNs.get()
         if (stalledNs < stallTimeoutMs * 1_000_000 || !stallHandled.compareAndSet(false, true)) return
         Log.w(TAG, "RTMP writes stalled for ${stalledNs / 1_000_000} ms; dropping the connection")
-        runCatching { socket?.close() }
+        // This runs on the encoder thread: cut the TCP socket, which can't block, rather than close the TLS one
+        runCatching { (rawSocket ?: socket)?.close() }
     }
 
     private fun copyOf(buffer: ByteBuffer): ByteArray {
@@ -1005,13 +1026,17 @@ class RtmpStreamer(
 
     private fun closeConnection() {
         isStreaming.set(false)
+        val raw = rawSocket
         val s = socket
         val o = outputStream
         val i = inputStream
         socket = null
+        rawSocket = null
         outputStream = null
         inputStream = null
-        // The socket goes first so a write stuck on a dead network fails at once instead of blocking the flush in close()
+        // The socket goes first so a write stuck on a dead network fails at once instead of blocking the flush in close();
+        // the TCP one before the TLS one, whose goodbye message would otherwise wait on that same dead network
+        runCatching { raw?.close() }
         runCatching { s?.close() }
         runCatching { o?.close() }
         runCatching { i?.close() }

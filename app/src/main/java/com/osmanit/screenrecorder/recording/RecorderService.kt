@@ -39,6 +39,7 @@ import androidx.lifecycle.LifecycleService
 import com.osmanit.screenrecorder.R
 import com.osmanit.screenrecorder.settings.AudioSource
 import com.osmanit.screenrecorder.settings.RecordingSettings
+import com.osmanit.screenrecorder.store.StoreReview
 import java.io.IOException
 import java.util.concurrent.Executors
 
@@ -361,6 +362,14 @@ class RecorderService : LifecycleService() {
             mainHandler.post { onMicSilencedByCall(assistAvailable) }
         }
 
+        override fun onAudioSourceLost() {
+            mainHandler.post {
+                if (engine == null) return@post
+                RecorderStateHolder.emit(RecorderEvent.AudioLimited)
+                toast(R.string.toast_audio_limited)
+            }
+        }
+
         override fun onCallAudioTrialEnded() {
             mainHandler.post {
                 if (engine == null) return@post
@@ -573,6 +582,7 @@ class RecorderService : LifecycleService() {
                 if (uri != null) {
                     notifications.showSaved(uri, lowStorage, projectionRevoked)
                     RecorderStateHolder.emit(RecorderEvent.Saved(uri, lowStorage, projectionRevoked))
+                    StoreReview.recordingSaved(this@RecorderService)
                 } else {
                     notifications.showFailure(FailureReason.NOTHING_RECORDED)
                     RecorderStateHolder.emit(RecorderEvent.Failed(FailureReason.NOTHING_RECORDED))

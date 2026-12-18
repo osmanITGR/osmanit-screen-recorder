@@ -17,9 +17,21 @@ class RecordTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
         val tile = qsTile ?: return
-        val idle = RecorderStateHolder.state.value == RecorderState.Idle
-        tile.state = if (idle) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE
-        tile.label = getString(if (idle) R.string.tile_record else R.string.tile_stop)
+        when (RecorderStateHolder.state.value) {
+            RecorderState.Idle -> {
+                tile.state = Tile.STATE_INACTIVE
+                tile.label = getString(R.string.tile_record)
+            }
+            // Nothing left to stop while the file is being finished: say so instead of offering a button that does nothing
+            RecorderState.Saving -> {
+                tile.state = Tile.STATE_UNAVAILABLE
+                tile.label = getString(R.string.status_saving)
+            }
+            else -> {
+                tile.state = Tile.STATE_ACTIVE
+                tile.label = getString(R.string.tile_stop)
+            }
+        }
         tile.updateTile()
     }
 

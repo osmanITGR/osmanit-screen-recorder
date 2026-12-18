@@ -49,6 +49,7 @@
     <string name="delete_title">Delete recording?</string>
     <string name="delete_message">\"%1$s\" will be permanently deleted.</string>
     <string name="rename_title">Rename recording</string>
+    <string name="rename_failed">Couldn\'t rename it. A file with that name may already exist.</string>
 
     <!-- Settings -->
     <string name="settings_apply_next">Changes apply from the next recording.</string>
@@ -226,6 +227,7 @@
     <string name="crop_9_16">9:16 Portrait</string>
     <string name="crop_1_1">1:1 Square</string>
     <string name="editor_export_gif">Export as animated GIF</string>
+    <string name="editor_gif_limit">A GIF holds up to 12 seconds, so only the first 12 seconds of your selection go in.</string>
     <string name="editor_bgm_title">Background music</string>
     <string name="editor_add_bgm">Add background music (BGM)</string>
     <string name="editor_bgm_track">Music track</string>
@@ -326,6 +328,11 @@
     <string name="about_email">Email support</string>
     <string name="about_whatsapp">WhatsApp support</string>
     <string name="about_website">Our website</string>
+    <string name="about_share_app">Share this app</string>
+    <string name="about_share_app_hint">Send it to a friend who records games or tutorials</string>
+    <string name="about_more_apps">More apps from OsmanIT</string>
+    <string name="about_more_apps_hint">Train live location, Hisab, Puzzol and more on Google Play</string>
+    <string name="share_app_message">I record my screen with this app: internal sound, facecam, no watermark. Free on Google Play: %1$s</string>
     <string name="about_ad_privacy">Ad privacy choices</string>
     <string name="about_ad_privacy_hint">Change or withdraw your consent for personalised ads</string>
     <!-- Google Play's own update flow (Play edition): the new version is downloaded and waits for a restart -->

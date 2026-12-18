@@ -20,7 +20,8 @@ class AudioSourceReader(
     val sampleRate: Int,
     name: String,
 ) {
-    val buffer = ShortRingBuffer(sampleRate * channels)
+    // Room to ride out the mixer stalling for a few seconds (the phone busy starting another app) without losing sound
+    val buffer = ShortRingBuffer(sampleRate * channels * BUFFER_SECONDS)
 
     // Only the read thread swaps these out, so it alone ever owns a record and nothing can read a released one
     @Volatile
@@ -36,6 +37,11 @@ class AudioSourceReader(
 
     @Volatile
     private var running = false
+
+    /** True once the platform's audio service has dropped this source; it delivers nothing from then on. */
+    @Volatile
+    var died = false
+        private set
     private val thread = Thread(::readLoop, name)
     private val timestamp = AudioTimestamp()
 
@@ -50,10 +56,12 @@ class AudioSourceReader(
      * the current record between two reads - within one chunk, about 20 ms. Returns false if there is no running
      * thread to apply it, in which case the caller still owns [replacement].
      */
-    fun swapTo(replacement: AudioRecord): Boolean {
+    fun swapTo(replacement: AudioRecord): Boolean = synchronized(recordLock) {
+        // Checked and handed over under the lock: a release() slipping in between would otherwise never see the
+        // replacement, and nothing would ever free it
         if (!running) return false
         pendingRecord = replacement
-        return true
+        true
     }
 
     /**
@@ -101,6 +109,7 @@ class AudioSourceReader(
                 read > 0 -> buffer.write(chunk, 0, read)
                 read == AudioRecord.ERROR_DEAD_OBJECT -> {
                     Log.e(TAG, "Audio source died")
+                    died = true
                     return
                 }
                 read < 0 -> Thread.sleep(10)
@@ -135,7 +144,8 @@ class AudioSourceReader(
         Log.i(TAG, "Swapped to a replacement audio source")
     }
 
-    private companion object {
-        const val TAG = "AudioSourceReader"
+    companion object {
+        private const val TAG = "AudioSourceReader"
+        const val BUFFER_SECONDS = 4
     }
 }

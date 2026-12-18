@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,12 +66,13 @@ fun LiveStreamDialog(
     // The stream is set up when a recording starts, so edits made mid-recording only take effect next time
     appliesToNextRecording: Boolean = false,
 ) {
-    var enabled by remember { mutableStateOf(currentEnabled) }
-    var url by remember { mutableStateOf(currentUrl) }
-    var key by remember { mutableStateOf(currentKey) }
+    // Saveable, so what has been typed survives the phone being turned
+    var enabled by rememberSaveable { mutableStateOf(currentEnabled) }
+    var url by rememberSaveable { mutableStateOf(currentUrl) }
+    var key by rememberSaveable { mutableStateOf(currentKey) }
     var keyVisible by remember { mutableStateOf(false) }
     // No "Auto" here: it reads like the stream would turn with the phone, but a live keeps the shape it started in
-    var orientation by remember {
+    var orientation by rememberSaveable {
         mutableStateOf(if (currentOrientation == OrientationLock.PORTRAIT) OrientationLock.PORTRAIT else OrientationLock.LANDSCAPE)
     }
     // A server URL without its key can't go live, so don't let "enabled" be saved half-configured

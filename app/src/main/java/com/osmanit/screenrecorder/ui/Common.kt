@@ -103,7 +103,8 @@ fun editVideo(context: Context, uri: Uri) = context.startActivity(EditorActivity
 
 fun openWebPage(context: Context, url: String) = launchOrToast(context, Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
-private fun launchOrToast(context: Context, intent: Intent) {
+/** Starts [intent], or says "no app can open this" instead of crashing when the phone has none. */
+internal fun launchOrToast(context: Context, intent: Intent) {
     try {
         context.startActivity(intent)
     } catch (e: ActivityNotFoundException) {

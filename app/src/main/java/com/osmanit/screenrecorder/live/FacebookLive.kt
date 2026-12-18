@@ -50,7 +50,8 @@ object FacebookLive {
     fun targets(token: AccessToken, profileLabel: String): List<FacebookTarget> {
         val profile = FacebookTarget(token.userId, profileLabel, pageToken = null)
         if ("pages_show_list" !in token.permissions) return listOf(profile)
-        val pages = LiveApiHttp.get("$GRAPH/me/accounts?fields=id,name,access_token&limit=100&access_token=${token.token}")
+        // The token rides in the Authorization header, not the address, so it can't turn up in a logged URL
+        val pages = LiveApiHttp.get("$GRAPH/me/accounts?fields=id,name,access_token&limit=100", bearer = token.token)
             .optJSONArray("data")
         val managed = (0 until (pages?.length() ?: 0)).mapNotNull { i ->
             val page = pages!!.optJSONObject(i) ?: return@mapNotNull null

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import com.osmanit.screenrecorder.ads.Ads
+import com.osmanit.screenrecorder.store.StoreReview
 import com.osmanit.screenrecorder.store.StoreUpdates
 import com.osmanit.screenrecorder.theme.ScreenRecorderTheme
 import com.osmanit.screenrecorder.ui.AccessGate
@@ -30,8 +31,6 @@ class MainActivity : ComponentActivity() {
                     AccessGate {
                         MainAppNavigation()
                     }
-                    // Play: a cold start waits here a few seconds for its app open ad. Premium: never shown.
-                    Ads.OpeningCover()
                 }
             }
         }
@@ -40,6 +39,8 @@ class MainActivity : ComponentActivity() {
         Ads.start(this)
         // Play edition only: offers a new version from inside the app instead of leaving it to arrive silently
         StoreUpdates.attach(this)
+        // Play edition only: asks for a rating with Play's own sheet after a few saved recordings
+        StoreReview.attach(this)
         // Premium edition only: at most once a day, tells the website this phone uses the app, so shared copies
         // count too. The Play edition sends nothing; Play Console counts its users.
         UsagePing.maybeSend(this)

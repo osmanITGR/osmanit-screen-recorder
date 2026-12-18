@@ -49,6 +49,7 @@
     <string name="delete_title">রেকর্ডিং মুছবেন?</string>
     <string name="delete_message">\"%1$s\" স্থায়ীভাবে মুছে যাবে।</string>
     <string name="rename_title">রেকর্ডিংয়ের নাম বদলান</string>
+    <string name="rename_failed">নাম বদলানো যায়নি। এই নামে হয়তো আগে থেকেই একটি ফাইল আছে।</string>
 
     <!-- Settings -->
     <string name="settings_apply_next">পরিবর্তনগুলো পরের রেকর্ডিং থেকে কার্যকর হবে।</string>
@@ -225,6 +226,7 @@
     <string name="crop_9_16">৯:১৬ পোর্ট্রেট</string>
     <string name="crop_1_1">১:১ চারকোনা</string>
     <string name="editor_export_gif">অ্যানিমেটেড GIF হিসেবে এক্সপোর্ট</string>
+    <string name="editor_gif_limit">একটি GIF-এ সর্বোচ্চ ১২ সেকেন্ড থাকে, তাই বাছাই করা অংশের প্রথম ১২ সেকেন্ডই যাবে।</string>
     <string name="editor_bgm_title">ব্যাকগ্রাউন্ড মিউজিক</string>
     <string name="editor_add_bgm">ব্যাকগ্রাউন্ড মিউজিক (BGM) যোগ করুন</string>
     <string name="editor_bgm_track">মিউজিক ট্র্যাক</string>
@@ -306,6 +308,11 @@
     <string name="about_email">ইমেইলে সহায়তা</string>
     <string name="about_whatsapp">WhatsApp-এ সহায়তা</string>
     <string name="about_website">আমাদের ওয়েবসাইট</string>
+    <string name="about_share_app">অ্যাপটি শেয়ার করুন</string>
+    <string name="about_share_app_hint">গেম বা টিউটোরিয়াল রেকর্ড করে এমন বন্ধুকে পাঠান</string>
+    <string name="about_more_apps">OsmanIT-এর আরও অ্যাপ</string>
+    <string name="about_more_apps_hint">ট্রেন লাইভ লোকেশন, হিসাব, Puzzol এবং আরও অনেক কিছু, Google Play-তে</string>
+    <string name="share_app_message">আমি এই অ্যাপ দিয়ে স্ক্রিন রেকর্ড করি: ফোনের ভেতরের সাউন্ড, ফেসক্যাম, কোনো ওয়াটারমার্ক নেই। Google Play-তে ফ্রি: %1$s</string>
     <string name="about_ad_privacy">বিজ্ঞাপনের গোপনীয়তা</string>
     <string name="about_ad_privacy_hint">ব্যক্তিগতকৃত বিজ্ঞাপনের সম্মতি বদলান বা তুলে নিন</string>
     <string name="store_update_ready">নতুন সংস্করণ ইনস্টলের জন্য তৈরি</string>

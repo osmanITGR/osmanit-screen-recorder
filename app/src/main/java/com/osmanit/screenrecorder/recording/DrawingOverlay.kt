@@ -271,7 +271,16 @@ class DrawingOverlay(private val context: Context, private val onClose: () -> Un
         }
         private val path = Path()
 
+        /**
+         * One path per freehand stroke, extended with only the points added since the last frame. Rebuilding every
+         * stroke from its points on every frame made each frame slower the more had been drawn, and on a slow
+         * phone that stutter ended up in the recording.
+         */
+        private class StrokePath(val path: Path = Path(), var builtSize: Int = 0)
+        private val strokePaths = HashMap<DrawingModel.Stroke, StrokePath>()
+
         override fun onDraw(canvas: Canvas) {
+            var freehandStrokes = 0
             for (stroke in model.strokeList) {
                 val points = stroke.points
                 if (points.isEmpty()) continue
@@ -282,13 +291,15 @@ class DrawingOverlay(private val context: Context, private val onClose: () -> Un
                         paint.style = Paint.Style.STROKE
                         paint.alpha = 90
                         paint.strokeWidth = stroke.widthPx * 2.5f
-                        drawSmoothPath(canvas, points)
+                        drawSmoothPath(canvas, stroke)
+                        freehandStrokes++
                     }
                     DrawingTool.PEN -> {
                         paint.style = Paint.Style.STROKE
                         paint.alpha = 255
                         paint.strokeWidth = stroke.widthPx
-                        drawSmoothPath(canvas, points)
+                        drawSmoothPath(canvas, stroke)
+                        freehandStrokes++
                     }
                     DrawingTool.ARROW -> {
                         paint.style = Paint.Style.STROKE
@@ -324,22 +335,29 @@ class DrawingOverlay(private val context: Context, private val onClose: () -> Un
                     }
                 }
             }
+            // Undo and Clear drop strokes from the model; let their paths go too
+            if (strokePaths.size > freehandStrokes) strokePaths.keys.retainAll(model.strokeList.toSet())
         }
 
-        private fun drawSmoothPath(canvas: Canvas, points: List<Float>) {
+        private fun drawSmoothPath(canvas: Canvas, stroke: DrawingModel.Stroke) {
+            val points = stroke.points
             if (points.size == 2) {
                 paint.style = Paint.Style.FILL
                 canvas.drawCircle(points[0], points[1], paint.strokeWidth / 2, paint)
                 return
             }
-            path.reset()
-            path.moveTo(points[0], points[1])
-            var i = 2
-            while (i < points.size) {
-                path.lineTo(points[i], points[i + 1])
+            val cached = strokePaths.getOrPut(stroke) { StrokePath() }
+            if (cached.builtSize == 0) {
+                cached.path.moveTo(points[0], points[1])
+                cached.builtSize = 2
+            }
+            var i = cached.builtSize
+            while (i + 1 < points.size) {
+                cached.path.lineTo(points[i], points[i + 1])
                 i += 2
             }
-            canvas.drawPath(path, paint)
+            cached.builtSize = i
+            canvas.drawPath(cached.path, paint)
         }
 
         private fun drawArrow(canvas: Canvas, fromX: Float, fromY: Float, toX: Float, toY: Float) {

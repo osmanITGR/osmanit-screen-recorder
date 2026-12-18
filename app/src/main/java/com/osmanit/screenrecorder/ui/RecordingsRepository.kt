@@ -13,7 +13,9 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
 import android.util.Log
+import android.util.LruCache
 import android.util.Size
+import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +23,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.osmanit.screenrecorder.R
 import com.osmanit.screenrecorder.recording.MediaKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -40,7 +43,8 @@ data class RecordingItem(
 /** The app's videos (Movies/ScreenRecorder) and screenshots (Pictures/ScreenRecorder) in MediaStore, newest first. */
 class RecordingsRepository(context: Context) {
 
-    private val resolver = context.applicationContext.contentResolver
+    private val appContext = context.applicationContext
+    private val resolver = appContext.contentResolver
 
     @Suppress("DEPRECATION") // DATA is the only way to find our folder before Android 10
     suspend fun load(kind: MediaKind): List<RecordingItem> = withContext(Dispatchers.IO) {
@@ -90,7 +94,14 @@ class RecordingsRepository(context: Context) {
         items
     }
 
-    suspend fun thumbnail(item: RecordingItem, size: Size): Bitmap? = withContext(Dispatchers.IO) {
+    suspend fun thumbnail(item: RecordingItem, size: Size): Bitmap? {
+        // A row scrolled off and back would otherwise decode its thumbnail again, which on a slow phone shows as jank
+        val cacheKey = "${item.uri}|${item.sizeBytes}|${size.width}x${size.height}"
+        thumbnailCache.get(cacheKey)?.let { return it }
+        return loadThumbnail(item, size)?.also { thumbnailCache.put(cacheKey, it) }
+    }
+
+    private suspend fun loadThumbnail(item: RecordingItem, size: Size): Bitmap? = withContext(Dispatchers.IO) {
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 resolver.loadThumbnail(item.uri, size, null)
@@ -110,7 +121,10 @@ class RecordingsRepository(context: Context) {
         val extension = ".${item.kind.extension}"
         val fileName = if (newName.endsWith(extension, ignoreCase = true)) newName else newName + extension
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            renameLegacy(item, fileName)
+            if (!renameLegacy(item, fileName)) {
+                // Otherwise the dialog just closes and the old name stays, with no word about why
+                withContext(Dispatchers.Main) { Toast.makeText(appContext, R.string.rename_failed, Toast.LENGTH_LONG).show() }
+            }
             return@withContext null
         }
         try {
@@ -149,12 +163,13 @@ class RecordingsRepository(context: Context) {
 
     /** Before Android 10 the display name is just a column; the file itself has to be renamed. */
     @Suppress("DEPRECATION")
-    private fun renameLegacy(item: RecordingItem, fileName: String) {
+    private fun renameLegacy(item: RecordingItem, fileName: String): Boolean {
         val path = resolver.query(item.uri, arrayOf(MediaStore.MediaColumns.DATA), null, null, null)
-            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: return
+            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: return false
         val source = File(path)
         val target = File(source.parentFile, fileName)
-        if (target.exists() || !source.renameTo(target)) return
+        if (target == source) return true
+        if (target.exists() || !source.renameTo(target)) return false
         resolver.update(
             item.uri,
             ContentValues().apply {
@@ -163,10 +178,16 @@ class RecordingsRepository(context: Context) {
             },
             null, null,
         )
+        return true
     }
 
     private companion object {
         const val TAG = "RecordingsRepository"
+
+        /** Thumbnails already decoded, shared by every screen; at most an eighth of the app's memory, in KB. */
+        val thumbnailCache = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 1024 / 8).toInt()) {
+            override fun sizeOf(key: String, value: Bitmap) = value.byteCount / 1024
+        }
     }
 }
 

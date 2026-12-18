@@ -21,6 +21,7 @@ import android.media.projection.MediaProjection
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Display
@@ -69,9 +70,16 @@ class RecordingEngine(
          * silencing but the user hasn't switched it on, so the message can point them at the fix.
          */
         fun onMicSilenced(assistAvailable: Boolean) = Unit
+
+        /**
+         * An audio source stopped mid-recording (Android's audio service restarted under it), so from here on part
+         * or all of the sound is missing. The recording carries on.
+         */
+        fun onAudioSourceLost() = Unit
     }
 
-    /** True when audio was requested but some or all of it couldn't be captured. */
+    /** True when audio was requested but some or all of it couldn't be captured. Also set from the audio thread. */
+    @Volatile
     var audioLimited = false
         private set
 
@@ -374,9 +382,12 @@ class RecordingEngine(
                     val endOfStream = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
                     val isConfig = info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0
                     if (info.size > 0 && !isConfig) {
-                        // Surface frames normally use the System.nanoTime clock; correct devices that don't
+                        // Surface frames normally use the System.nanoTime clock; correct devices that don't. Only a
+                        // frame from the future or from long ago is on another clock: the first frame is often more
+                        // than a second old by the time the encoder hands it over, as some take that long to start,
+                        // and shifting the picture by that would put the sound a second ahead of it.
                         val offset = clockOffsetUs ?: (nowUs() - info.presentationTimeUs)
-                            .let { if (abs(it) > CLOCK_MISMATCH_US) it else 0L }
+                            .let { if (it < -CLOCK_AHEAD_US || it > CLOCK_MISMATCH_US) it else 0L }
                             .also { clockOffsetUs = it }
                         val outPts = timeline.map(info.presentationTimeUs + offset)
                         val isKeyFrame = info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0
@@ -701,6 +712,8 @@ class RecordingEngine(
 
     private fun audioLoop() {
         val codec = audioCodec ?: return
+        // Starved of the CPU (another app starting up, say) this falls behind the sources, which then lose sound
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
         val master = micReader ?: internalReader ?: return
         val secondary = if (master === micReader) internalReader else null
         val micGain = AudioMath.gainFromPercentAndBoost(settings.micVolume, settings.micBoostDb)
@@ -713,16 +726,47 @@ class RecordingEngine(
         var baseUs = -1L
         var framesSinceBase = 0L
         var lastFeedNs = System.nanoTime()
-        var lastPtsUs = 0L
+        // Where the audio queued so far ends; 0 until the first samples. Everything is queued end to end from here,
+        // because players lay audio frames back to back: a hole in the timestamps would run all the sound after it
+        // early, out of step with the picture.
+        var endUs = 0L
+        val packetUs = AAC_FRAME_SIZE * 1_000_000L / sampleRate
+        val silence = ShortArray(AAC_FRAME_SIZE * audioChannels)
+        var sourceLossReported = false
+
+        // Queues silence from endUs up to untilUs (at most about a second of it, and of waiting, so a stuck encoder
+        // can't hold the loop). A packet the encoder had no room for ends it early without leaving a hole.
+        fun fillSilence(untilUs: Long) {
+            val deadlineNs = System.nanoTime() + SILENCE_PASS_NS
+            var packets = 0
+            while (endUs < untilUs && packets++ < MAX_SILENCE_PACKETS && System.nanoTime() < deadlineNs &&
+                !stopRequested.get()
+            ) {
+                val frames = min(AAC_FRAME_SIZE.toLong(), (untilUs - endUs) * sampleRate / 1_000_000L).toInt()
+                if (frames <= 0) break
+                val queued = feedAudio(codec, silence, frames * audioChannels, endUs)
+                if (queued < 0) break
+                endUs = queued
+            }
+        }
 
         while (!stopRequested.get()) {
+            if (!sourceLossReported && (master.died || secondary?.died == true)) {
+                // The silence fill below keeps the file whole and in sync; the user just needs to know
+                sourceLossReported = true
+                audioLimited = true
+                listener.onAudioSourceLost()
+            }
             if (!master.buffer.awaitAvailable(AAC_FRAME_SIZE * master.channels, WAIT_MS)) {
                 // Keep the encoder (and so the muxer) moving if the source goes quiet, e.g. no playback yet
                 if (System.nanoTime() - lastFeedNs > SILENCE_FILL_NS) {
                     val pts = timeline.map(nowUs())
                     if (pts != RecordingTimeline.DROPPED) {
-                        mixed.fill(0)
-                        lastPtsUs = feedAudio(codec, mixed, AAC_FRAME_SIZE * audioChannels, max(pts, lastPtsUs + 1))
+                        // Fill the whole quiet stretch, a pass at a time; the first fill of a recording starts at now.
+                        // Stop a few packets short of now: sound arriving next carries a capture time a little in
+                        // the past, and it must not land on top of the silence already queued.
+                        if (endUs == 0L) endUs = pts
+                        fillSilence(pts - 3 * packetUs)
                     }
                     lastFeedNs = System.nanoTime()
                     baseUs = -1
@@ -764,20 +808,26 @@ class RecordingEngine(
             } else {
                 AudioMath.mix(null, 0, micGain, masterSamples, frames, internalGain, mixed, frames, audioChannels)
             }
-            lastPtsUs = feedAudio(codec, mixed, frames * audioChannels, max(outPts, lastPtsUs + 1))
+            // A source that skipped (its capture clock jumped ahead of the samples it delivered) leaves a hole:
+            // fill it, so the sound after it stays in step with the picture
+            if (endUs > 0 && outPts - endUs > GAP_TOLERANCE_US) fillSilence(outPts)
+            val queued = feedAudio(codec, mixed, frames * audioChannels, if (endUs > 0) max(outPts, endUs) else outPts)
+            if (queued >= 0) endUs = queued
             lastFeedNs = System.nanoTime()
             drainAudio(codec, untilEndOfStream = false)
         }
 
-        queueEndOfStream(codec, lastPtsUs + 1)
+        queueEndOfStream(codec, endUs + 1)
         drainAudio(codec, untilEndOfStream = true)
     }
 
-    /** Feeds interleaved samples, splitting across input buffers as needed. Returns the last timestamp queued. */
+    /**
+     * Feeds interleaved samples, splitting across input buffers as needed. Returns where the queued samples end (the
+     * timestamp the next ones should start at), or -1 when the encoder took none of them (no free input buffer in time).
+     */
     private fun feedAudio(codec: MediaCodec, samples: ShortArray, count: Int, ptsUs: Long): Long {
         var offset = 0
         var pts = ptsUs
-        var lastQueuedPts = ptsUs
         var attempts = 0
         while (offset < count) {
             val index = codec.dequeueInputBuffer(DEQUEUE_TIMEOUT_US)
@@ -791,11 +841,11 @@ class RecordingEngine(
             val n = min(count - offset, input.remaining() / 2 / audioChannels * audioChannels)
             input.order(ByteOrder.nativeOrder()).asShortBuffer().put(samples, offset, n)
             codec.queueInputBuffer(index, 0, n * 2, pts, 0)
-            lastQueuedPts = pts
             offset += n
-            pts += (n / audioChannels) * 1_000_000L / sampleRate
+            // From the start, not buffer by buffer, so rounding can't add up across a call
+            pts = ptsUs + (offset / audioChannels) * 1_000_000L / sampleRate
         }
-        return lastQueuedPts
+        return if (offset > 0) pts else -1L
     }
 
     private fun queueEndOfStream(codec: MediaCodec, ptsUs: Long) {
@@ -909,6 +959,10 @@ class RecordingEngine(
         private const val JOIN_TIMEOUT_MS = 4_000L
         private const val EOS_TIMEOUT_NS = 2_500_000_000L
         private const val SILENCE_FILL_NS = 200_000_000L
+        private const val MAX_SILENCE_PACKETS = 48
+        private const val SILENCE_PASS_NS = 1_000_000_000L
+        // Samples arrive end to end to within a microsecond; a bigger jump forward means the source lost some
+        private const val GAP_TOLERANCE_US = 10_000L
         // Long enough for the swapped-in source to appear in the recording configuration before we judge it
         private const val ASSIST_VERIFY_DELAY_MS = 1_500L
         private const val SYNC_REQUEST_INTERVAL_NS = 500_000_000L
@@ -917,8 +971,10 @@ class RecordingEngine(
         private const val STREAM_START_BITRATE = 2_500_000
         private const val UPLINK_SAMPLE_NS = 1_000_000_000L
         private const val RESYNC_THRESHOLD_US = 80_000L
-        private const val MAX_TIMESTAMP_AGE_US = 2_000_000L
-        private const val CLOCK_MISMATCH_US = 1_000_000L
+        // As old as anything the sources can still hold (see AudioSourceReader.BUFFER_SECONDS), plus a margin
+        private const val MAX_TIMESTAMP_AGE_US = 5_000_000L
+        private const val CLOCK_AHEAD_US = 1_000_000L
+        private const val CLOCK_MISMATCH_US = 10_000_000L
 
         /** Live audio is lighter: every bit of it shares the uplink with the picture and an online game's traffic. */
         fun audioBitrate(channels: Int, live: Boolean = false) = when {

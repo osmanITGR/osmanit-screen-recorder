@@ -1,4 +1,4 @@
-# Play Store-এ প্রকাশের গাইড — Osmanit Screen Recorder 1.2.0
+# Play Store-এ প্রকাশের গাইড — Osmanit Screen Recorder 1.4.0
 
 Google Play-তে অ্যাপটা প্রকাশ করতে যা যা লাগে, সব এই ফোল্ডারে আছে, স্ক্রিনশটসহ। আপনার হাতে বাকি শুধু **প্রাইভেসি পলিসি অনলাইনে প্রকাশ করে লিংক নেওয়া** আর **foreground service-এর ডেমো ভিডিও** আপলোড করা।
 
@@ -6,14 +6,14 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 
 | ফোল্ডার | ভেতরে কী আছে |
 |---|---|
-| `1. Upload/` | `ScreenRecorder-1.2.0-play.aab`: Play-তে আপলোড করার ফাইল (আপলোড কী দিয়ে সাইন করা)। `mapping-1.2.0.txt`: এই বিল্ডের ক্র্যাশ রিপোর্ট পড়ার ফাইল। এটা AAB-এর ভেতরেও আছে, আলাদা আপলোড লাগবে না, শুধু ব্যাকআপ হিসেবে রাখুন। আগের 1.0.0 ও 1.1.0-এর ফাইলগুলোও রাখা আছে। |
+| `1. Upload/` | `ScreenRecorder-1.4.0-play.aab`: Play-তে আপলোড করার ফাইল (আপলোড কী দিয়ে সাইন করা)। `mapping-1.4.0.txt`: এই বিল্ডের ক্র্যাশ রিপোর্ট পড়ার ফাইল। এটা AAB-এর ভেতরেও আছে, আলাদা আপলোড লাগবে না, শুধু ব্যাকআপ হিসেবে রাখুন। আগের সংস্করণগুলোর mapping ফাইলও রাখা আছে। |
 | `2. Store Listing/` | অ্যাপের নাম, সংক্ষিপ্ত ও পূর্ণ বিবরণ (ইংরেজি ও বাংলা), রিলিজ নোট |
 | `3. Graphics/` | ৫১২×৫১২ আইকন, ১০২৪×৫০০ feature graphic, আর ৮টা ফোন স্ক্রিনশট (ক্যাপশনসহ, এবং `raw/`-এ ক্যাপশন ছাড়া) |
 | `4. Policy/` | প্রাইভেসি পলিসি (HTML), Data safety-র উত্তর, Foreground service declaration, App content-এর বাকি উত্তর |
 
 ## এই বিল্ডটা কী
 - **প্যাকেজের নাম:** `com.osmanit.screenrecorder`। Play-তে একবার প্রকাশ করলে এটা আর কখনো বদলানো যায় না।
-- **Version:** 1.2.0 (versionCode 8)। পরের আপডেটে versionCode অবশ্যই বাড়াতে হবে (`app/build.gradle.kts`)।
+- **Version:** 1.4.0 (versionCode 16)। পরের আপডেটে versionCode অবশ্যই বাড়াতে হবে (`app/build.gradle.kts`)।
 - **Play edition:** স্ক্রিন রেকর্ডিং, স্ক্রিনশট, ফেসক্যাম, আঁকা, ওয়াটারমার্ক, এডিটর, GIF আর লাইভ স্ট্রিমিং সবই আছে। **কল রেকর্ডিং (Calls ট্যাব) নেই**, কারণ Google Play সেটা অনুমোদন করে না। সব ফিচারসহ সংস্করণটা আছে পাশের `Premium Release` ফোল্ডারে।
 - যাচাই করা হয়েছে:
   - কোনো কল-সংক্রান্ত permission বা Shizuku কোড নেই
@@ -41,7 +41,7 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 1. **২০২৩ সালের নভেম্বরের পরে খোলা ব্যক্তিগত (personal) অ্যাকাউন্ট হলে:** Production-এ যাওয়ার আগে **Closed testing**-এ অন্তত **১২ জন টেস্টারকে টানা ১৪ দিন** অ্যাপ ইনস্টল রাখতে হয়। তার পরেই "Apply for production" করা যায়। প্রতিষ্ঠানের (organization) অ্যাকাউন্টে এই শর্ত নেই।
 2. Testing → Closed testing (বা সরাসরি Production) → **Create new release** করুন।
 3. **Play App Signing** চালু রাখুন (ডিফল্ট)।
-4. `1. Upload/ScreenRecorder-1.2.0-play.aab` আপলোড করুন।
+4. `1. Upload/ScreenRecorder-1.4.0-play.aab` আপলোড করুন।
 5. `release-notes.txt` থেকে রিলিজ নোট পেস্ট করে **Review release → Start rollout** চাপুন।
 6. রিভিউ সাধারণত কয়েক ঘণ্টা থেকে কয়েক দিন লাগে।
 
@@ -62,9 +62,9 @@ Google Play-তে অ্যাপটা প্রকাশ করতে যা 
 - Data safety-তে লাইভ স্ট্রিমের ভিডিও/অডিও ঘোষণা না করলে পরে নোটিশ আসতে পারে। তাই `data-safety-answers.md`-এ এগুলো ঘোষণা রাখা হয়েছে।
 
 ## পরের আপডেট কীভাবে বানাবেন
-1. `app/build.gradle.kts`-এ `versionCode` বাড়ান (যেমন 8) আর `versionName` বদলান।
+1. `app/build.gradle.kts`-এ `versionCode` বাড়ান (যেমন 16 থেকে 17) আর `versionName` বদলান।
 2. প্রজেক্ট ফোল্ডারে চালান:
    ```
    JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew.bat :app:bundlePlayRelease
    ```
-3. নতুন ফাইল পাবেন এখানে: `app/build/outputs/bundle/playRelease/app-play-release.aab`
+3. নতুন ফাইল পাবেন এখানে: `app/build/outputs/bundle/playRelease/app-play-release.aab`। এটা `1. Upload/ScreenRecorder-<versionName>-play.aab` নামে কপি করুন, আর `app/build/outputs/mapping/playRelease/mapping.txt` কপি করুন `1. Upload/mapping-<versionName>.txt` নামে।

@@ -81,6 +81,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -121,7 +122,8 @@ fun HomeScreen(onOpenSettings: () -> Unit, onOpenRecordings: () -> Unit) {
     val elapsedMs = rememberElapsedMs(state)
     val recording = state as? RecorderState.Recording
     val scope = rememberCoroutineScope()
-    var liveStreamDialogOpen by remember { mutableStateOf(false) }
+    // Saveable: turning the phone mustn't close the dialog halfway through typing a stream key
+    var liveStreamDialogOpen by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier

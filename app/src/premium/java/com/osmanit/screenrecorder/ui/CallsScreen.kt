@@ -302,12 +302,12 @@ private fun CallRecordingRow(item: CallRecordingItem, onDelete: () -> Unit) {
             IconButton(onClick = {
                 val intent = Intent(Intent.ACTION_VIEW).setDataAndType(item.uri, "audio/mp4")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(intent)
+                launchOrToast(context, intent)
             }) { Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.action_play)) }
             IconButton(onClick = {
                 val share = Intent(Intent.ACTION_SEND).setType("audio/mp4").putExtra(Intent.EXTRA_STREAM, item.uri)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                context.startActivity(Intent.createChooser(share, null))
+                launchOrToast(context, Intent.createChooser(share, null))
             }) { Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.action_share)) }
             IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete)) }
         }
